@@ -1,5 +1,5 @@
 <overview>
-Akshat previously completed the full lifecycle of 7 "Unfinished" Activity-tab stories (feature 3968343) — resolved, whitelisted via 7 stacked PRs, and merge-trained to master. He then moved to the next feature: **3968524 "Tab - Documentation"** on RevenueTransactionPage (31 child stories). He asked me to locate its items in CRM for testing; I mapped both conditional Documentation sections (Set A non-order / Set B order) and provided Set A URLs. The active task is finding a **sales order record** (ISORDER=true) in test DB 5740ux so Set B can be tested. Transaction search proved to have no "Order" type, so I pivoted to building an **ad-hoc query in the Information Library** filtered on Revenue "Is order = Yes" — the query designer record-type selection screen just opened when compaction hit.
+Akshat previously completed the full lifecycle of 7 "Unfinished" Activity-tab stories (feature 3968343) — resolved, allowlisted via 7 stacked PRs, and merge-trained to master. He then moved to the next feature: **3968524 "Tab - Documentation"** on RevenueTransactionPage (31 child stories). He asked me to locate its items in CRM for testing; I mapped both conditional Documentation sections (Set A non-order / Set B order) and provided Set A URLs. The active task is finding a **sales order record** (ISORDER=true) in test DB 5740ux so Set B can be tested. Transaction search proved to have no "Order" type, so I pivoted to building an **ad-hoc query in the Information Library** filtered on Revenue "Is order = Yes" — the query designer record-type selection screen just opened when compaction hit.
 </overview>
 
 <history>
@@ -70,14 +70,14 @@ No file changes this segment (read-only ADO + browser automation).
 <important_files>
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill (invoked) for resolving verified stories; contains test URL patterns, Set A record ID, RevenueTransactionPage pageId — will be used for Documentation stories once verified
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist workflow skill (stacked PRs, users/akshat/ prefix, hidden-registration rule) — needed when 3968524's stories get whitelisted
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist workflow skill (stacked PRs, users/akshat/ prefix, hidden-registration rule) — needed when 3968524's stories get allowlisted
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Last daily notes (merge-train completion); today's activity (2026-07-21) should be logged to a new 2026-07-21.md
 - `C:\Users\AKSHAT~1.DAL\AppData\Local\Temp\1784621056745-copilot-tool-output-5g5knd.txt`
   - Saved find output from the ad-hoc query record-type screen (70 "Revenue" matches) — grep this to locate the Revenue record-type option refs (may be stale after any navigation)
 - `src/app/shared/access-resolver/revenue/activity-tab.ts` (skyux-spa-infinity master)
-  - Prior feature's merged whitelist file; Documentation tab will likely be a sibling file (e.g., documentation-tab.ts) when whitelisting starts
+  - Prior feature's merged allowlist file; Documentation tab will likely be a sibling file (e.g., documentation-tab.ts) when allowlisting starts
 </important_files>
 
 <next_steps>

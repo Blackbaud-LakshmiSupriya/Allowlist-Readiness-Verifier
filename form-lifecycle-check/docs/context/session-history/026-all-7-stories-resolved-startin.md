@@ -1,5 +1,5 @@
 <overview>
-Akshat has been verifying and closing out ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage). All 7 child stories are now Resolved via the codified `resolve-story` skill. The current active task is Part B: using the `whitelist-stories` skill to raise **7 separate PRs** (one per story) in `skyux-spa-infinity` for the actual whitelist code changes, with the explicit user requirement that the PRs must not conflict with each other.
+Akshat has been verifying and closing out ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage). All 7 child stories are now Resolved via the codified `resolve-story` skill. The current active task is Part B: using the `allowlist-stories` skill to raise **7 separate PRs** (one per story) in `skyux-spa-infinity` for the actual allowlist code changes, with the explicit user requirement that the PRs must not conflict with each other.
 </overview>
 
 <history>
@@ -13,9 +13,9 @@ Akshat has been verifying and closing out ADO "Unfinished" UI Model stories unde
    - Logged to daily notes; reported ALL 7 stories now resolved with full table
    - Offered to kick off the batch WL PR
 
-3. User: "Alright use the whitelist skill and raise 7 different PRs making sure we don't get conflicts."
-   - Loaded whitelist-stories skill (already in context)
-   - Batch-fetched descriptions for 3968346–3968350 to extract whitelist blocks (all obtained — see technical details)
+3. User: "Alright use the allowlist skill and raise 7 different PRs making sure we don't get conflicts."
+   - Loaded allowlist-stories skill (already in context)
+   - Batch-fetched descriptions for 3968346–3968350 to extract allowlist blocks (all obtained — see technical details)
    - Globbed `src/app/shared/access-resolver/**/*.ts` in local repo → **No files matched** (needs re-check with different path/pattern)
    - Read `.github/instructions/access-resolver.instructions.md` in full — file map, templates, rules captured
    - COMPACTION HIT HERE — no branches/PRs created yet, no session created yet
@@ -29,8 +29,8 @@ ADO mutations this segment (all successful):
 Files modified:
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md` — appended resolve entries for 3968345 and 3968344 (all 7 now logged)
 
-In-progress (Part B — whitelist PRs):
-- [x] Fetched all 5 action story descriptions with whitelist TypeScript blocks
+In-progress (Part B — allowlist PRs):
+- [x] Fetched all 5 action story descriptions with allowlist TypeScript blocks
 - [x] Read access-resolver instructions
 - [ ] Glob for access-resolver files returned nothing — MUST verify repo structure (try `glob pattern: "**/access-resolver/**"` or check path exists; the instructions file exists so repo path is right, maybe the src path differs)
 - [ ] Check for duplicate action GUIDs across access-resolver files
@@ -40,7 +40,7 @@ In-progress (Part B — whitelist PRs):
 </work_done>
 
 <technical_details>
-**All 7 whitelist entries (from story descriptions, ready to copy):**
+**All 7 allowlist entries (from story descriptions, ready to copy):**
 - 3968344 Tab: `name: 'Activity', id: '44111e42-8c9c-4d5a-b486-e8a23f5c06a5', type: ComponentType.Tab`
 - 3968345 Section: `name: 'Activity', id: '37062b93-d5a3-478c-a29a-87374cf95053', type: ComponentType.Section`
 - 3968346 Action: `name: 'Skip installment', id: '3ee25901-c599-4966-bef2-d6f984c58441'`
@@ -59,7 +59,7 @@ Hierarchy: Tab Activity → Section Activity → 5 actions. All tagged RevenueTr
 - Verify with `npm test` (feature-filter.service.spec.ts)
 - Register new tab: import + add to descendants before `// Add more tabs here...` comment, alphabetical imports
 
-**Conflict-free 7-PR strategy (reasoned, not yet confirmed with user):** All 7 entries touch the same nested structure, so independent branches from master WILL conflict. Chosen approach: **stacked branches** — branch1 (Tab file + registration) from master, branch2 (Section) from branch1, branch3–7 (one action each) each from the previous branch. All PRs target master; merge in order 1→7 = zero conflicts (each branch contains predecessors' commits). Diffs are cumulative until predecessors merge. Note: the whitelist-stories skill says "do NOT stack branches" but that rule is for independent groups; user explicitly wants 7 conflict-free PRs of dependent changes so stacking is the only way. Branch naming: `users/akshat.dalmia/WL-<kebab>`. PR title: `WL: <description>`.
+**Conflict-free 7-PR strategy (reasoned, not yet confirmed with user):** All 7 entries touch the same nested structure, so independent branches from master WILL conflict. Chosen approach: **stacked branches** — branch1 (Tab file + registration) from master, branch2 (Section) from branch1, branch3–7 (one action each) each from the previous branch. All PRs target master; merge in order 1→7 = zero conflicts (each branch contains predecessors' commits). Diffs are cumulative until predecessors merge. Note: the allowlist-stories skill says "do NOT stack branches" but that rule is for independent groups; user explicitly wants 7 conflict-free PRs of dependent changes so stacking is the only way. Branch naming: `users/akshat.dalmia/WL-<kebab>`. PR title: `WL: <description>`.
 
 **Glob failure to investigate:** `glob src/app/shared/access-resolver/**/*.ts` on `C:\Projects\SkyUX\skyux-spa-infinity` returned no matches even though `.github/instructions/access-resolver.instructions.md` exists in the same repo. Retry with `**/access-resolver/**` pattern or list `src` structure — the app path may differ (e.g. `projects/` layout).
 
@@ -73,15 +73,15 @@ Hierarchy: Tab Activity → Section Activity → 5 actions. All tagged RevenueTr
 
 **Env:** date 2026-07-17 (Thu); tomorrow Friday = timesheet reminder; ADO MCP has intermittent TLS timeouts — retry once; Akshat ADO ID `050de5de-e3c5-6826-b2ef-18e424034959`, username `Akshat.Dalmia@blackbaud.me`.
 
-**Slack message step (whitelist skill Step 7):** after PRs, output formatted approval-request message with numbered PR links.
+**Slack message step (allowlist skill Step 7):** after PRs, output formatted approval-request message with numbered PR links.
 </technical_details>
 
 <important_files>
 - `C:\Projects\SkyUX\skyux-spa-infinity\.github\instructions\access-resolver.instructions.md`
-  - The authoritative whitelist workflow — templates, duplicate-GUID rule, registration steps (fully read; content captured in technical details)
+  - The authoritative allowlist workflow — templates, duplicate-GUID rule, registration steps (fully read; content captured in technical details)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\` (structure unverified — glob failed)
   - Target of all code changes; must find actual layout, whether a revenue/RevenueTransactionPage node exists, and check GUID duplicates
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Active skill driving Part B — branch/PR conventions, ADO IDs, checklist
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Completed workflow reference (all 7 stories done)
@@ -90,7 +90,7 @@ Hierarchy: Tab Activity → Section Activity → 5 actions. All tagged RevenueTr
 </important_files>
 
 <next_steps>
-Immediate (active task — 7 conflict-free whitelist PRs):
+Immediate (active task — 7 conflict-free allowlist PRs):
 1. Re-explore repo structure: `glob **/access-resolver/**` on `C:\Projects\SkyUX\skyux-spa-infinity`, view `allowed-features.ts`, check if a revenue page node/folder exists, grep the 5 action GUIDs + tab/section GUIDs for duplicates across access-resolver files
 2. Confirm plan with user (or proceed): 7 stacked branches → 7 PRs targeting master, merge order 1(Tab)→2(Section)→3–7(actions); each PR linked to its story
 3. Create project session (project_id `48842edc-73d1-4021-8e2e-224076533de3`) with comprehensive kickoff prompt: exact file contents/edits per branch, stacked branch creation (`users/akshat.dalmia/WL-…` from previous branch), commit messages `WL <component> in Activity tab (RevenueTransactionPage)`, push all 7

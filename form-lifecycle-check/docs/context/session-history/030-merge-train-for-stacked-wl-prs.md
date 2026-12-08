@@ -1,9 +1,9 @@
 <overview>
-Akshat completed the full lifecycle of 7 ADO "Unfinished" UI Model stories (feature 3968343, "Tab - Activity" on RevenueTransactionPage): verified, Resolved with "WL:" titles, and raised as 7 stacked whitelist PRs (555637–555643) in `skyux-spa-infinity`. He squash-merged PR 1 (Activity tab) himself, which broke the stacked PRs behind it with merge conflicts. He then asked me to "merge all of them for me safely" — I am now executing a **merge train**: for each remaining PR (2→7), rebase its branch onto fresh master (keeping only its own commit), force-push, squash-merge via ADO auto-complete, and repeat. Approvals already exist on all PRs; no policy bypass is used.
+Akshat completed the full lifecycle of 7 ADO "Unfinished" UI Model stories (feature 3968343, "Tab - Activity" on RevenueTransactionPage): verified, Resolved with "WL:" titles, and raised as 7 stacked allowlist PRs (555637–555643) in `skyux-spa-infinity`. He squash-merged PR 1 (Activity tab) himself, which broke the stacked PRs behind it with merge conflicts. He then asked me to "merge all of them for me safely" — I am now executing a **merge train**: for each remaining PR (2→7), rebase its branch onto fresh master (keeping only its own commit), force-push, squash-merge via ADO auto-complete, and repeat. Approvals already exist on all PRs; no policy bypass is used.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 stories resolved via `resolve-story` skill; 7 stacked PRs created; `revenueTransactionPage` registration in `allowed-features.ts` commented out for production safety (user's commit "Hiding the transaction page"); `whitelist-stories` skill updated with permanent hidden-registration rule; test branch `WL-activity-all-test` created.
+1. (Prior compacted context) All 7 stories resolved via `resolve-story` skill; 7 stacked PRs created; `revenueTransactionPage` registration in `allowed-features.ts` commented out for production safety (user's commit "Hiding the transaction page"); `allowlist-stories` skill updated with permanent hidden-registration rule; test branch `WL-activity-all-test` created.
 
 2. User approved adding the explainer comment line (matching `revenueFunctionalArea` style) above `//revenueTransactionPage,`:
    - Sent one clear instruction to delegated worktree session d8e72008-78e4-4ff4-b63a-43561239a784: amend into "Hiding the transaction page" commit, rebase 2–7, force-push all
@@ -68,7 +68,7 @@ In progress / not done:
 - `--force-with-lease` with explicit `<ref>:<expected-SHA>` form is required when pushing `HEAD:refs/heads/<branch>` from a detached/other branch
 - Scratch clone is allowed for writes (chat scratch dir); main checkout `C:\Projects\SkyUX\skyux-spa-infinity` is READ-ONLY (only fetch/log/show used there) and has `users/akshat/WL-activity-section` checked out STALE — user must `git reset --hard origin/...` before using it locally
 - Worktree session d8e72008 (path `C:\Users\Akshat.Dalmia\copilot-worktrees\skyux-spa-infinity\akshat-dalmia-fluffy-chainsaw`) did all earlier stack work; it processes queued messages sequentially; its local branches are now stale relative to the train — do NOT reuse it for the train (I'm doing it myself in the scratch clone)
-- `allowed-features.ts` final content (now on master via PR 1): Fundraising Catalog block has `//Uncomment the revenueFunctionalArea...`, `//revenueFunctionalArea,`, `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while whitelisting.`, `//revenueTransactionPage,` — import removed, production-safe; each subsequent PR only adds to `revenue/activity-tab.ts` (and PR 2 file `revenue-transaction-page.ts` etc. already merged in PR 1)
+- `allowed-features.ts` final content (now on master via PR 1): Fundraising Catalog block has `//Uncomment the revenueFunctionalArea...`, `//revenueFunctionalArea,`, `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while allowlisting.`, `//revenueTransactionPage,` — import removed, production-safe; each subsequent PR only adds to `revenue/activity-tab.ts` (and PR 2 file `revenue-transaction-page.ts` etc. already merged in PR 1)
 - PR URL format: `https://dev.azure.com/blackbaud/Products/_git/skyux-spa-infinity/pullrequest/<id>`; repo GUID d50dc6ab-727e-4fa7-8691-0ad1f350e9ce; project GUID f565481a-7bc9-4083-95d5-4f953da6d499
 - ADO MCP has intermittent TLS timeouts — retry once
 - Date 2026-07-17 (Thu); Friday tomorrow → timesheet reminder in morning routine
@@ -78,12 +78,12 @@ In progress / not done:
 - `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\wl-merge-train\` (scratch clone)
   - Where the merge train runs; branch `train` at 8d41a2e; WL-* refs fetched; delete after train completes
 - `src/app/shared/access-resolver/allowed-features.ts` (in repo)
-  - Whitelist registration; final commented-out state already on master via PR 1
+  - Allowlist registration; final commented-out state already on master via PR 1
 - `src/app/shared/access-resolver/revenue/activity-tab.ts` (in repo)
   - Each remaining PR adds one action/section to this hierarchy (Tab Activity → Section Activity → 5 actions)
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Source-of-truth log; needs a merge-train completion entry at the end
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Updated earlier with hidden-registration rule, stacking exception, `users/akshat/` prefix; could later gain a "merge train after squash-merge" section (not requested yet)
 </important_files>
 

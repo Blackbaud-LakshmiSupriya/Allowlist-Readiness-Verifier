@@ -1,9 +1,9 @@
 # Readiness Verdict (`readiness-verdict/`) — what ships, what it does, start to end
 
-The entry point of the Whitelist Readiness Verifier. One command takes an Azure DevOps story id and answers,
+The entry point of the Allowlist Readiness Verifier. One command takes an Azure DevOps story id and answers,
 with evidence, whether the converted SKY UX component behaves like the classic one on the developer's LOCAL CRM,
-so the story is **ready to be whitelisted**; it then posts that evidence to the story at the end of every run, whatever the verdict (default since 2026-12-08; standing gos 2026-11-17/18/19 — only ENV_MISMATCH never posts). It never
-whitelists anything. No step of the verdict is written by an AI: an agent (Claude Code, Copilot Chat, Copilot
+so the story is **ready to be allowlisted**; it then posts that evidence to the story at the end of every run, whatever the verdict (default since 2026-12-08; standing gos 2026-11-17/18/19 — only ENV_MISMATCH never posts). It never
+allowlists anything. No step of the verdict is written by an AI: an agent (Claude Code, Copilot Chat, Copilot
 CLI) or a person runs the script and relays its files.
 
 ## 1. What is in the box
@@ -13,8 +13,8 @@ CLI) or a person runs the script and relays its files.
 | `readiness-verdict/Verify-Readiness.ps1` | The entry point. `-Story <id>` plus `-ResolveOnly` (the pre-run data check: legacy gate + component GUID + record, no browsers), `-DryRun` (preview only), `-NoPost` (skip the comment), `-Accept`, `-Post` (re-post later; posting is the default), `-Headed`, `-SkipAuth`. |
 | `readiness-verdict/setup.ps1` | New-machine bootstrap: checks every prerequisite, applies the safe fixes, prints the exact command for anything left. `-Check` reports only. |
 | `readiness-verdict/Verify-Feature.ps1` | Every testing story of a feature (or epic), one after another, through `Verify-Readiness.ps1`; prints the table — every artefact stays story-wise under `runs\<story>\`. Stories are listed from ADO by `src/feature-stories.ts`. Each story's comment is posted by its own run (default since 2026-12-08); `-NoPost` renders previews instead. `-ResolveOnly` runs the same pass as a pre-run check (legacy gate + data check per story, no browsers, logs to `runs\<story>\resolve.log`). |
-| `readiness-verdict/SKILL.md` | The `whitelist-readiness` skill: how an agent drives the scripts and what each exit code means. The one skill file for every harness; `.github/` (Copilot), `.claude/skills/` (Claude Code) and `AGENTS.md` only point at it. |
-| `.github/copilot-instructions.md`, `.github/prompts/whitelist-readiness.prompt.md` | The same instructions for GitHub Copilot in VS Code (Chat agent mode, the side panel) and Copilot CLI. |
+| `readiness-verdict/SKILL.md` | The `allowlist-readiness` skill: how an agent drives the scripts and what each exit code means. The one skill file for every harness; `.github/` (Copilot), `.claude/skills/` (Claude Code) and `AGENTS.md` only point at it. |
+| `.github/copilot-instructions.md`, `.github/prompts/allowlist-readiness.prompt.md` | The same instructions for GitHub Copilot in VS Code (Chat agent mode, the side panel) and Copilot CLI. |
 | `readiness-verdict/src/resolve.ts` | Story → ids. Reads the story from ADO, finds its component GUID in Gopi's Infinity MCP index, decides the kind, picks the page, tab, section, form / record operation, the sibling add / edit / delete stories, the test record and both URLs. Writes `runs\<id>\resolve.json`. |
 | `readiness-verdict/src/verify.ts` | Results → verdict. Applies the fixed rules (below) and `verify-policy.json`. Writes `runs\<id>\verdict.json` (its `markdown` field is the human verdict). |
 | `readiness-verdict/src/accept.ts` | Records a person's confirmation of a REVIEW verdict in `verify-policy.json` (who, when, which story). |
@@ -25,7 +25,7 @@ CLI) or a person runs the script and relays its files.
 | `readiness-verdict/CONTRACT.md` | The build contract and every rule added since, with dates. |
 | `form-lifecycle-check/` | The add → edit → delete lifecycle engine (Akshat). Drives both UIs, records network, console, fields, payloads, screenshots. |
 | `component-parity-check/` | Read-only parity for sections, tabs and every other action (Lakshmi Supriya). Writes are blocked at the network layer. |
-| `readiness-evidence-poster/` | Builds the SKY UX dev-mode URL; its own whitelisting flow is separate. |
+| `readiness-evidence-poster/` | Builds the SKY UX dev-mode URL; its own allowlisting flow is separate. |
 
 ## 2. Setup on a new machine
 
@@ -33,7 +33,7 @@ Prerequisites outside this repo: a local classic CRM site in IIS with its databa
 (`skyux-spa-infinity`) with `ng serve`, and the local BFF `inf-uxbff-svc`. Then:
 
 ```powershell
-git clone https://github.com/akshat-dalmia/whitelist-readiness-verifier.git; cd whitelist-readiness-verifier\readiness-verdict
+git clone https://github.com/Blackbaud-LakshmiSupriya/Allowlist-Readiness-Verifier.git; cd Allowlist-Readiness-Verifier\readiness-verdict
 .\setup.ps1            # applies the safe fixes, prints a ✗ with the exact command for anything it cannot do
 .\setup.ps1 -Check     # until it says "Ready"
 ```

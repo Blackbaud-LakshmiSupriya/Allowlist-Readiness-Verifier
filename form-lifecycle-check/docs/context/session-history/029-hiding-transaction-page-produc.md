@@ -1,5 +1,5 @@
 <overview>
-Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): all network-verified in both UIs, Resolved with "WL:" titles via the `resolve-story` skill, and 7 stacked whitelist PRs (555637–555643) created in `skyux-spa-infinity`. This segment focused on production safety: the user demanded the `revenueTransactionPage` registration in `allowed-features.ts` be commented out (hidden) so the PRs can merge without exposing the page, the skill was updated to codify this rule permanently, and the stacked branches were rebased (twice, due to sequenced instructions) via the delegated worktree session. The final pending action is adding the explainer comment line to match the `revenueFunctionalArea` style.
+Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): all network-verified in both UIs, Resolved with "WL:" titles via the `resolve-story` skill, and 7 stacked allowlist PRs (555637–555643) created in `skyux-spa-infinity`. This segment focused on production safety: the user demanded the `revenueTransactionPage` registration in `allowed-features.ts` be commented out (hidden) so the PRs can merge without exposing the page, the skill was updated to codify this rule permanently, and the stacked branches were rebased (twice, due to sequenced instructions) via the delegated worktree session. The final pending action is adding the explainer comment line to match the `revenueFunctionalArea` style.
 </overview>
 
 <history>
@@ -22,7 +22,7 @@ Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories unde
    - Sent message #2 to delegated session: STOP/supersede — keep his commit byte-identical, rebase branches 2–7 onto it, update test branch, force-push with `--force-with-lease`
 
 6. User: "Mark this in the skill, this should always be the case"
-   - Updated `whitelist-stories/SKILL.md` with 3 changes: (a) 🔒 production-safety rule — new page/functional-area registrations in `allowed-features.ts` must ALWAYS be commented out with explainer line and no unused import; (b) stacked-branch exception documented; (c) branch prefix fixed to `users/akshat/`
+   - Updated `allowlist-stories/SKILL.md` with 3 changes: (a) 🔒 production-safety rule — new page/functional-area registrations in `allowed-features.ts` must ALWAYS be commented out with explainer line and no unused import; (b) stacked-branch exception documented; (c) branch prefix fixed to `users/akshat/`
    - Logged to daily notes
 
 7. Delegated session reported TWICE (it processed both messages sequentially):
@@ -35,7 +35,7 @@ Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories unde
 
 <work_done>
 Files updated:
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`: added Step 4 rule 6 (🔒 hidden registration rule with code example), stacking exception paragraph after "Do NOT stack branches", branch prefix `users/akshat/` (3 places), checklist item for commented-out registration
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`: added Step 4 rule 6 (🔒 hidden registration rule with code example), stacking exception paragraph after "Do NOT stack branches", branch prefix `users/akshat/` (3 places), checklist item for commented-out registration
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`: appended 2 Agent Activity Log entries (skill update + stack rebase; note the second entry references stale SHA 69443e9c)
 
 Completed:
@@ -46,7 +46,7 @@ Completed:
 - [x] All 7 PRs auto-updated, now production-safe to merge
 
 In progress (user just approved, NOT yet started):
-- [ ] Add explainer line `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while whitelisting.` above `//revenueTransactionPage,` in `allowed-features.ts` on branch 1, then rebase branches 2–7 + test branch and force-push — delegate to session d8e72008-78e4-4ff4-b63a-43561239a784
+- [ ] Add explainer line `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while allowlisting.` above `//revenueTransactionPage,` in `allowed-features.ts` on branch 1, then rebase branches 2–7 + test branch and force-push — delegate to session d8e72008-78e4-4ff4-b63a-43561239a784
 </work_done>
 
 <technical_details>
@@ -66,9 +66,9 @@ In progress (user just approved, NOT yet started):
 - **User's commit ef88d241 "Hiding the transaction page"**: removes `import { revenueTransactionPage } from './revenue/revenue-transaction-page';` and changes `revenueTransactionPage,` → `//revenueTransactionPage,` in Fundraising Catalog descendants of `allowed-features.ts`. NO explainer line — that's the pending fix.
 - **Desired final state of Fundraising Catalog block** (per user's choice):
 ```
-        //Uncomment the revenueFunctionalArea below to enable the Revenue Functional Area while whitelisting.
+        //Uncomment the revenueFunctionalArea below to enable the Revenue Functional Area while allowlisting.
         //revenueFunctionalArea,
-        //Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while whitelisting.
+        //Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while allowlisting.
         //revenueTransactionPage,
         // Add more pages and functional areas here...
 ```
@@ -86,21 +86,21 @@ In progress (user just approved, NOT yet started):
 
 <important_files>
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\allowed-features.ts` (on WL branches)
-  - The whitelist registration file; user's ef88d241 commented out `revenueTransactionPage` and removed its import; PENDING: add explainer line above it on branch 1 + rebase stack
+  - The allowlist registration file; user's ef88d241 commented out `revenueTransactionPage` and removed its import; PENDING: add explainer line above it on branch 1 + rebase stack
   - Fundraising Catalog descendants block ~line 46
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Skill driving WL PR workflow; updated this segment: Step 4 rule 6 (hidden registration, always), stacking exception (after "Do NOT stack branches" in Step 5), branch prefix `users/akshat/`, new checklist item
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Source-of-truth log; contains all resolve/PR/skill-update entries; second rebase entry has stale SHA 69443e9c (superseded by 38b2c6ff)
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Completed workflow reference (all 7 stories resolved with it)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\revenue\activity-tab.ts` + `revenue-transaction-page.ts` (on branches)
-  - The whitelist hierarchy: Tab Activity → Section Activity → 5 actions (Skip installment, Undo skip, Write-off installments, Add a write-off, Manage write-offs)
+  - The allowlist hierarchy: Tab Activity → Section Activity → 5 actions (Skip installment, Undo skip, Write-off installments, Add a write-off, Manage write-offs)
 </important_files>
 
 <next_steps>
 Immediate (user just approved):
-1. Send ONE clear message to delegated session d8e72008-78e4-4ff4-b63a-43561239a784: on `users/akshat/WL-activity-tab`, add the explainer line `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while whitelisting.` directly above `//revenueTransactionPage,` in `src/app/shared/access-resolver/allowed-features.ts`. Either amend ef88d241 or add a small commit (user's call was "quick fix" — a new commit avoids rewriting his SHA; either acceptable, but state the choice explicitly to the session). Then rebase branches 2–7 in order, update `WL-activity-all-test` to new tip, force-push all with `--force-with-lease`, verify allowed-features.ts content on tip, report new SHAs.
+1. Send ONE clear message to delegated session d8e72008-78e4-4ff4-b63a-43561239a784: on `users/akshat/WL-activity-tab`, add the explainer line `//Uncomment the revenueTransactionPage below to enable the Revenue Transaction Page while allowlisting.` directly above `//revenueTransactionPage,` in `src/app/shared/access-resolver/allowed-features.ts`. Either amend ef88d241 or add a small commit (user's call was "quick fix" — a new commit avoids rewriting his SHA; either acceptable, but state the choice explicitly to the session). Then rebase branches 2–7 in order, update `WL-activity-all-test` to new tip, force-push all with `--force-with-lease`, verify allowed-features.ts content on tip, report new SHAs.
 2. Relay new SHAs to user; remind about stale local checkout reset (`WL-activity-section` in main repo).
 3. Append corrected daily-notes entry with final tip SHA.
 

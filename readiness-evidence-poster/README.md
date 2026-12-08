@@ -5,7 +5,7 @@ and SKY UX locally → snips + navigation workflow (+ table of contents for
 forms) posted as a **spec-type-formatted ADO comment** on the story.
 
 **No local storage.** Snips and the run manifest live in
-`%TEMP%\classic-skyux-whitelist\<run>` only long enough to be uploaded to ADO, then the
+`%TEMP%\classic-skyux-allowlist\<run>` only long enough to be uploaded to ADO, then the
 folder is deleted — the repo stays clean and publishable. The ADO comment is
 the deliverable.
 

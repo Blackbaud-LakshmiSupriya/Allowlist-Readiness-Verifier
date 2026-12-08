@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
-  Classic ↔ SKY UX whitelist-compare orchestrator: story → temp run folder → (data via test-data-forge) → capture both UIs → post to ADO → clean up.
+  Classic ↔ SKY UX allowlist-compare orchestrator: story → temp run folder → (data via test-data-forge) → capture both UIs → post to ADO → clean up.
 
 .DESCRIPTION
   Deterministic muscle behind readiness-evidence-poster/SKILL.md. NOTHING is stored in the repo:
-  snips and the manifest live in %TEMP%\classic-skyux-whitelist\<run> and are deleted after posting.
+  snips and the manifest live in %TEMP%\classic-skyux-allowlist\<run> and are deleted after posting.
   The ADO comment format differs per spec type (action / form / section / tab — see src/templates.ts).
 
   Three entry modes:
@@ -21,13 +21,13 @@
     .\Run-EvidencePoster.ps1 -Defer -RunFolder <run> -DeferStory 4042041   # add -DryRun to preview
 
     # Phase 3 — execute nav-plan.json against local classic + SKY UX (src/capture.ts), UI snips into the temp folder
-    .\Run-EvidencePoster.ps1 -Capture -RunFolder $env:TEMP\classic-skyux-whitelist\4042041-contact-information
+    .\Run-EvidencePoster.ps1 -Capture -RunFolder $env:TEMP\classic-skyux-allowlist\4042041-contact-information
 
     # Phase 4 — run the matching spec-type checklist (tab/section/action/form) via form-lifecycle-check, both UIs
-    .\Run-EvidencePoster.ps1 -Test -RunFolder $env:TEMP\classic-skyux-whitelist\4042041-contact-information   # add -Deep for the form lifecycle
+    .\Run-EvidencePoster.ps1 -Test -RunFolder $env:TEMP\classic-skyux-allowlist\4042041-contact-information   # add -Deep for the form lifecycle
 
     # Phase 5 — upload snips, post the spec-type-formatted comment WITH the test results, DELETE the temp folder
-    .\Run-EvidencePoster.ps1 -Post -RunFolder $env:TEMP\classic-skyux-whitelist\4042041-contact-information -PostStory 4042041
+    .\Run-EvidencePoster.ps1 -Post -RunFolder $env:TEMP\classic-skyux-allowlist\4042041-contact-information -PostStory 4042041
     # add -DryRun to print the comment (full or BLOCKED) without posting
 
   Requirements: Node 20+, Google Chrome, ADO_PAT (Work Items: Read; Read & Write for -Post),
@@ -327,7 +327,7 @@ switch ($PSCmdlet.ParameterSetName) {
     $rows = ($manifest.skip.matches | ForEach-Object { "<tr><td>$(& $esc $_.tag)</td><td>$(& $esc $_.source) #$($_.id)</td><td>$(& $esc $_.title)</td></tr>" }) -join ''
     $comment = "<p>Not going to test this story because it is tagged $tagList.</p>" +
       "<table><tr><th>Tag</th><th>On</th><th>Title</th></tr>$rows</table>" +
-      "<p><i>No classic ↔ SKY UX verification was run. Remove the tag and re-run the whitelist agent if this changes.</i></p>"
+      "<p><i>No classic ↔ SKY UX verification was run. Remove the tag and re-run the allowlist agent if this changes.</i></p>"
 
     Step "Marking story $NotTestedStory as not tested (skip tag: $($manifest.skip.tags -join ', '))"
     $existing = (Invoke-RestMethod -Headers $h "$($api)/comments?api-version=7.1-preview.4").comments | Where-Object { $_.text -like '*Not going to test this story because it is tagged*' -or $_.text -like '*We are not supporting this because of this condition*' }

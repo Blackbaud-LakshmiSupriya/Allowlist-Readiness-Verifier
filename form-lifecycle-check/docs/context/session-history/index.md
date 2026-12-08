@@ -52,7 +52,7 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 46 | Fixing Add group nesting in PRs | 046-fixing-add-group-nesting-in-pr.md |
 | 47 | Merge train started, PR 1 merged | 047-merge-train-started-pr-1-merge.md |
 | 48 | All 14 Documentation PRs merged | 048-all-14-documentation-prs-merge.md |
-| 49 | Starting Recognition tab whitelist PRs | 049-starting-recognition-tab-white.md |
+| 49 | Starting Recognition tab allowlist PRs | 049-starting-recognition-tab-white.md |
 | 50 | Merging Named recognition PRs | 050-merging-named-recognition-prs.md |
 | 51 | Merge train Edit PR anomaly | 051-merge-train-edit-pr-anomaly.md |
 | 52 | Merge train done, closing stories | 052-merge-train-done-closing-stori.md |

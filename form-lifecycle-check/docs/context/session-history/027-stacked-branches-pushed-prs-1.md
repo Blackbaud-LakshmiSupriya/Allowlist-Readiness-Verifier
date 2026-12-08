@@ -1,12 +1,12 @@
 <overview>
-Akshat has verified and Resolved all 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage), each renamed to "WL:" prefix via the codified `resolve-story` skill. The current active task (Part B, per the `whitelist-stories` skill) is raising **7 separate conflict-free PRs** in `skyux-spa-infinity` — one per story — for the actual whitelist code changes. A stacked-branch strategy was chosen and executed via a delegated project session; PR creation is now in progress: **2 of 7 PRs are created, 5 remain**.
+Akshat has verified and Resolved all 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage), each renamed to "WL:" prefix via the codified `resolve-story` skill. The current active task (Part B, per the `allowlist-stories` skill) is raising **7 separate conflict-free PRs** in `skyux-spa-infinity` — one per story — for the actual allowlist code changes. A stacked-branch strategy was chosen and executed via a delegated project session; PR creation is now in progress: **2 of 7 PRs are created, 5 remain**.
 </overview>
 
 <history>
 1. (Prior compacted segments) Playwright MCP chosen for browser automation. All 7 child stories of feature 3968343 tested in both Classic UI (webshell) and New UI (SKY shell) per Akshat's Excel checklist; component IDs network-verified using a new $500 recurring gift. Created/refined the `resolve-story` skill (comment → close task → rename Unfinished:→WL: + Resolve → log). Resolved all 7 stories one at a time: 3968349, 3968350, 3968348, 3968346, 3968347, 3968345, 3968344.
 
-2. User: "Alright use the whitelist skill and raise 7 different PRs making sure we don't get conflicts."
-   - Loaded whitelist-stories skill; batch-fetched all story descriptions to extract the 7 whitelist entries (GUIDs + names + types)
+2. User: "Alright use the allowlist skill and raise 7 different PRs making sure we don't get conflicts."
+   - Loaded allowlist-stories skill; batch-fetched all story descriptions to extract the 7 allowlist entries (GUIDs + names + types)
    - Explored repo: globbed access-resolver folder (exists at `src/app/shared/access-resolver/`), read `allowed-features.ts`, `revenue/revenue-functional-area.ts`, `interaction/interaction-page.ts` (page-file pattern), `constituent/attribute-tab.ts` (Tab→Section→Actions pattern), `component-type.ts` (enum)
    - Grep confirmed NONE of the 7 GUIDs (nor pageId) exist anywhere in access-resolver → no `context.sectionId` needed
    - Checked real branch convention via git: `users/akshat/WL-…` (NOT `users/akshat.dalmia/…`)
@@ -43,7 +43,7 @@ Todos: all 19 done in session DB (predates PR phase).
 </work_done>
 
 <technical_details>
-**The 7 whitelist entries (all pushed in code):**
+**The 7 allowlist entries (all pushed in code):**
 - 3968344 Tab: `Activity` / `44111e42-8c9c-4d5a-b486-e8a23f5c06a5` / ComponentType.Tab → PR 555637 ✅
 - 3968345 Section: `Activity` / `37062b93-d5a3-478c-a29a-87374cf95053` / ComponentType.Section → PR 555638 ✅
 - 3968346 Action: `Skip installment` / `3ee25901-c599-4966-bef2-d6f984c58441` → PR pending
@@ -56,7 +56,7 @@ Todos: all 19 done in session DB (predates PR phase).
 **Stack order (base→tip), all PRs target refs/heads/master, merge 1→7:**
 WL-activity-tab → WL-activity-section → WL-skip-installment → WL-undo-skip → WL-write-off-installments → WL-add-a-write-off → WL-manage-write-offs
 
-**PR creation pattern in use (proven for PRs 1–2):** `ado-repo_create_pull_request` with `project: "Products"`, `repositoryId: "skyux-spa-infinity"`, sourceRefName `refs/heads/users/akshat/WL-<name>`, targetRefName `refs/heads/master`, title `WL: <description>`, `workItems: "<story-id>"`, description containing: what's whitelisted (name/GUID/type), `**Story:** #<id>`, and stacked-PR warning line `⚠️ **Stacked PR N/7** — merge AFTER PR !<predecessor-id> (<predecessor name>). Diff shows predecessor commits until it merges.` (PR 1 says "merge FIRST").
+**PR creation pattern in use (proven for PRs 1–2):** `ado-repo_create_pull_request` with `project: "Products"`, `repositoryId: "skyux-spa-infinity"`, sourceRefName `refs/heads/users/akshat/WL-<name>`, targetRefName `refs/heads/master`, title `WL: <description>`, `workItems: "<story-id>"`, description containing: what's allowlisted (name/GUID/type), `**Story:** #<id>`, and stacked-PR warning line `⚠️ **Stacked PR N/7** — merge AFTER PR !<predecessor-id> (<predecessor name>). Diff shows predecessor commits until it merges.` (PR 1 says "merge FIRST").
 
 **Remaining PR titles (follow the pattern):**
 - PR 3: `WL: Skip installment action in Activity section (Revenue Transaction page)`
@@ -70,13 +70,13 @@ Each references predecessor: PR 3 → !555638, PR 4 → PR3's ID, etc. Create se
 
 **Branch naming gotcha:** real convention is `users/akshat/WL-…` (verified from origin branches), not `users/akshat.dalmia/…` as the skill doc says.
 
-**Skill deviation (justified):** whitelist-stories skill says "do NOT stack branches" — but that rule is for independent groups; user explicitly wanted 7 conflict-free PRs of dependent nested changes, so stacking was the only option. Consider updating the skill doc afterward to document this exception.
+**Skill deviation (justified):** allowlist-stories skill says "do NOT stack branches" — but that rule is for independent groups; user explicitly wanted 7 conflict-free PRs of dependent nested changes, so stacking was the only option. Consider updating the skill doc afterward to document this exception.
 
 **Access-resolver rules applied:** leaf nodes omit `descendants` key entirely (never empty array); 2-space indent, single quotes, trailing commas; GUIDs lowercase as provided; existing commented-out `revenueFunctionalArea` lines in allowed-features.ts left untouched.
 
 **Slack message format (Step 7 of skill):**
 ```
-Hi everyone! 👋 Kindly approve these whitelisting PRs when you get a chance:
+Hi everyone! 👋 Kindly approve these allowlisting PRs when you get a chance:
 1. [PR Title](PR URL)
 ...
 Thank you! 🙏
@@ -92,7 +92,7 @@ PR URL format: `https://dev.azure.com/blackbaud/Products/_git/skyux-spa-infinity
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\revenue\activity-tab.ts` (NEW, on branches — final content on branch 7 has Tab → Section → all 5 actions; verified correct)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\revenue\revenue-transaction-page.ts` (NEW, branch 1 — page node, imports activityTab)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\allowed-features.ts` (MODIFIED branch 1 — revenueTransactionPage import + registration in Fundraising Catalog)
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md` — active skill driving this task (Steps 6–7 remain: PRs + Slack message); may need stacked-branch exception documented
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md` — active skill driving this task (Steps 6–7 remain: PRs + Slack message); may need stacked-branch exception documented
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md` — today's log; all 7 resolve entries present; PR activity still needs appending
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md` — completed workflow (all 7 stories done)
 </important_files>

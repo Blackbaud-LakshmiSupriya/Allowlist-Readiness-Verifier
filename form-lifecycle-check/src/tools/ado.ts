@@ -68,7 +68,7 @@ export interface ParsedStory {
   parent?: number;
   /** From the title: Tab | Section | Action | Action Group | Action Group Item … */
   componentKind: string;
-  /** Display name from the whitelist block (`name: '…'`), falling back to the title. */
+  /** Display name from the allowlist block (`name: '…'`), falling back to the title. */
   name: string;
   guid?: string;
   caption?: string;

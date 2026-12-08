@@ -1,5 +1,5 @@
 <overview>
-Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): all tested in both UIs, all Resolved with "WL:" renamed titles via the `resolve-story` skill, and all 7 stacked whitelist PRs (555637–555643) created in `skyux-spa-infinity` via the `whitelist-stories` skill. This segment finished PR creation (PRs 3–7), verified work-item links, created a consolidated test branch, and checked all PRs for review comments — finding NONE actionable (only CodeRabbit auto-walkthroughs, policy-status notices, and preview-build links).
+Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): all tested in both UIs, all Resolved with "WL:" renamed titles via the `resolve-story` skill, and all 7 stacked allowlist PRs (555637–555643) created in `skyux-spa-infinity` via the `allowlist-stories` skill. This segment finished PR creation (PRs 3–7), verified work-item links, created a consolidated test branch, and checked all PRs for review comments — finding NONE actionable (only CodeRabbit auto-walkthroughs, policy-status notices, and preview-build links).
 </overview>
 
 <history>
@@ -32,7 +32,7 @@ Akshat completed the full lifecycle for 7 ADO "Unfinished" UI Model stories unde
 Completed:
 - [x] All 7 PRs created: 555637 (3968344 Tab), 555638 (3968345 Section), 555639 (3968346 Skip installment), 555640 (3968347 Undo skip), 555641 (3968348 Write-off installments), 555642 (3968349 Add a write-off), 555643 (3968350 Manage write-offs)
 - [x] Work-item links verified attached (spot-check PRs 1 & 7)
-- [x] Daily notes updated with full PR list (`whitelist-stories` log entry appended to 2026-07-17.md)
+- [x] Daily notes updated with full PR list (`allowlist-stories` log entry appended to 2026-07-17.md)
 - [x] Slack approval message delivered to user in chat (7 numbered hyperlinks, merge-order warning)
 - [x] Test branch `users/akshat/WL-activity-all-test` created on origin at stack tip commit 94131810
 - [x] All 7 PRs checked for review comments — none actionable
@@ -72,13 +72,13 @@ e.g. tip: `https://app.blackbaud.com/infinity?_sp.spa=pr-users-akshat-WL-manage-
 
 **Test record:** $500 RG `58B53EA7-3DE4-4AB8-9C60-8A9D9AF8A4A3` (Mark D. Adamson); RevenueTransactionPage pageId `387f861b-6c03-486c-9ff5-9cc5bb7a5275`; New UI link pattern: `https://app.blackbaud.com/infinity/ecrm/pages/{pageId}/records/{recordId}?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&svcid=ecrmsky`.
 
-**Skill deviation note (unfinished):** whitelist-stories SKILL.md says "do NOT stack branches" — stacking was justified here (dependent nested changes). Consider documenting this exception in the skill; also skill says branch prefix `users/akshat.dalmia/` but real convention is `users/akshat/`.
+**Skill deviation note (unfinished):** allowlist-stories SKILL.md says "do NOT stack branches" — stacking was justified here (dependent nested changes). Consider documenting this exception in the skill; also skill says branch prefix `users/akshat.dalmia/` but real convention is `users/akshat/`.
 </technical_details>
 
 <important_files>
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
-  - Today's source-of-truth log; contains all 7 resolve-story entries + the appended 7-PR whitelist-stories entry (last block in file)
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+  - Today's source-of-truth log; contains all 7 resolve-story entries + the appended 7-PR allowlist-stories entry (last block in file)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Skill that drove PR creation; needs two doc updates: stacked-branch exception + correct branch prefix `users/akshat/`
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Completed workflow reference (all 7 stories resolved with it)
@@ -94,7 +94,7 @@ Immediate (interrupted mid-task):
 2. Bonus: share the preview-build URLs — especially `https://app.blackbaud.com/infinity?_sp.spa=pr-users-akshat-WL-manage-write-offs` which previews the full stack without local setup.
 
 Outstanding (low priority):
-- Update whitelist-stories SKILL.md: document stacked-branch exception + fix branch prefix to `users/akshat/`
+- Update allowlist-stories SKILL.md: document stacked-branch exception + fix branch prefix to `users/akshat/`
 - User still needs to post the Slack approval message
 - Friday tomorrow → timesheet reminder for morning routine
 </next_steps>

@@ -1,9 +1,9 @@
 ---
 name: "readiness-evidence-poster"
-description: "Compare a whitelisted component between classic CRM and SKY UX, run its spec-type checklist, and attach the report to ADO. Given an ADO user story (or a spec GUID) for the classic-CRM to SKY UX migration -- typically a story whitelisting a tab, section, action, or form in the access-resolver: resolves the story to its Infinity spec using ONLY the test-data-forge skill (its GUID index -- no MCP server); uses the test-data-forge skill to verify the required test data exists in the LOCAL database (creating it when missing); opens BOTH the classic webshell and the new SKY UX UI locally, navigates to the exact spec, snips the component in each UI for side-by-side comparison; runs the matching form-lifecycle-check spec-type test (tab / section / action / form lifecycle) in both UIs; and posts a spec-type-specific report comment on the ADO story: Part 1 per spec type (form checklist table, or a 2-line summary for section/tab/action), Part 2 classic and SKY UX snips side by side, Part 3 a generic navigation workflow for both UIs (plus data-setup steps when data was created), then the PASS/FAIL test results and (for forms only) a table of contents. NOTHING is stored locally -- snips live in a %TEMP% folder only long enough to be uploaded as ADO attachments, then the folder is deleted, so the repo stays publishable. Works from any agent surface -- VS Code Copilot, Claude Code, Claude Desktop, or plain CLI. Use whenever the user gives a story id / user story text / spec GUID and wants classic-vs-SKY-UX comparison evidence and test results for a whitelisted component attached to ADO."
+description: "Compare a allowlisted component between classic CRM and SKY UX, run its spec-type checklist, and attach the report to ADO. Given an ADO user story (or a spec GUID) for the classic-CRM to SKY UX migration -- typically a story allowlisting a tab, section, action, or form in the access-resolver: resolves the story to its Infinity spec using ONLY the test-data-forge skill (its GUID index -- no MCP server); uses the test-data-forge skill to verify the required test data exists in the LOCAL database (creating it when missing); opens BOTH the classic webshell and the new SKY UX UI locally, navigates to the exact spec, snips the component in each UI for side-by-side comparison; runs the matching form-lifecycle-check spec-type test (tab / section / action / form lifecycle) in both UIs; and posts a spec-type-specific report comment on the ADO story: Part 1 per spec type (form checklist table, or a 2-line summary for section/tab/action), Part 2 classic and SKY UX snips side by side, Part 3 a generic navigation workflow for both UIs (plus data-setup steps when data was created), then the PASS/FAIL test results and (for forms only) a table of contents. NOTHING is stored locally -- snips live in a %TEMP% folder only long enough to be uploaded as ADO attachments, then the folder is deleted, so the repo stays publishable. Works from any agent surface -- VS Code Copilot, Claude Code, Claude Desktop, or plain CLI. Use whenever the user gives a story id / user story text / spec GUID and wants classic-vs-SKY-UX comparison evidence and test results for a allowlisted component attached to ADO."
 ---
 
-# Classic ↔ SKY UX Whitelist Agent
+# Classic ↔ SKY UX Allowlist Agent
 
 Turn a user story into an ADO report: **spec found (test-data-forge)
 → data verified → both UIs opened → snips captured → spec-type
@@ -15,7 +15,7 @@ muscle. Any surface that can read this file and run PowerShell can execute the
 full flow.
 
 **Storage rule: the repo never holds evidence.** All intermediates go to
-`%TEMP%\classic-skyux-whitelist\<run>` and are deleted after the comment is posted. The
+`%TEMP%\classic-skyux-allowlist\<run>` and are deleted after the comment is posted. The
 ADO comment IS the deliverable.
 
 ---
@@ -27,7 +27,7 @@ One of:
 | Input | Example | How it is resolved |
 |---|---|---|
 | ADO story id | `4042041` | Fetched via ADO REST (`ADO_PAT`, Work Items: Read) — title + description give the component kind and spec GUID |
-| User story text | pasted description | You extract the component kind (Action / Form / Section / Tab) and the spec GUID from the whitelist block |
+| User story text | pasted description | You extract the component kind (Action / Form / Section / Tab) and the spec GUID from the allowlist block |
 | Spec GUID | `970a952b-…` | Resolved directly via test-data-forge (see Phase 1) |
 
 ## Phases (always in this order)
@@ -58,7 +58,7 @@ cd readiness-evidence-poster
 ```
 
 Fetches the story, parses the GUID and component kind, creates
-`%TEMP%\classic-skyux-whitelist\<story>-<slug>\` with `manifest.json`, and prints
+`%TEMP%\classic-skyux-allowlist\<story>-<slug>\` with `manifest.json`, and prints
 `RUN_FOLDER=<path>` for the later phases.
 
 Phase 1 depends on **one thing only: the test-data-forge skill**. This
@@ -86,7 +86,7 @@ conditions and the backing data form / data list:
   and backing `DataForm`/`DataList` ID;
 - `ServiceRevisions` copies and plain referencers are never owners.
 
-The **component kind** comes from the story's whitelist block
+The **component kind** comes from the story's allowlist block
 (`type: ComponentType.Section|Tab|Action|…`), not from words in the title —
 `"Section - X (Tab: Y)"` is a section whose parent is tab Y.
 
@@ -188,7 +188,7 @@ on the story instead of the full evidence comment (see Error handling).
 
   "preconditions": [
     { "kind": "featureFlag", "name": "…", "expected": true },
-    { "kind": "whitelisted", "componentId": "…" },
+    { "kind": "allowlisted", "componentId": "…" },
     { "kind": "role", "name": "…" }
   ],
 
@@ -230,7 +230,7 @@ on the story instead of the full evidence comment (see Error handling).
 | Key | Written by | Used in the comment for |
 |---|---|---|
 | `steps`, `target`, `data`, `manualSteps` | Phase 2 (agent, from data-forge) | Navigation steps for both UIs |
-| `preconditions` | Phase 2 (agent) | Explaining a nav failure caused by a condition (flag off, not whitelisted, missing role) |
+| `preconditions` | Phase 2 (agent) | Explaining a nav failure caused by a condition (flag off, not allowlisted, missing role) |
 | `navResult` | Phase 3 (`src/capture.ts`) | Snip availability; on `failed`, the error code + failed step are reported instead of a snip, and dependent checks are marked BLOCKED |
 | `testResults` | Phase 4 (form-lifecycle-check, copied back) | PASS / FAIL / BLOCKED table + summary line |
 | `environment` | Phase 3 (`src/capture.ts`) | Footer of the comment (where/when the evidence was captured) |
@@ -281,7 +281,7 @@ report** comment on the story instead, so the reason is always visible in ADO:
   (`creation-failed` / `not-found` / `db-not-local`) and the exact error.
 - The failure screenshot, when navigation failed.
 - **Visibility conditions** from `preconditions` (Visible= expressions,
-  required products, whitelist entries).
+  required products, allowlist entries).
 - **Manual steps to create the data / unblock** from `manualSteps`.
 
 The run folder is kept and the plan is NOT cached (it is unproven); fix the

@@ -451,9 +451,9 @@ ${docRows}
     (verdict.verdict === 'VERIFIED'
       ? ''
       : verdict.verdict === 'REVIEW'
-        ? `<p style="background:#fff3cd;padding:8px"><b>⚠️ Verdict: REVIEW — not yet decided; a person must look before this story is ready to be whitelisted.</b> Review items, quoted from the verdict:</p>` +
+        ? `<p style="background:#fff3cd;padding:8px"><b>⚠️ Verdict: REVIEW — not yet decided; a person must look before this story is ready to be allowlisted.</b> Review items, quoted from the verdict:</p>` +
         `<ul>${(verdict.reviews ?? []).map((r) => `<li>${escHtml(humanize(`${r.aspect} — ${(r as { detail?: string }).detail ?? r.text}`))}</li>`).join('')}</ul>`
-        : `<p style="background:#f8d7da;padding:8px"><b>⛔ Verdict: ${verdict.verdict} — NOT ready to be whitelisted.</b> Blockers, quoted from the verdict:</p>` +
+        : `<p style="background:#f8d7da;padding:8px"><b>⛔ Verdict: ${verdict.verdict} — NOT ready to be allowlisted.</b> Blockers, quoted from the verdict:</p>` +
         `<ul>${(verdict.blockers ?? []).map((b) => `<li>${escHtml(humanize(b))}</li>`).join('')}</ul>`) +
     // Optional runs\<id>\data-note.html written by the test-data-forge flow when the LOCAL data could NOT
     // be created: why it is not creatable and the manual steps a person would follow (forge Phase 5).

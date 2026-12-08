@@ -6,7 +6,7 @@
  *   npx tsx src/resolve.ts -- --story 4042041
  *   npx tsx src/resolve.ts -- --guid <spec-guid> --spec-type form --name "Contact Information"
  *
- * Writes <TEMP>\classic-skyux-whitelist\<story>-<slug>\manifest.json and prints RUN_FOLDER=<path>.
+ * Writes <TEMP>\classic-skyux-allowlist\<story>-<slug>\manifest.json and prints RUN_FOLDER=<path>.
  */
 import * as fs from 'node:fs';
 import * as os from 'node:os';
@@ -74,7 +74,7 @@ async function main(): Promise<void> {
     ];
     if (tagHits.length) skip = { tags: [...new Set(tagHits.map((h) => h.tag))], matches: tagHits };
 
-    // Component kind: the whitelist block's `type: ComponentType.X` is authoritative; otherwise
+    // Component kind: the allowlist block's `type: ComponentType.X` is authoritative; otherwise
     // only the leading kind in the title counts ("Unfinished: Section - X (Tab: Y)" — the
     // trailing "(Tab: …)" is the parent context, not the component kind).
     const componentType = /ComponentType\.(\w+)/.exec(description)?.[1];
@@ -87,7 +87,7 @@ async function main(): Promise<void> {
   if (!specType || !name) throw new Error('could not determine --spec-type / --name — pass them explicitly');
 
   // Temp only — nothing is ever written inside the repo except the gitignored plan cache.
-  const folder = path.join(os.tmpdir(), 'classic-skyux-whitelist', `${storyId ?? 'guid'}-${slug(name)}`);
+  const folder = path.join(os.tmpdir(), 'classic-skyux-allowlist', `${storyId ?? 'guid'}-${slug(name)}`);
   fs.mkdirSync(folder, { recursive: true });
 
   // Seed nav-plan.json from the plan cache (plans/<guid>.json, gitignored) when a

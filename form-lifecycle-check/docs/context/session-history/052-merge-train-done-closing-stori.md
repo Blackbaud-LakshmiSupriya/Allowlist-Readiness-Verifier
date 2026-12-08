@@ -1,9 +1,9 @@
 <overview>
-Akshat completed the **Named Recognition whitelist merge train** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) whitelisting action GUIDs in the Named recognition section of the Recognition tab (Revenue Transaction Page). All 3 PRs are now MERGED to master and verified. The current in-flight task: post standard test-case comments on stories 3968485/86/87 (per the resolve-story skill format), close their child Testing tasks if open, then set all 3 stories from Resolved → Closed.
+Akshat completed the **Named Recognition allowlist merge train** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) allowlisting action GUIDs in the Named recognition section of the Recognition tab (Revenue Transaction Page). All 3 PRs are now MERGED to master and verified. The current in-flight task: post standard test-case comments on stories 3968485/86/87 (per the resolve-story skill format), close their child Testing tasks if open, then set all 3 stories from Resolved → Closed.
 </overview>
 
 <history>
-1. (Prior context) July 2026: 14 Documentation tab whitelist PRs merged via cherry-pick merge train; `pr-merge-train` skill created. 2026-08-13: Created the 3 Named Recognition whitelist PRs (561477/78/79), linked work items, renamed stories to `WL:` titles, marked Resolved.
+1. (Prior context) July 2026: 14 Documentation tab allowlist PRs merged via cherry-pick merge train; `pr-merge-train` skill created. 2026-08-13: Created the 3 Named Recognition allowlist PRs (561477/78/79), linked work items, renamed stories to `WL:` titles, marked Resolved.
 
 2. User: "Merge all of them" (2026-08-14) — merge train execution:
    - PR 561477 (Add): merged 11:45 after ~10 min build validation (master had moved overnight, re-queueing builds)
@@ -70,8 +70,8 @@ Backlog (older): delete remote branches `users/akshat/WL-documentation-all-test`
   - Updated this session: exit-code-aware polling snippet + 2 new troubleshooting rows
 - `wl-doc-tab` scratch clone
   - Used for all merge-train git ops; now idle/clean on branch users/akshat/WL-named-recognition-delete (local only; remote deleted)
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist workflow skill (loaded earlier); no changes
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist workflow skill (loaded earlier); no changes
 </important_files>
 
 <next_steps>

@@ -1,5 +1,5 @@
 <overview>
-Akshat is verifying ADO stories for BBCRM UI Model conversions (feature 3968343 "Tab - Activity" on RevenueTransactionPage) using Playwright MCP browser automation against classic UI (crm5740ux UAT) and new UI (app.blackbaud.com SKY shell). All network verification of DataFormInstanceIds is COMPLETE (4/4 both UIs). The CURRENT ACTIVE TASK: user verified story 3968349 ("Add a write-off") himself and asked to (1) resolve it, (2) add a test case "similar to other testing stories I've closed", and (3) "make it WL as well" following the documented whitelist-stories skill procedure. I was mid-investigation of the pattern used on previously closed stories when compaction hit.
+Akshat is verifying ADO stories for BBCRM UI Model conversions (feature 3968343 "Tab - Activity" on RevenueTransactionPage) using Playwright MCP browser automation against classic UI (crm5740ux UAT) and new UI (app.blackbaud.com SKY shell). All network verification of DataFormInstanceIds is COMPLETE (4/4 both UIs). The CURRENT ACTIVE TASK: user verified story 3968349 ("Add a write-off") himself and asked to (1) resolve it, (2) add a test case "similar to other testing stories I've closed", and (3) "make it WL as well" following the documented allowlist-stories skill procedure. I was mid-investigation of the pattern used on previously closed stories when compaction hit.
 </overview>
 
 <history>
@@ -14,7 +14,7 @@ Akshat is verifying ADO stories for BBCRM UI Model conversions (feature 3968343 
 3. User asked for exact URL + clicks to reproduce the `3396b73a…` (Add a write-off) API call — provided step-by-step repro for both UIs (row context menu → "Add a write-off" in new UI; row select → grid action bar in classic; filter Network tab by `createDataFormSession`, call fires on dialog OPEN not save).
 
 4. User found/verified it himself and issued the ACTIVE REQUEST: "3968349 resolve it and add the test case similar to other testing stories i've closed. make it wl as well check the procedure there must be a skill or something somewhere documented."
-   - Loaded the `whitelist-stories` skill (full procedure captured in technical details).
+   - Loaded the `allowlist-stories` skill (full procedure captured in technical details).
    - Fetched 3968349: Active, assigned Akshat, StoryPoints 0.5, iteration B5S2, has child Task 4048547 "Testing" (Active, "Test the story in both Classic and New UI. Estimate: 3 hours", RemainingWork 3, OriginalEstimate 3).
    - Fetched siblings 3968344–3968350: ALL still Active (none resolved yet — so the "closed testing stories" pattern must come from elsewhere).
    - Fetched 3968317/3968323: both reset to New by Lakshmi Supriya Yarramareddy on 7/16, tags now "PM Review Required; RevenueTransactionPage; WL Pending" — NOT the model to copy.
@@ -26,18 +26,18 @@ Akshat is verifying ADO stories for BBCRM UI Model conversions (feature 3968343 
 - ✅ Network verification COMPLETE: all 4 Activity-tab form IDs match spec in both classic and new UI (comparison table delivered). "Write-off installments" absence was a false alarm (unlabeled button).
 - ✅ Repro instructions for `3396b73a…` call delivered; user independently verified story 3968349 works.
 - ✅ All 19 SQL todos done.
-- 🔵 IN PROGRESS — for story 3968349: (a) resolve it, (b) add test case matching pattern of previously closed testing stories, (c) whitelist the action per whitelist-stories skill. Investigation stage: need to inspect work item 4044541 (child of resolved 3968422) to see the finished testing-task/test-case pattern (title, description content, state=Closed?, RemainingWork zeroed?), and check 3968422's comment for the verification-evidence format.
+- 🔵 IN PROGRESS — for story 3968349: (a) resolve it, (b) add test case matching pattern of previously closed testing stories, (c) allowlist the action per allowlist-stories skill. Investigation stage: need to inspect work item 4044541 (child of resolved 3968422) to see the finished testing-task/test-case pattern (title, description content, state=Closed?, RemainingWork zeroed?), and check 3968422's comment for the verification-evidence format.
 - No files modified this segment. No mutations to UAT data.
 </work_done>
 
 <technical_details>
 **ACTIVE TASK SPECIFICS (story 3968349 "Add a write-off"):**
 - State Active → needs Resolved. Assigned to Akshat. Iteration `Products\2026\Block 5\2 MonSun\B5S2 (Jul 06 - Jul 19)`, Area `Products\RDO\BBCRM\BBCRM UI\Fire Bolt`, Tags `RevenueTransactionPage`, Parent 3968343.
-- Whitelist block from its description: `name: 'Add a write-off', id: '8e8601d4-c6df-44cc-b46b-53376865ffe3', type: ComponentType.Action` — Section: Activity (`37062B93-D5A3-478C-A29A-87374CF95053`), Tab: Activity (`44111E42-8C9C-4D5A-B486-E8A23F5C06A5`), Page: RevenueTransactionPage.
+- Allowlist block from its description: `name: 'Add a write-off', id: '8e8601d4-c6df-44cc-b46b-53376865ffe3', type: ComponentType.Action` — Section: Activity (`37062B93-D5A3-478C-A29A-87374CF95053`), Tab: Activity (`44111E42-8C9C-4D5A-B486-E8A23F5C06A5`), Page: RevenueTransactionPage.
 - Existing child Task 4048547 "Testing" (Active, created by Akshat 7/15) — user may want this closed/updated rather than a new test case; the pattern on 3968422's child 4044541 will clarify.
 - 3968422 precedent: Resolved with reason "Code complete and unit tests pass", has child 4044541, NO "WL Pending" tag (whereas Lakshmi's reset stories 3968317/3968323 got "PM Review Required; WL Pending" tags — possibly team lead applies these; do NOT copy those tags blindly).
 
-**Whitelist-stories skill procedure (loaded from `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`):**
+**Allowlist-stories skill procedure (loaded from `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`):**
 - Read `.github/instructions/access-resolver.instructions.md` in skyux-spa-infinity FIRST.
 - Files at `src/app/shared/access-resolver/` (feature-definitions.ts, component-type.ts, constituent/ tab files — but this is RevenueTransactionPage, so check for a revenue-transaction page folder/file).
 - Check ALL access-resolver files for duplicate GUID `8e8601d4…`; if found elsewhere add `context: { sectionId: '<section-GUID>' }`.
@@ -57,7 +57,7 @@ Akshat is verifying ADO stories for BBCRM UI Model conversions (feature 3968343 
 </technical_details>
 
 <important_files>
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - The documented WL procedure the user referred to; full workflow summarized in technical details.
 - `C:\Projects\SkyUX\skyux-spa-infinity\.github\instructions\access-resolver.instructions.md`
   - MUST read before making WL changes (not yet read).

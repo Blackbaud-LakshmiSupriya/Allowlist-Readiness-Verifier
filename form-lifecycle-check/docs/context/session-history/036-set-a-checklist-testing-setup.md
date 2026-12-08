@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its "Unfinished:" stories. Set B (order-variant, 13 stories) was **conclusively proven untestable** in 5740ux — the Tickets product is not installed and zero order records exist. The current active task: user asked to **test all 18 non-order (Set A + Tab) stories against the Excel testing checklist parameters and produce a report** — the same checklist methodology used earlier this session for story 3968323 (both Classic and New UI, ID verification, API payload checks, parity, a11y). I have just batch-fetched all 18 story descriptions with their component IDs/Data Form IDs; actual browser testing has NOT yet started.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its "Unfinished:" stories. Set B (order-variant, 13 stories) was **conclusively proven untestable** in 5740ux — the Tickets product is not installed and zero order records exist. The current active task: user asked to **test all 18 non-order (Set A + Tab) stories against the Excel testing checklist parameters and produce a report** — the same checklist methodology used earlier this session for story 3968323 (both Classic and New UI, ID verification, API payload checks, parity, a11y). I have just batch-fetched all 18 story descriptions with their component IDs/Data Form IDs; actual browser testing has NOT yet started.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved + whitelisted via 7 stacked PRs, merge-trained to master. Feature 3968524 mapped: 31 child stories — Set A non-order section (17 stories + Tab story), Set B order section (13 stories). Set A test URLs delivered using recurring gift record. Set B blocked: exhaustive search proved zero order records (TYPECODE=5) in 5740ux.
+1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved + allowlisted via 7 stacked PRs, merge-trained to master. Feature 3968524 mapped: 31 child stories — Set A non-order section (17 stories + Tab story), Set B order section (13 stories). Set A test URLs delivered using recurring gift record. Set B blocked: exhaustive search proved zero order records (TYPECODE=5) in 5740ux.
 
 2. User asked "Check if we can add an order type revenue transaction"
    - Spec research: `SalesOrder.Add.xml` exists (DataFormInstanceID `3B2319AB-2592-469d-B0E9-B4A46E689BAA`) but gated on Tickets product GUIDs; `AdvanceSales.Page.xml` (pageId `63cf88c0-e7f1-49b4-9628-3762bb495b0f`) is the order-creation UI, gated on product `bb1c17bc-9e0b-4683-b490-ee40d511fa05`
@@ -79,7 +79,7 @@ All actions use Action Context `=Fields!ID` (row-level) or SectionField `ID`/pag
 
 **Playwright/webshell quirks (accumulated):** webshell content in iframes (refs f13eNNN); snapshots >20KB → always `filename:` + grep or `playwright-browser_find` with regex; ExtJS combos need dropdown-img click then option click; refs regenerate after navigation; ~38-85 console errors = baseline noise; keyboard test pattern = evaluate `.focus()` then `press_key Enter`; modal masks dismissed with Escape (possibly twice); New UI titles update asynchronously (~8s waits). Python NOT installed; Node v20.19.0; xlsx parsed via PowerShell System.IO.Compression. ADO MCP intermittent TLS timeouts — retry once.
 
-**Resolve/whitelist skills:** `#resolve` skill (resolve-story) is invoked/active — posts test-case comment (dash-bullet HTML, OUTCOME: PASS), closes Testing task (State+CompletedWork only, never touch RemainingWork), renames `Unfinished:`→`WL:`, sets Resolved. `#whitelist` skill for stacked PRs afterward. Note: 4 Add-group stories are Active; per skill, New-state stories can also be resolved directly.
+**Resolve/allowlist skills:** `#resolve` skill (resolve-story) is invoked/active — posts test-case comment (dash-bullet HTML, OUTCOME: PASS), closes Testing task (State+CompletedWork only, never touch RemainingWork), renames `Unfinished:`→`WL:`, sets Resolved. `#allowlist` skill for stacked PRs afterward. Note: 4 Add-group stories are Active; per skill, New-state stories can also be resolved directly.
 
 **Outstanding loose ends:** obsolete origin branch `users/akshat/WL-activity-all-test` (deletion unconfirmed); stale local `WL-activity-section` checkout in main repo; daily notes missing since 2026-07-17.
 </technical_details>
@@ -93,8 +93,8 @@ All actions use Action Context `=Fields!ID` (row-level) or SectionField `ID`/pag
   - Reference for how checklist testing was executed for 3968323 (API verification patterns, N/A adaptation, evidence artifacts)
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — will be used to resolve stories after user confirms verification
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist stacked-PR workflow for after resolution
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist stacked-PR workflow for after resolution
 - `~/.copilot/fractal/data/daily-notes/` (2026-07-21.md, 2026-07-22.md missing)
   - Need creation + logging of Set B verdict and Set A checklist testing
 </important_files>

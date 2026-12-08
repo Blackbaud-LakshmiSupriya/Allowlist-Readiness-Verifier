@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its 18 non-order "Unfinished:" stories (Set A + Tab story). Set B (13 order-variant stories) was previously proven untestable in 5740ux. The active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in both Classic and New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test documentation data, and mid-testing redirected me to **use an auction donation record instead of the recurring gift** — I've just found candidate auction donation records via Classic UI Transaction search and need to pick one and restart the New UI test flow on it.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its 18 non-order "Unfinished:" stories (Set A + Tab story). Set B (13 order-variant stories) was previously proven untestable in 5740ux. The active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in both Classic and New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test documentation data, and mid-testing redirected me to **use an auction donation record instead of the recurring gift** — I've just found candidate auction donation records via Classic UI Transaction search and need to pick one and restart the New UI test flow on it.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories resolved + whitelisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable — Tickets product not installed, zero order records. All 18 Set A story descriptions batch-fetched from ADO with component IDs/DF IDs (full matrix in technical_details).
+1. (Prior compacted context) All 7 Activity-tab stories resolved + allowlisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable — Tickets product not installed, zero order records. All 18 Set A story descriptions batch-fetched from ADO with component IDs/DF IDs (full matrix in technical_details).
 
 2. User asked to test all non-order stories against the Excel parameters and give a report
    - Asked two clarifications: (a) OK to create/delete test data on the record → **user approved full test**; (b) report format → **chat summary only** (no file)
@@ -95,7 +95,7 @@ DocumentationTypeCode: 0=Note, 1=Media link, 2=Attachment. All data-form actions
   - Reference for checklist execution pattern used on story 3968323 (API verification, N/A adaptations, report format)
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — used to resolve stories after user confirms; contains comment template + task-close gotchas
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Follow-up skill for the WL PR stack after resolution
 - `C:\Users\Akshat.Dalmia\.copilot\attachments\2b7ddb8f-adee-463f-8f82-56388c4f7266-Testing_Checklist - Private Sheet.xlsx`
   - The "excel parameters" source (17-item checklist)
@@ -115,7 +115,7 @@ Immediate:
 6. Classic UI parity spot-checks + keyboard a11y checks
 7. Update SQL todos as groups complete; compile per-story chat report (✅/🚫/❌ per checklist category with evidence)
 8. Create daily notes 2026-07-22 (+ backfill 2026-07-21): Set B verdict, Set A testing
-9. Offer `#resolve` for passing stories (18 IDs), then `#whitelist`
+9. Offer `#resolve` for passing stories (18 IDs), then `#allowlist`
 
 Risks: pre-existing documentation rows on the auction donation record could complicate Notification visibility checks (AnnotationExists) — inspect grid first; webshell session may expire mid-run → ask user to re-login and retry.
 </next_steps>

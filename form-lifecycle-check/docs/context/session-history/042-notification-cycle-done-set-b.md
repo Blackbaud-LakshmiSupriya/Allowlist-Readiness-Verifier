@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its 18 non-order "Unfinished:" stories (Set A, 3968525–3968542). Set B (12 order-variant stories, 3968543–3968555 excl. 3968544 which is already WL:/Resolved) was proven untestable in 5740ux (no ISORDER=1 revenue records). Active tasks: (1) **IMMEDIATE — apply the existing ADO tag "deferred release" to all 12 Set B stories** (user command just received, no work done on it yet), and (2) finish Set A New-UI testing (mid Delete-group cycle: Note-row context menu just opened for Delete), then Classic parity spot-check, then per-story chat report against the Excel checklist, then offer `#resolve` all 18 + `#whitelist`.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its 18 non-order "Unfinished:" stories (Set A, 3968525–3968542). Set B (12 order-variant stories, 3968543–3968555 excl. 3968544 which is already WL:/Resolved) was proven untestable in 5740ux (no ISORDER=1 revenue records). Active tasks: (1) **IMMEDIATE — apply the existing ADO tag "deferred release" to all 12 Set B stories** (user command just received, no work done on it yet), and (2) finish Set A New-UI testing (mid Delete-group cycle: Note-row context menu just opened for Delete), then Classic parity spot-check, then per-story chat report against the Excel checklist, then offer `#resolve` all 18 + `#allowlist`.
 </overview>
 
 <history>
-1. (Prior compacted context) Activity-tab stories all resolved/whitelisted. Feature 3968524 mapped: Set A (18 non-order) testable, Set B untestable. On auction donation record `c0a8e73c-3767-44f0-9239-cd643ec204ff`, verified: 3968525 Tab, 3968526 Section, 3968533 Add group, 3968534 Add Note, 3968535 Add Media, 3968536 Add Attachment, 3968537 Edit Note, 3968538 Edit Media, 3968539 Edit Attachment, 3968527 Open file (OpenUrl new tab), 3968528 Open file (DownloadFile), 3968530 Notification Add (saved — triggered full page reload, banner appeared).
+1. (Prior compacted context) Activity-tab stories all resolved/allowlisted. Feature 3968524 mapped: Set A (18 non-order) testable, Set B untestable. On auction donation record `c0a8e73c-3767-44f0-9239-cd643ec204ff`, verified: 3968525 Tab, 3968526 Section, 3968533 Add group, 3968534 Add Note, 3968535 Add Media, 3968536 Add Attachment, 3968537 Edit Note, 3968538 Edit Media, 3968539 Edit Attachment, 3968527 Open file (OpenUrl new tab), 3968528 Open file (DownloadFile), 3968530 Notification Add (saved — triggered full page reload, banner appeared).
 
 2. This segment — **Notification Edit/Delete verification (3968529/31/32)**:
    - Page reloaded via navigate with active-tab URL param; grid loaded (waited for "Fractal Test Media")
@@ -40,7 +40,7 @@ Remaining Set A work:
 - [ ] SQL todos: delete-group→done, classic-parity, report
 - [ ] Per-story chat report (18 rows × Excel checklist)
 - [ ] Daily notes 2026-07-22/23 + backfill 2026-07-21
-- [ ] Offer #resolve all 18 + #whitelist
+- [ ] Offer #resolve all 18 + #allowlist
 - [ ] Cleanup: fractal-test-attachment.txt (cwd + .playwright-mcp copies)
 </work_done>
 
@@ -95,7 +95,7 @@ Remaining Set A work:
   - Test file — delete both at end
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — test-case comment format, task-close gotchas, Unfinished:→WL: rename
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Follow-up WL PR skill
 - `C:\Users\Akshat.Dalmia\.copilot\attachments\2b7ddb8f-adee-463f-8f82-56388c4f7266-Testing_Checklist - Private Sheet.xlsx`
   - Excel checklist driving report format
@@ -115,6 +115,6 @@ Then resume Set A finish line:
 6. SQL todos: delete-group→done, classic-parity→done, report→in_progress
 7. Compile per-story chat report (18 × Excel categories with evidence GUIDs)
 8. Daily notes 2026-07-23 + backfill 21st/22nd
-9. Offer #resolve all 18 + #whitelist
+9. Offer #resolve all 18 + #allowlist
 10. Cleanup test files
 </next_steps>

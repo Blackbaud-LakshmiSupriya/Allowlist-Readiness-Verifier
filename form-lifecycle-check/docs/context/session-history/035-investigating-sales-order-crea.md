@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage, 31 child stories) toward eventual `#resolve` + `#whitelist` of its "Unfinished:" stories. Set A (non-order Documentation section, 17 stories) has test URLs delivered with an existing recurring gift record. Set B (order Documentation section, 13 stories) was proven to have **zero existing order records** in test DB 5740ux. The current active task: user asked "Check if we can add an order type revenue transaction" — i.e., can we *create* a sales order in 5740ux to unblock Set B testing. Spec research found the Add form exists but is product-gated; a live browser test of the Advance Sales page was just initiated when the webshell session bounced to the Blackbaud sign-in page (session expired).
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage, 31 child stories) toward eventual `#resolve` + `#allowlist` of its "Unfinished:" stories. Set A (non-order Documentation section, 17 stories) has test URLs delivered with an existing recurring gift record. Set B (order Documentation section, 13 stories) was proven to have **zero existing order records** in test DB 5740ux. The current active task: user asked "Check if we can add an order type revenue transaction" — i.e., can we *create* a sales order in 5740ux to unblock Set B testing. Spec research found the Add form exists but is product-gated; a live browser test of the Advance Sales page was just initiated when the webshell session bounced to the Blackbaud sign-in page (session expired).
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved, whitelisted via 7 stacked PRs, merge-trained to master. `revenueTransactionPage` registration in `allowed-features.ts` commented out (production-safe). Feature 3968524 mapped: Set A/Set B sections, all 31 stories, 6 Delete actions; Set A test URLs delivered.
+1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved, allowlisted via 7 stacked PRs, merge-trained to master. `revenueTransactionPage` registration in `allowed-features.ts` commented out (production-safe). Feature 3968524 mapped: Set A/Set B sections, all 31 stories, 6 Delete actions; Set A test URLs delivered.
 
 2. Searched for an existing sales order record (ISORDER=true) for Set B — exhaustively proven none exist:
    - Transaction search combo: only 9 standard revenue types, no "Order"
@@ -85,8 +85,8 @@ No file changes this segment (read-only spec greps + browser automation).
   - RevenueTransactionPage spec; Documentation tab/sections for feature 3968524
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill for resolving verified stories (needed once Documentation Set A stories verified)
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist stacked-PR workflow skill (needed when 3968524 stories get whitelisted)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist stacked-PR workflow skill (needed when 3968524 stories get allowlisted)
 </important_files>
 
 <next_steps>

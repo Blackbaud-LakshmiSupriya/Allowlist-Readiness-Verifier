@@ -1,9 +1,9 @@
 <overview>
-Akshat is completing the **whitelist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. After 14 stacked PRs (556854–556867) were created, a CodeRabbit comment revealed the Add action group needed Note/Media link/Attachment nested in its `descendants` — that fix was completed (branches rebuilt + force-pushed, thread resolved). Approvals then arrived and the user said "time to merge" — I am now running the **merge train**: PR 1 merged, PR 2 cherry-picked/pushed/autocomplete-set, 12 more to go.
+Akshat is completing the **allowlist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. After 14 stacked PRs (556854–556867) were created, a CodeRabbit comment revealed the Add action group needed Note/Media link/Attachment nested in its `descendants` — that fix was completed (branches rebuilt + force-pushed, thread resolved). Approvals then arrived and the user said "time to merge" — I am now running the **merge train**: PR 1 merged, PR 2 cherry-picked/pushed/autocomplete-set, 12 more to go.
 </overview>
 
 <history>
-1. (Prior compacted context) All 14 stacked PRs 556854–556867 created for the Documentation tab whitelist, work items linked, Slack approval message delivered. CodeRabbit comment on PR 556859 found the Add-group nesting error; `fix_stack.js` was written but not yet run.
+1. (Prior compacted context) All 14 stacked PRs 556854–556867 created for the Documentation tab allowlist, work items linked, Slack approval message delivered. CodeRabbit comment on PR 556859 found the Add-group nesting error; `fix_stack.js` was written but not yet run.
 
 2. User: "fix everywhere / multiple PRs need fixing" (continuation of fix work):
    - Ran `node fix_stack.js` — rebuilt branches 4–14 with Note/Media link/Attachment nested inside Add's `descendants`, rebuilt test branch. Output verified: "DIFF tip vs test branch: EMPTY - OK", "Commits master..tip: 14"
@@ -73,12 +73,12 @@ In progress / NOT yet done:
 - `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\fix_stack.js` + `build_stack.js` + `build_stack.py`
    - Scratch generators — DELETE after train completes
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\documentation-tab.ts`
-   - The whitelist file; final content = tip of WL-doc-delete-attachment (3405953)
+   - The allowlist file; final content = tip of WL-doc-delete-attachment (3405953)
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\revenue-transaction-page.ts`
    - Modified only in PR 1 (documentationTab import + registration) — already merged
 - `~/.copilot/fractal/data/daily-notes/2026-07-23.md`
    - Has PR-creation + fix log entries; needs merge-train completion entry
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
    - Governing skill; candidate updates after round: nested action-group pattern, stacked-branch exception, users/akshat/ prefix
 </important_files>
 
@@ -97,5 +97,5 @@ In progress / NOT yet done:
 3. After 14/14: verify master contains full documentation-tab.ts (diff vs test branch content), report summary table with merge commits to user.
 4. Append merge-train entry to daily notes 2026-07-23.md.
 5. Cleanup: delete scratch scripts (build_stack.js, build_stack.py, fix_stack.js), delete remote test branches `users/akshat/WL-documentation-all-test` and stale `users/akshat/WL-activity-all-test` (confirm with user first).
-6. Optional follow-ups user may request: #resolve for the 14 stories (3968525–3968528, 3968533–3968542 — note some may already be Resolved; whitelisting completes them), skill doc updates.
+6. Optional follow-ups user may request: #resolve for the 14 stories (3968525–3968528, 3968533–3968542 — note some may already be Resolved; allowlisting completes them), skill doc updates.
 </next_steps>

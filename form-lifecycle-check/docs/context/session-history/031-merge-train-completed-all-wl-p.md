@@ -1,9 +1,9 @@
 <overview>
-Akshat completed the full lifecycle of 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): verified, resolved with "WL:" titles, raised as 7 stacked whitelist PRs (555637–555643), and — after his manual squash-merge of PR 1 broke the stack — I ran a **merge train** that successfully rebased and merged all remaining 6 PRs to master. That work is fully done and verified. A new request just arrived: work item **3968524** — the user wants me to find where the items in that story are located in CRM so he can test them, and provide test URLs (Classic + New UI).
+Akshat completed the full lifecycle of 7 ADO "Unfinished" UI Model stories under feature 3968343 ("Tab - Activity" on RevenueTransactionPage): verified, resolved with "WL:" titles, raised as 7 stacked allowlist PRs (555637–555643), and — after his manual squash-merge of PR 1 broke the stack — I ran a **merge train** that successfully rebased and merged all remaining 6 PRs to master. That work is fully done and verified. A new request just arrived: work item **3968524** — the user wants me to find where the items in that story are located in CRM so he can test them, and provide test URLs (Classic + New UI).
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 stories resolved via `resolve-story` skill; 7 stacked PRs created; `revenueTransactionPage` registration in `allowed-features.ts` commented out for production safety; `whitelist-stories` skill updated with permanent hidden-registration rule; explainer comment added and stack rebased (tip 645f2682 pre-merge).
+1. (Prior compacted context) All 7 stories resolved via `resolve-story` skill; 7 stacked PRs created; `revenueTransactionPage` registration in `allowed-features.ts` commented out for production safety; `allowlist-stories` skill updated with permanent hidden-registration rule; explainer comment added and stack rebased (tip 645f2682 pre-merge).
 
 2. User merged PR 555637 (Activity tab) via ADO UI → PRs 2–7 got merge conflicts. After explaining the plan and safety guarantees, user said "merge all of them for me safely" (approvals already existed):
    - Created scratch clone `wl-merge-train` (blob:none) in the chat scratch dir
@@ -62,13 +62,13 @@ Not started:
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Source-of-truth log; contains full merge-train completion table and all prior stack history
 - `src/app/shared/access-resolver/revenue/activity-tab.ts` (skyux-spa-infinity, now on master)
-  - Final merged whitelist hierarchy: Tab Activity (44111e42-8c9c-4d5a-b486-e8a23f5c06a5) → Section Activity (37062b93-d5a3-478c-a29a-87374cf95053) → 5 actions: Skip installment (3ee25901), Undo skip (3a26b723), Write-off installments (da65f5ef), Add a write-off (8e8601d4), Manage write-offs (149212a5)
+  - Final merged allowlist hierarchy: Tab Activity (44111e42-8c9c-4d5a-b486-e8a23f5c06a5) → Section Activity (37062b93-d5a3-478c-a29a-87374cf95053) → 5 actions: Skip installment (3ee25901), Undo skip (3a26b723), Write-off installments (da65f5ef), Add a write-off (8e8601d4), Manage write-offs (149212a5)
 - `src/app/shared/access-resolver/allowed-features.ts` (on master)
   - Fundraising Catalog block has `//revenueFunctionalArea,` and `//revenueTransactionPage,` both commented with explainer lines; import removed — production-safe
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill; contains test URLs/record IDs needed for the new 3968524 locate-and-test task
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist workflow skill (updated earlier with hidden-registration rule, stacking, users/akshat/ prefix)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist workflow skill (updated earlier with hidden-registration rule, stacking, users/akshat/ prefix)
 </important_files>
 
 <next_steps>

@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its 18 non-order "Unfinished:" stories (Set A). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in Classic + New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test data, and directed me to use an **auction donation record** — I switched to it, verified Tab/Section/action-visibility stories, and was just about to click "Note" in the section Add dropdown to start Add-group form tests.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its 18 non-order "Unfinished:" stories (Set A). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in Classic + New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test data, and directed me to use an **auction donation record** — I switched to it, verified Tab/Section/action-visibility stories, and was just about to click "Note" in the section Add dropdown to start Add-group form tests.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories resolved + whitelisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable. Full test matrix with all XML/DF IDs fetched from ADO (in technical_details). User approved full test with data creation; report = chat summary only. On the recurring gift record, verified: 3968525 tab ✅, 3968526 section ✅, 3968533 Add dropdown ✅ — but grid was empty.
+1. (Prior compacted context) All 7 Activity-tab stories resolved + allowlisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable. Full test matrix with all XML/DF IDs fetched from ADO (in technical_details). User approved full test with data creation; report = chat summary only. On the recurring gift record, verified: 3968525 tab ✅, 3968526 section ✅, 3968533 Add dropdown ✅ — but grid was empty.
 
 2. User: **"use auction donation"** — switch test record
    - Found candidates via Classic Transaction search; picked **`c0a8e73c-3767-44f0-9239-cd643ec204ff`** (7/9/2026 $2,500, "1014-1203NewHHMember Household", lookup 8-10003310, rev-10002008)
@@ -35,7 +35,7 @@ Not done:
 - [ ] Notification full cycle: Add (DF 206a9a13) → Edit (DF 662fabaf) → Delete (recordop 38a1ec6f)
 - [ ] Delete ×3 on MY created rows (recordops 7ca24f25 / 0eeb0580 / df9f3658) — leaves pre-existing 3 rows intact
 - [ ] Classic UI parity spot-checks
-- [ ] Chat report + daily notes 2026-07-21/22 + offer #resolve/#whitelist
+- [ ] Chat report + daily notes 2026-07-21/22 + offer #resolve/#allowlist
 </work_done>
 
 <technical_details>
@@ -102,7 +102,7 @@ DocumentationTypeCode: 0=Note, 1=Media link, 2=Attachment. 4 Add-group stories A
   - Reference checklist-execution pattern from story 3968323
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — test-case comment template, task-close gotchas (no RemainingWork edits), title rename Unfinished:→WL:
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Follow-up WL PR skill
 - `C:\Users\Akshat.Dalmia\.copilot\attachments\2b7ddb8f-adee-463f-8f82-56388c4f7266-Testing_Checklist - Private Sheet.xlsx`
   - The "excel parameters" (17-item checklist)
@@ -123,7 +123,7 @@ Immediate (menu f28e862 was open with Note/Media link/Attachment buttons):
 7. Classic UI parity spot-check: open same record in webshell, verify Documentation tab + grid + Add menu exist
 8. Update SQL todos as groups finish; compile per-story chat report (✅/🚫/❌ per checklist category with evidence)
 9. Create daily notes 2026-07-22 (+ backfill 2026-07-21)
-10. Offer `#resolve` for all 18 (or passing subset), then `#whitelist`
+10. Offer `#resolve` for all 18 (or passing subset), then `#allowlist`
 
 Risks: Attachment add may require real file upload (playwright-browser_file_upload can handle); page refresh after each save invalidates refs; if webshell/app session expires ask user to re-login.
 </next_steps>

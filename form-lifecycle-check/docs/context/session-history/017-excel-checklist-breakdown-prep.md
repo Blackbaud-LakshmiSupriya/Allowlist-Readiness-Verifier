@@ -50,7 +50,7 @@ Excel checklist re-parsed — exact items (Amith sheet, 20-item superset):
 (Akshat sheet = same minus #19/20, and #14+15 merged into "appropriate post submission event". Status values: ⬜ Pending / 🚫 Not Applicable / ✅ Passed / ❌ Failed.)
 
 Honest per-item status for feature 3968343 stories (for building the breakdown):
-- Items 1–3: ✅ all stories (hosted new UI used instead of local SPA; GUIDs verified against spec/whitelist blocks)
+- Items 1–3: ✅ all stories (hosted new UI used instead of local SPA; GUIDs verified against spec/allowlist blocks)
 - Item 4: form IDs verified in SPEC (skip 7489a82b, undo record-op 091bc2db, WO-installments b29bfc1b, add-WO 3396b73a, manage-WO 901112ff); network-level confirm only for skip (classic)
 - Item 5: ✅ for skip + add-write-off saves (classic faults 1383/1392, confirm1178); new UI write-off inspected via inline error (server msg)
 - Item 6: not explicitly counted — mark honestly (⬜/partial)

@@ -139,7 +139,7 @@ $guidPattern = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $runner = Join-Path $root 'form-lifecycle-check'
 $parity = Join-Path $root 'component-parity-check'
-$whitelist = Join-Path $root 'readiness-evidence-poster'
+$allowlist = Join-Path $root 'readiness-evidence-poster'
 $localCrmFile = Join-Path $PSScriptRoot 'local-crm.json'
 $recordsFile = Join-Path $PSScriptRoot 'records.json'
 $lockFile = Join-Path (Join-Path $PSScriptRoot 'runs') '.lock'
@@ -496,7 +496,7 @@ $required = @(
   (Join-Path $PSScriptRoot 'src\post.ts'),
   (Join-Path $PSScriptRoot 'src\ado.ts'),
   (Join-Path $PSScriptRoot 'src\mcp-index.ts'),
-  (Join-Path $whitelist 'src\sky-dev-url.ts'),
+  (Join-Path $allowlist 'src\sky-dev-url.ts'),
   (Join-Path $runner 'Run-FormLifecycle.ps1'),
   (Join-Path $runner 'src\tools\ado.ts'),
   (Join-Path $runner 'src\tools\spec-index.ts'),

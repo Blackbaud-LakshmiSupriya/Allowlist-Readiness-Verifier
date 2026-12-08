@@ -2,7 +2,7 @@
 
 User story in → spec-type-formatted ADO evidence comment out, with the data
 guaranteed to exist and the component snipped in **both** UIs. **Nothing is
-stored locally** — all intermediates live in `%TEMP%\classic-skyux-whitelist\<run>` and
+stored locally** — all intermediates live in `%TEMP%\classic-skyux-allowlist\<run>` and
 are deleted once the comment is posted, so the repo is always publishable.
 
 ## End-to-end flow
@@ -21,7 +21,7 @@ flowchart TD
     S -->|Phase 1| R["Run-EvidencePoster.ps1 -Story <id>
     story → spec GUID + kind (action/form/section/tab)
     GUID → spec via test-data-forge index
-    create %TEMP%\classic-skyux-whitelist\<run>\manifest.json"]
+    create %TEMP%\classic-skyux-allowlist\<run>\manifest.json"]
 
     R -->|Phase 2| F["test-data-forge skill
     data exists? → use it

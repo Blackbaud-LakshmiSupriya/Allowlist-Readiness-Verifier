@@ -83,7 +83,7 @@ async function main(): Promise<void> {
   const summary = [...counts.entries()].map(([v, n]) => `${n} ${v}`).join(' · ');
   const body =
     `<h3>Readiness status — feature ${feature}</h3>` +
-    `<p>${esc(summary)} (${rows.length} testing stor${rows.length === 1 ? 'y' : 'ies'}; VERIFIED = ready to be whitelisted; local CRM, classic + SKY UX)</p>` +
+    `<p>${esc(summary)} (${rows.length} testing stor${rows.length === 1 ? 'y' : 'ies'}; VERIFIED = ready to be allowlisted; local CRM, classic + SKY UX)</p>` +
     `<table><tr><th>Story</th><th>Component</th><th>Verdict</th><th>Last run</th><th>Note</th></tr>` +
     rows
       .map(

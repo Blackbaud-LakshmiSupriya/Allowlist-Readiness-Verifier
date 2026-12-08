@@ -1,14 +1,14 @@
 <overview>
-Akshat is verifying and closing out ADO stories for BBCRM UI Model conversions (feature 3968343 "Tab - Activity" on RevenueTransactionPage), using Playwright MCP browser automation against classic UI (crm5740ux UAT) and new UI (app.blackbaud.com SKY shell). The active task was: resolve story 3968349 ("Add a write-off") which the user verified himself, add a test-case comment matching his previously closed WL stories, close the child Testing task, and optionally whitelist the action. Part A (comment + task close + resolve) is now COMPLETE; the user explicitly declined Part B (the WL code change/PR) for now.
+Akshat is verifying and closing out ADO stories for BBCRM UI Model conversions (feature 3968343 "Tab - Activity" on RevenueTransactionPage), using Playwright MCP browser automation against classic UI (crm5740ux UAT) and new UI (app.blackbaud.com SKY shell). The active task was: resolve story 3968349 ("Add a write-off") which the user verified himself, add a test-case comment matching his previously closed WL stories, close the child Testing task, and optionally allowlist the action. Part A (comment + task close + resolve) is now COMPLETE; the user explicitly declined Part B (the WL code change/PR) for now.
 </overview>
 
 <history>
 1. (Prior compacted segments) Researched browser automation (Playwright MCP chosen). Verified stories 3968323, 3968317, 3968422 (spec contradiction on 3968422 → PM comment tagging Deepinder posted). Tested all 7 child stories of feature 3968343 in both UIs against Akshat's Excel checklist. Network-verified all 4 Activity-tab DataFormInstanceIds on a NEW $500 recurring gift in BOTH UIs (identical form IDs, no data mutated). User verified the Add-a-write-off form himself.
 
 2. User asked: "3968349 resolve it and add the test case similar to other testing stories i've closed. make it wl as well check the procedure there must be a skill or something somewhere documented."
-   - Loaded whitelist-stories skill; investigated resolve patterns (3968434 by Snehaja, task 4044541 close pattern).
+   - Loaded allowlist-stories skill; investigated resolve patterns (3968434 by Snehaja, task 4044541 close pattern).
    - Read `.github/instructions/access-resolver.instructions.md` (mandatory pre-WL read), `revenue-functional-area.ts`, `constituent-page.ts`, `feature-definitions.ts`.
-   - Confirmed no revenue-transaction structure exists in access-resolver; GUID `8e8601d4…` not whitelisted anywhere; remote has many `WL-*` branches (incl. `users/akshat/WL-interaction-documentation` — his branch naming uses `users/akshat/`).
+   - Confirmed no revenue-transaction structure exists in access-resolver; GUID `8e8601d4…` not allowlisted anywhere; remote has many `WL-*` branches (incl. `users/akshat/WL-interaction-documentation` — his branch naming uses `users/akshat/`).
    - Presented 2-part plan (A: ADO resolve flow; B: WL PR via project session since local repo is read-only).
 
 3. User responded: **"Only part A"** — and the test comment must match his previous WL stories' comments ("more of a testcase of what i've done"), not a summary sentence.
@@ -44,7 +44,7 @@ Most recent action: story resolve returned success — need to confirm completio
 **Story 3968349 facts:** "Unfinished: Action - Add a write-off (Tab: Activity > Section: Activity)", parent 3968343, iteration B5S2 (Jul 06–19), area `Products\RDO\BBCRM\BBCRM UI\Fire Bolt`. WL block in description: name 'Add a write-off', id `8e8601d4-c6df-44cc-b46b-53376865ffe3`, ComponentType.Action. Form ID `3396b73a-1111-4bb7-9ae4-08506fa3be76`, context expression `DETAILID|INSTALLMENTNUMBER`. Test record: $500 RG `58B53EA7-3DE4-4AB8-9C60-8A9D9AF8A4A3` (Mark D. Adamson).
 
 **WL knowledge (for when user asks later):**
-- access-resolver instructions file read in full: WhiteListingComp needs name/id/type; omit `descendants` if empty; duplicate action GUIDs elsewhere need `context: { sectionId }`; new tab file + register in page file.
+- access-resolver instructions file read in full: AllowListingComp needs name/id/type; omit `descendants` if empty; duplicate action GUIDs elsewhere need `context: { sectionId }`; new tab file + register in page file.
 - No revenue-transaction folder exists; Fundraising Catalog in `allowed-features.ts` has empty descendants, `revenueFunctionalArea` commented out (lines 44-51).
 - Would need: `revenue-transaction/activity-tab.ts` (Tab `44111E42-8C9C-4D5A-B486-E8A23F5C06A5` → Section `37062B93-D5A3-478C-A29A-87374CF95053` → Action `8E8601D4…`), `revenue-transaction/revenue-transaction-page.ts` (Page `387f861b-6c03-486c-9ff5-9cc5bb7a5275`, ComponentType.Page — model on constituent-page.ts), register under Fundraising Catalog.
 - GUIDs `8e8601d4`, `37062b93`, `44111e42` all NEW to access-resolver — no `context` needed.
@@ -64,10 +64,10 @@ Most recent action: story resolve returned success — need to confirm completio
 - `C:\Projects\SkyUX\skyux-spa-infinity\.github\instructions\access-resolver.instructions.md`
   - Mandatory WL procedure — READ in full this segment. Template + duplicate-GUID rule + register-in-page-file steps.
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\allowed-features.ts`
-  - Root whitelist tree; Fundraising Catalog empty, revenueFunctionalArea commented (44-51). Target for future WL registration.
+  - Root allowlist tree; Fundraising Catalog empty, revenueFunctionalArea commented (44-51). Target for future WL registration.
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\constituent\constituent-page.ts`
   - Page-node pattern to copy for a future revenue-transaction-page.ts (ComponentType.Page + descendants array).
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - WL branch/PR/link/Slack procedure (skill still active in context).
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - NOT yet created — should log today's resolve + agent activity.

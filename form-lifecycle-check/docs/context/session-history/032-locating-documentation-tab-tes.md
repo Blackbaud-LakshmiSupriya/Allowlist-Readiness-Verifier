@@ -1,5 +1,5 @@
 <overview>
-Akshat previously completed the full lifecycle of 7 "Unfinished" Activity-tab stories (feature 3968343) — resolved, whitelisted via 7 stacked PRs, and merge-trained to master. He then moved to the next feature: **3968524 "Tab - Documentation"** on RevenueTransactionPage. He asked me to locate its items in CRM for testing, examined the 6 Delete actions in detail, and now wants me to find a **sales order record** (ISORDER = true) in the test DB so he can test Set B (the order-variant Documentation section). I'm mid-search in the Playwright browser (he just logged in).
+Akshat previously completed the full lifecycle of 7 "Unfinished" Activity-tab stories (feature 3968343) — resolved, allowlisted via 7 stacked PRs, and merge-trained to master. He then moved to the next feature: **3968524 "Tab - Documentation"** on RevenueTransactionPage. He asked me to locate its items in CRM for testing, examined the 6 Delete actions in detail, and now wants me to find a **sales order record** (ISORDER = true) in the test DB so he can test Set B (the order-variant Documentation section). I'm mid-search in the Playwright browser (he just logged in).
 </overview>
 
 <history>
@@ -62,12 +62,12 @@ No file changes this segment (read-only ADO queries + browser).
 <important_files>
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill for resolving verified stories; contains test URL patterns, record IDs, RevenueTransactionPage pageId — will be used again once Documentation stories are verified
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist workflow skill (stacked PRs, users/akshat/ prefix, hidden-registration rule) — will be needed when 3968524's stories get whitelisted
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist workflow skill (stacked PRs, users/akshat/ prefix, hidden-registration rule) — will be needed when 3968524's stories get allowlisted
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Source-of-truth log with merge-train completion; new activity for 3968524 testing should be logged in today's notes (2026-07-21)
 - `src/app/shared/access-resolver/revenue/activity-tab.ts` (skyux-spa-infinity master)
-  - Prior feature's merged whitelist file; the Documentation tab will likely become a sibling file (e.g., documentation-tab.ts) when whitelisting starts
+  - Prior feature's merged allowlist file; the Documentation tab will likely become a sibling file (e.g., documentation-tab.ts) when allowlisting starts
 - `C:\Users\AKSHAT~1.DAL\AppData\Local\Temp\1784620603727-copilot-tool-output-ir7hrm.txt`
   - Saved webshell home snapshot (likely stale; re-snapshot after navigation)
 </important_files>

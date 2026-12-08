@@ -12,7 +12,7 @@ Akshat is verifying and closing out ADO "Unfinished" UI Model stories for BBCRM 
    - Logged to daily notes; reported with summary table
 
 3. User: "create a skill that does this"
-   - Inspected `~/.copilot/skills/` structure and whitelist-stories SKILL.md frontmatter format
+   - Inspected `~/.copilot/skills/` structure and allowlist-stories SKILL.md frontmatter format
    - Created folder + `~/.copilot/skills/resolve-story/SKILL.md` (6947 chars) — trigger `#resolve [story-id]`, 7-step workflow, comment template, task-close gotchas, batch mode, reference context, checklist
 
 4. User: "You missed one thing — 'Unfinished' needs to be changed to 'WL' in the story title. Add that to the skill as well."
@@ -53,7 +53,7 @@ IN PROGRESS (immediate task):
 
 **ADO IDs:** Akshat `050de5de-e3c5-6826-b2ef-18e424034959`; project Products `f565481a-7bc9-4083-95d5-4f953da6d499`; repo skyux-spa-infinity `d50dc6ab-727e-4fa7-8691-0ad1f350e9ce`. Story link pattern: `https://dev.azure.com/blackbaud/Products/_workitems/edit/{id}`.
 
-**WL code-change (Part B, still deferred):** whitelist-stories skill loaded in context; would need new `revenue-transaction/` structure in access-resolver (page `387f861b…`, tab `44111E42…`, section `37062B93…`) under Fundraising Catalog; local repo read-only — needs create_session (project_id `48842edc-73d1-4021-8e2e-224076533de3`). Suggested batching all 7 sibling stories into one WL PR.
+**WL code-change (Part B, still deferred):** allowlist-stories skill loaded in context; would need new `revenue-transaction/` structure in access-resolver (page `387f861b…`, tab `44111E42…`, section `37062B93…`) under Fundraising Catalog; local repo read-only — needs create_session (project_id `48842edc-73d1-4021-8e2e-224076533de3`). Suggested batching all 7 sibling stories into one WL PR.
 
 **Env:** date 2026-07-17 (Thu); tomorrow Friday = timesheet reminder; ADO MCP intermittent TLS timeouts — retry once.
 </technical_details>
@@ -63,7 +63,7 @@ IN PROGRESS (immediate task):
   - The new skill created this segment (6947 chars). **NEEDS EDIT**: add title-rename step (Unfinished:→WL:). Current structure: frontmatter → Trigger → What This Does (4-item list) → Prerequisites → Workflow Steps 1-7 (Fetch Story / Check Child Task / Post Comment / Close Task / Resolve Story / Log Daily Notes / Report) → Order of Operations → Batch Mode → Reference (test record + URLs) → Checklist. Insert rename either into Step 5's update ops or as a new step; also update "What This Does", "Order of Operations", and Checklist.
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Today's daily notes; Agent Activity Log has entries for 3968349 + 3968350 resolves. Could append title-rename note.
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Template for skill file format (frontmatter style); also the companion skill for the deferred WL PR work.
 </important_files>
 

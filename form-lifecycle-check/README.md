@@ -1,6 +1,6 @@
 # form-lifecycle-check
 
-> Part of the [whitelist-readiness-verifier](../README.md) repo. Architecture, diagrams and a beginner's guide: [docs/architecture.md](docs/architecture.md).
+> Part of the [Allowlist-Readiness-Verifier](../README.md) repo. Architecture, diagrams and a beginner's guide: [docs/architecture.md](docs/architecture.md).
 
 Config-driven Playwright checklist testing for Blackbaud CRM page components — **tabs, sections and
 actions** — verified in **both** the classic webshell (ExtJS) and the new SKY UX UI, with network

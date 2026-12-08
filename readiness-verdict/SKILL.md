@@ -1,9 +1,9 @@
 ---
-name: whitelist-readiness
-description: Decide whether an Azure DevOps story (a tab, section or action converted to SKY UX) is READY TO BE WHITELISTED, by running it in both the classic webshell and SKY UX on the developer's LOCAL CRM and judging the evidence with fixed rules. Takes a story id or a whole feature / epic id; sets itself up on a new machine; creates missing local test data through test-data-forge; renders the evidence comment and posts it automatically whatever the verdict is (standing go, recorded 2026-11-17/18/19: VERIFIED as evidence, FAILED with a blockers banner, REVIEW with a review banner; only ENV_MISMATCH never posts); a LEGACY-ONLY story is tagged Deferred with the standard comment automatically too (standing go 2026-12-02). It does NOT whitelist anything (that is the Infinity change + pull request).
+name: allowlist-readiness
+description: Decide whether an Azure DevOps story (a tab, section or action converted to SKY UX) is READY TO BE ALLOWLISTED, by running it in both the classic webshell and SKY UX on the developer's LOCAL CRM and judging the evidence with fixed rules. Takes a story id or a whole feature / epic id; sets itself up on a new machine; creates missing local test data through test-data-forge; renders the evidence comment and posts it automatically whatever the verdict is (standing go, recorded 2026-11-17/18/19: VERIFIED as evidence, FAILED with a blockers banner, REVIEW with a review banner; only ENV_MISMATCH never posts); a LEGACY-ONLY story is tagged Deferred with the standard comment automatically too (standing go 2026-12-02). It does NOT allowlist anything (that is the Infinity change + pull request).
 ---
 
-# whitelist-readiness
+# allowlist-readiness
 
 Everything runs in a shell. Your job is to run the commands below, read the files they produce, relay what
 they say, and ask the person only for the decisions the scripts ask for. You never type ids, captions, SQL,
@@ -12,8 +12,8 @@ The ONLY comment that may reach a story is the one `src/post.ts` renders and upl
 a comment yourself through any other channel (the ADO REST API, an MCP tool, `gh`, a browser) — a short
 hand-written summary on the story is a rule breach, not a shortcut, whatever the verdict says.
 
-Words matter here. **VERIFIED means "ready to be whitelisted"**, nothing more. Whitelisting itself is a
-change in the Infinity repo (the component GUID added to the whitelisted section) plus a pull request, and
+Words matter here. **VERIFIED means "ready to be allowlisted"**, nothing more. Allowlisting itself is a
+change in the Infinity repo (the component GUID added to the allowlisted section) plus a pull request, and
 this skill never does it.
 
 ## 0. Where things are
@@ -168,7 +168,7 @@ nothing (there is no verdict to record).
 
 | Code | Verdict | What you say and do |
 |---|---|---|
-| 0 | VERIFIED | "ready to be whitelisted" — quote the verdict (`runs\<id>\verdict.json`, `markdown` field); the run has already posted the comment (default since 2026-12-08, standing go 2026-11-17; `posted.json` prevents a double post) — `-Post` only if the run was started with `-NoPost` / `-DryRun` |
+| 0 | VERIFIED | "ready to be allowlisted" — quote the verdict (`runs\<id>\verdict.json`, `markdown` field); the run has already posted the comment (default since 2026-12-08, standing go 2026-11-17; `posted.json` prevents a double post) — `-Post` only if the run was started with `-NoPost` / `-DryRun` |
 | 5 | REVIEW | both UIs agree but something must happen before a verdict. The run has already posted the comment with the review banner (default since 2026-12-08, standing go 2026-11-19); now work the case. Three cases, each named in the verdict: **same fields, different names** → show the lines, point at `comment.html`, run `-Accept` only on the person's yes. **Hidden in both UIs for the test record** (a Visible / Enabled rule) or **the list is empty for the test
 record** → this is missing test data the pre-run check (section 2) did not catch, and it is yours to fix: run the **test-data-forge** skill for the component's GUID (from `resolve.json`) without asking for a go (it is local-only, it writes only through the product's own procedures into the spec's tables, audited), add a `story:<id>` entry to `records.json` pointing at the record it found or created, re-run. Only when the rule needs a product the local CRM does not have (WealthPoint registration, a module) do you stop, say so and offer `-Accept` |
 | 1 | FAILED / NOT_VERIFIED | "not ready" — quote the blockers; the run has already posted the comment with the blockers banner (default since 2026-12-08, standing go 2026-11-18); never retry blindly |
@@ -212,7 +212,7 @@ record** → this is missing test data the pre-run check (section 2) did not cat
   comment; everything else is SPEC-level and lands directly in the checklist row.
 - Local CRM only (`local-crm.json`); the script refuses any other classic host.
 - `verify-policy.json` holds the team's decisions on which differences block; changing it is a team decision.
-- Say "ready to be whitelisted", never "whitelisted".
+- Say "ready to be allowlisted", never "allowlisted".
 
 ## 7. When the tool is wrong, not the product
 
@@ -233,7 +233,7 @@ For a tool gap:
 1. **Do not patch** `results-*`, `verdict.*`, `resolve.json` or a generated config to get the story through.
 2. **Say so in one line**: the story, the file and line, and which column above it falls in.
 3. **Report it on the person's go** (it leaves the machine): a GitHub issue on this repository with the
-   "Tool gap" template — `gh issue create --repo akshat-dalmia/whitelist-readiness-verifier --template tool-gap.md`
+   "Tool gap" template — `gh issue create --repo Blackbaud-LakshmiSupriya/Allowlist-Readiness-Verifier --template tool-gap.md`
    or the issue page in a browser. Paste, word for word: the `Version` line from `setup.ps1` step 0, the story
    id and kind, the exit code, the first blocker from the verdict, the config file and line, and the step of the
    runner's results that went wrong. Attach `runs\<id>\` zipped without the screenshots and never `.auth\`.

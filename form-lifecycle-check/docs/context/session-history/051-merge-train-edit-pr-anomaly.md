@@ -1,11 +1,11 @@
 <overview>
-Akshat is executing the **Named Recognition whitelist merge train** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) whitelisting action GUIDs in the Named recognition section of the Recognition tab (Revenue Transaction Page). All 3 were approved; he said "Merge all of them." The train is mid-flight with an **anomaly to resolve**: PR 561478's branch was reported deleted but master does NOT contain the Edit change, and the scratch clone is stuck in a conflicted cherry-pick that must be aborted.
+Akshat is executing the **Named Recognition allowlist merge train** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) allowlisting action GUIDs in the Named recognition section of the Recognition tab (Revenue Transaction Page). All 3 were approved; he said "Merge all of them." The train is mid-flight with an **anomaly to resolve**: PR 561478's branch was reported deleted but master does NOT contain the Edit change, and the scratch clone is stuck in a conflicted cherry-pick that must be aborted.
 </overview>
 
 <history>
-1. (Prior context, July 2026) Documentation tab whitelist: 14 stacked PRs squash-merged via cherry-pick merge train; `pr-merge-train` skill created. In July merges completed in ~15s (no build re-run).
+1. (Prior context, July 2026) Documentation tab allowlist: 14 stacked PRs squash-merged via cherry-pick merge train; `pr-merge-train` skill created. In July merges completed in ~15s (no build re-run).
 
-2. (2026-08-13) Created the 3 Named Recognition whitelist PRs: verified GUIDs from stories 3968485/86/87, built 3 stacked branches from master 3bb3606a, created PRs 561477/78/79, linked work items, marked stories Resolved + renamed to `WL:` titles.
+2. (2026-08-13) Created the 3 Named Recognition allowlist PRs: verified GUIDs from stories 3968485/86/87, built 3 stacked branches from master 3bb3606a, created PRs 561477/78/79, linked work items, marked stories Resolved + renamed to `WL:` titles.
 
 3. User (2026-08-14): "Merge all of them" — merge train execution:
    - Verified all 3 PRs approved (Koruprolu Vinod, Lakshmi Supriya Yarramareddy, Praveen Kumar Yadavalli vote 10; required group [Products]\INF SCS Contributors satisfied)
@@ -62,8 +62,8 @@ Pending after train completes:
   - The only file changed across all 3 PRs; conflicted (UU) right now
 - `C:\Users\Akshat.Dalmia\.copilot\skills\pr-merge-train\SKILL.md`
   - Governs merge procedure (Strategy A cherry-pick train); should be updated later with the ls-remote false-positive + build-validation learnings
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Governing whitelist workflow skill (loaded)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Governing allowlist workflow skill (loaded)
 - `~/.copilot/fractal/data/daily-notes/2026-08-14.md`
   - Must log merge results (create with standard header if missing)
 </important_files>

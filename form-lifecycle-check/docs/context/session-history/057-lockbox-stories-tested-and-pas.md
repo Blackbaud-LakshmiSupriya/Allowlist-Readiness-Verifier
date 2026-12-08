@@ -56,7 +56,7 @@ Snapshots saved (chat cwd `.playwright-mcp/`): payment-search-results.md, lockbo
 - POSITIVE: rev-10001863, recordId `ef235396-9136-4272-ad44-edbe0f00c034` (Julie M. Bach, $33,333 Check payment)
 - NEGATIVE: pledge recordId `4469da57-7ab9-45e2-9797-0983ed5529d5` (7/3/2026, $10.00, ABC Learning Center) — opens on same page 387f861b, no Lockbox tab
 
-**Key finding:** Lockbox tab IS visible in new UI despite GUIDs absent from local access-resolver — either local repo stale or this page isn't WL-gated the same way. No whitelist PR needed for these 3 stories (unlike Recognition batch).
+**Key finding:** Lockbox tab IS visible in new UI despite GUIDs absent from local access-resolver — either local repo stale or this page isn't WL-gated the same way. No allowlist PR needed for these 3 stories (unlike Recognition batch).
 
 **Comment format used (replicate for 3968679):** HTML `<div>`/`<table>` with header "✅ Checklist Testing — {Component} — OUTCOME: PASS", Test Environment (crm5740ux classic + app.blackbaud.com new UI, tested 2026-08-25 via Playwright), Test Record line, table with Test Case | Classic UI | New UI columns, Evidence div. Posted via `ado-wit_add_work_item_comment` with format:"Html", project:"Products". For 3968679 include: Edit button visible in section header (both UIs), dialog "Edit lockbox revenue" opens, fields match view form (Lockbox combo, Batch number, Batch sequence="0"), auto-focus on first field (classic, a11y ✅), Save/Cancel present, cancel clean no errors, network evidence createDataFormSession dataFormInstanceId=1fc17b20-ab0e-4b92-9b85-396aca270ad5 → 200 OK.
 

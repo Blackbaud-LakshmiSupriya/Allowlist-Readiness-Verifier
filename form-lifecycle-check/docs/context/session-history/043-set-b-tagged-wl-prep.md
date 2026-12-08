@@ -1,5 +1,5 @@
 <overview>
-Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) through the whitelist-stories flow. Testing is DONE and 14 stories are Resolved with `WL:` titles. Set B (12 order-variant stories) was already tagged `Deferred release`. Current active task: **whitelist the 14 Resolved stories into `skyux-spa-infinity` access-resolver** — user explicitly wants (1) FIRST a single consolidated **test branch containing ALL changes** that he will verify, then (2) after his confirmation, individual conflict-free stacked PRs like the previous Activity-tab round (PRs 555637–555643). All story GUIDs have just been fetched; no code/branches created yet.
+Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) through the allowlist-stories flow. Testing is DONE and 14 stories are Resolved with `WL:` titles. Set B (12 order-variant stories) was already tagged `Deferred release`. Current active task: **allowlist the 14 Resolved stories into `skyux-spa-infinity` access-resolver** — user explicitly wants (1) FIRST a single consolidated **test branch containing ALL changes** that he will verify, then (2) after his confirmation, individual conflict-free stacked PRs like the previous Activity-tab round (PRs 555637–555643). All story GUIDs have just been fetched; no code/branches created yet.
 </overview>
 
 <history>
@@ -11,8 +11,8 @@ Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionP
    - Single `ado-wit_update_work_items_batch` Replace on System.Tags with combined string → all 12 HTTP 200, verified final tags `Deferred release; Documentation; RevenueTransactionPage`
    - Reported summary table ✅
 
-3. User: "we shall test later i've finished that part... I want multiple PRs like we did before with the whitelisting skill for all the resolved ones conflict free. First create a test branch with all the ids, I shall check that, then we start the individual ones once I confirm."
-   - Re-read `whitelist-stories/SKILL.md`
+3. User: "we shall test later i've finished that part... I want multiple PRs like we did before with the allowlisting skill for all the resolved ones conflict free. First create a test branch with all the ids, I shall check that, then we start the individual ones once I confirm."
+   - Re-read `allowlist-stories/SKILL.md`
    - Batch-fetched states of 3968525–3968542 + 3968544: **14 Resolved WL: stories** (3968525–28, 3968533–42); **excluded**: Notification group 3968529/30/31/32 still "Unfinished:"/New, and 3968544 reset to "Unfinished:"/New
    - Read checkpoints 028 + 031 for the proven Activity-tab stacked-PR + merge-train procedure
    - Fetched all 14 story descriptions → extracted every component GUID (see technical details)
@@ -23,18 +23,18 @@ Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionP
 <work_done>
 Completed this segment:
 - [x] Tagged 12 Set B stories (3968543, 3968545–3968555) with `Deferred release` — verified, all 200
-- [x] Confirmed the 14 Resolved WL: stories for whitelisting; identified 5 excluded stories (3968529–32, 3968544)
-- [x] Extracted all whitelist GUIDs/names from the 14 story descriptions (complete matrix below)
+- [x] Confirmed the 14 Resolved WL: stories for allowlisting; identified 5 excluded stories (3968529–32, 3968544)
+- [x] Extracted all allowlist GUIDs/names from the 14 story descriptions (complete matrix below)
 - [x] Recovered prior branch/PR/merge-train procedure from checkpoints 028/031
 
 NOT started:
-- [ ] Consolidated test branch with all 14 whitelist entries (IMMEDIATE next action)
+- [ ] Consolidated test branch with all 14 allowlist entries (IMMEDIATE next action)
 - [ ] After user confirms: 14 individual stacked branches/PRs
 - [ ] Set A leftovers: delete 3 test rows in UI (user said "test later — I've finished that part", so likely obsolete), classic parity, Excel report, daily notes backfill (2026-07-21/22/23 missing)
 </work_done>
 
 <technical_details>
-**Whitelist entry matrix (14 stories, all GUIDs verified from descriptions):**
+**Allowlist entry matrix (14 stories, all GUIDs verified from descriptions):**
 
 | Story | Type | name | id (GUID) |
 |---|---|---|---|
@@ -53,7 +53,7 @@ NOT started:
 | 3968541 | Action | 'Delete' TC1 | 946450ee-8d84-4454-911d-0fa00f6e6fdc |
 | 3968542 | Action | 'Delete' TC2 | 6db086bd-f9b7-4b3d-befc-6f1b64d94457 |
 
-**Skill rules that apply (from whitelist-stories SKILL.md):**
+**Skill rules that apply (from allowlist-stories SKILL.md):**
 - Naming: `'Open file note and media link'` (3968527) vs `'Open file attachment'` (3968528); duplicate names in same section need differentiation — 3 Edits and 3 Deletes will need distinct names (e.g. 'Edit note'/'Edit media link'/'Edit attachment', 'Delete note'/'Delete media link'/'Delete attachment') — **match the Activity-tab/constituent documentation-tab precedent; check existing constituent/documentation-tab.ts for naming pattern before writing**
 - Search ALL access-resolver files for each action GUID; if found elsewhere add `context: { sectionId: '1d6d5998-fbe1-4213-9a05-5058852255ba' }` (these GUIDs may exist in constituent documentation-tab since Note/Media/Attachment forms are global)
 - New tab file: `src/app/shared/access-resolver/revenue/documentation-tab.ts`; register in `revenue-transaction-page.ts` (already exists on master from Activity work, registration in allowed-features.ts is COMMENTED OUT — keep it that way)
@@ -82,7 +82,7 @@ NOT started:
   - Likely contains the SAME action GUIDs (global Note/Media/Attachment forms) → context.sectionId rule + naming precedent
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\allowed-features.ts` (master)
   - revenueTransactionPage registration COMMENTED OUT — do not uncomment
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Active skill driving this work (naming, duplicates, stacking, branch prefix rules)
 - `.github/instructions/access-resolver.instructions.md` (in skyux-spa-infinity)
   - MUST read before making changes (skill Step 4 requirement)

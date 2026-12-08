@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its 18 non-order "Unfinished:" stories (Set A, 3968525–3968542). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in the New UI (Classic parity spot-check pending), then deliver a chat-summary report**. User approved full testing including creating + deleting test data, directed me to use an **auction donation record** (`c0a8e73c-3767-44f0-9239-cd643ec204ff`). Currently mid Notification cycle: notification Add saved successfully (banner visible), which triggered a **full page reload — Documentation grid is still loading (progressbar)**; must wait for grid, then verify Notification Edit/Delete menu flip.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its 18 non-order "Unfinished:" stories (Set A, 3968525–3968542). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in the New UI (Classic parity spot-check pending), then deliver a chat-summary report**. User approved full testing including creating + deleting test data, directed me to use an **auction donation record** (`c0a8e73c-3767-44f0-9239-cd643ec204ff`). Currently mid Notification cycle: notification Add saved successfully (banner visible), which triggered a **full page reload — Documentation grid is still loading (progressbar)**; must wait for grid, then verify Notification Edit/Delete menu flip.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories resolved + whitelisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order) testable; Set B untestable. Full test matrix fetched from ADO (in technical_details). On auction donation record verified: 3968525 Tab ✅, 3968526 Section ✅, 3968530/31/32 IDs + visibility via API ✅, 3968533 Add dropdown ✅, 3968534 Add Note ✅ (saved), 3968535 Add Media link ✅ (saved), 3968536 Add Attachment ✅ (file uploaded + saved), 3968537 Edit note DF ✅ (`f67cb840...`, my note recordId `526b0c6f-20b5-45c2-8002-a6bf82062fc6`).
+1. (Prior compacted context) All 7 Activity-tab stories resolved + allowlisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order) testable; Set B untestable. Full test matrix fetched from ADO (in technical_details). On auction donation record verified: 3968525 Tab ✅, 3968526 Section ✅, 3968530/31/32 IDs + visibility via API ✅, 3968533 Add dropdown ✅, 3968534 Add Note ✅ (saved), 3968535 Add Media link ✅ (saved), 3968536 Add Attachment ✅ (file uploaded + saved), 3968537 Edit note DF ✅ (`f67cb840...`, my note recordId `526b0c6f-20b5-45c2-8002-a6bf82062fc6`).
 
 2. This segment — **Edit group completion**:
    - Canceled the open "Edit note" modal (Notes body round-trip confirmed: "Automated test note - safe to delete.")
@@ -48,7 +48,7 @@ Not done:
 - [ ] SQL todos: notification→done, delete-group, classic-parity, report
 - [ ] Compile per-story chat report (✅/🚫/❌ per Excel checklist categories + evidence)
 - [ ] Daily notes 2026-07-22 + backfill 2026-07-21
-- [ ] Offer #resolve all 18 + #whitelist
+- [ ] Offer #resolve all 18 + #allowlist
 - [ ] Cleanup: delete `fractal-test-attachment.txt` from cwd (and `.playwright-mcp\fractal-test-attachment.txt` download copy)
 </work_done>
 
@@ -116,7 +116,7 @@ DocumentationTypeCode: 0=Note, 1=Media link, 2=Attachment. 4 Add-group stories A
   - Fallback auction donation record IDs
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — test-case comment format (dash-bullet HTML, OUTCOME: PASS), task-close gotchas, title rename Unfinished:→WL:
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Follow-up WL PR skill
 - `C:\Users\Akshat.Dalmia\.copilot\attachments\2b7ddb8f-adee-463f-8f82-56388c4f7266-Testing_Checklist - Private Sheet.xlsx`
   - The "excel parameters" (17-item checklist) driving the report format
@@ -137,7 +137,7 @@ Then in order:
 5. SQL todos: notification→done, delete-group→done, classic-parity→done, report→in_progress
 6. Compile per-story chat report: 18 rows × Excel checklist categories (✅/🚫 N/A) + evidence GUIDs/request numbers
 7. Daily notes 2026-07-22 + backfill 2026-07-21 (Set B verdict, merge train, Set A testing)
-8. Offer `#resolve` all 18 (batch, sequential) then `#whitelist`
+8. Offer `#resolve` all 18 (batch, sequential) then `#allowlist`
 9. Cleanup: delete fractal-test-attachment.txt (cwd + .playwright-mcp copy)
 
 Risks: refs all regenerated post-reload (f28e35xx+); context-menu nth() indexes may shift; Note row now has Notification=Yes in grid; delete note's notification BEFORE deleting the note row (or note delete may cascade — either way capture recordop).

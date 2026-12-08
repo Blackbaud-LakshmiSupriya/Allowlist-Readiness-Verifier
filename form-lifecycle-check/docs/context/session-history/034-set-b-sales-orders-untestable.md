@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage, 31 child stories) so its "Unfinished:" stories can eventually be resolved (`#resolve` skill) and whitelisted (`#whitelist` skill), same lifecycle as the previously completed Activity-tab feature. Set A (non-order Documentation section) already has test URLs with an existing recurring gift record. The active task was finding a **sales order record (ISORDER=true)** in test DB 5740ux to test Set B (order Documentation section, 13 stories). After exhausting the UI (transaction search, nav, ad-hoc query designer), the investigation has now **conclusively determined that sales orders cannot exist in this environment** — the final confirmation (reading the FINANCIALTRANSACTION table spec enum) had just completed when compaction hit. Next step: report the Set B blockage verdict to the user.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage, 31 child stories) so its "Unfinished:" stories can eventually be resolved (`#resolve` skill) and allowlisted (`#allowlist` skill), same lifecycle as the previously completed Activity-tab feature. Set A (non-order Documentation section) already has test URLs with an existing recurring gift record. The active task was finding a **sales order record (ISORDER=true)** in test DB 5740ux to test Set B (order Documentation section, 13 stories). After exhausting the UI (transaction search, nav, ad-hoc query designer), the investigation has now **conclusively determined that sales orders cannot exist in this environment** — the final confirmation (reading the FINANCIALTRANSACTION table spec enum) had just completed when compaction hit. Next step: report the Set B blockage verdict to the user.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved, whitelisted via 7 stacked PRs, merge-trained to master. `revenueTransactionPage` registration in `allowed-features.ts` commented out (production-safe).
+1. (Prior compacted context) All 7 Activity-tab stories (feature 3968343) resolved, allowlisted via 7 stacked PRs, merge-trained to master. `revenueTransactionPage` registration in `allowed-features.ts` commented out (production-safe).
 
 2. User: "3968524 - Find me where these are located i want to test them give me urls as well."
    - Mapped feature 3968524 → Documentation tab on RevenueTransactionPage with two conditional section variants: **Set A** (non-order, 17 stories 3968526–3968542) and **Set B** (order, 13 stories 3968543–3968555)
@@ -75,8 +75,8 @@ No file changes this segment (read-only ADO, browser automation, local spec grep
   - TYPECODE enum proving 5="Order" (Tickets module type).
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill for resolving verified stories (used next once Documentation stories are verified).
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Whitelist workflow skill (stacked PRs) — needed when 3968524's stories get whitelisted.
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Allowlist workflow skill (stacked PRs) — needed when 3968524's stories get allowlisted.
 - `C:\Users\Akshat.Dalmia\.copilot\fractal\data\daily-notes\2026-07-17.md`
   - Last daily notes; today's (2026-07-21) activity should be logged to a new file.
 </important_files>

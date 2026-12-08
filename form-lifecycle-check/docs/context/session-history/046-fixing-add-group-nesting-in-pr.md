@@ -1,13 +1,13 @@
 <overview>
-Akshat is running the **whitelist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. 14 stacked PRs (556854–556867) were created and delivered with a Slack approval message. Then a **CodeRabbit review comment on PR 556859** revealed a structural error: Note/Media link/Attachment actions were emitted as section-level siblings of Add, but the canonical pattern (master's `step/documentation-tab.ts`) nests them inside Add's `descendants`. The user said "fix everywhere" — I verified the finding is correct and was mid-fix (script written, not yet run) when compaction hit.
+Akshat is running the **allowlist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. 14 stacked PRs (556854–556867) were created and delivered with a Slack approval message. Then a **CodeRabbit review comment on PR 556859** revealed a structural error: Note/Media link/Attachment actions were emitted as section-level siblings of Add, but the canonical pattern (master's `step/documentation-tab.ts`) nests them inside Add's `descendants`. The user said "fix everywhere" — I verified the finding is correct and was mid-fix (script written, not yet run) when compaction hit.
 </overview>
 
 <history>
-1. (Prior compacted context) All 14 stacked PRs 556854–556867 created for the Documentation tab whitelist, one entry per branch, targeting master.
+1. (Prior compacted context) All 14 stacked PRs 556854–556867 created for the Documentation tab allowlist, one entry per branch, targeting master.
 
 2. Post-PR wrap-up (completed this segment):
    - Spot-checked PRs 556854 + 556867 via `ado-repo_get_pull_request_by_id` with `includeWorkItemRefs: true` — work items 3968525/3968542 linked, reviewer [Products]\INF SCS Contributors auto-added, mergeStatus clean (against moved master `9d0244cc`)
-   - Appended whitelist-stories activity entry to daily notes `2026-07-23.md` (file existed)
+   - Appended allowlist-stories activity entry to daily notes `2026-07-23.md` (file existed)
    - Delivered PR summary table + ready-to-paste Slack approval message to user
 
 3. User: "https://dev.azure.com/.../pullrequest/556859 - Check this comment you've not done set up the add action group correctly fix everywhere … There should be multiple prs that need fixing"
@@ -54,14 +54,14 @@ NOT yet done (in-flight fix):
 - `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\fix_stack.js`
    - The corrective generator — rebuilds branches 4–14 (WL-doc-note … WL-doc-delete-attachment) from untouched `users/akshat/WL-doc-add`, with Note/Media link/Attachment nested in Add's descendants; also rebuilds `users/akshat/WL-documentation-all-test` from master. Ends with tip-vs-test diff check + commit count check. **Created but NOT yet run.**
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\documentation-tab.ts`
-   - The whitelist file being fixed; current tip has flat 12-sibling structure (wrong)
+   - The allowlist file being fixed; current tip has flat 12-sibling structure (wrong)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\step\documentation-tab.ts`
    - READ-ONLY canonical precedent: Add at line 54 with descendants [Note, Media link, Attachment] at lines 57–73
 - `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\build_stack.js` + `build_stack.py`
    - Original (now-superseded) generators — delete after round completes
 - `~/.copilot/fractal/data/daily-notes/2026-07-23.md`
    - Has PR-creation log entry; needs follow-up entry about the structure fix
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
    - Active skill governing this workflow; candidate update: document nested action-group pattern
 </important_files>
 

@@ -3,7 +3,7 @@ Akshat's current task (2026-08-25, Monday, B6S2 day 6): Playwright checklist-tes
 </overview>
 
 <history>
-1. (Prior compacted context) Spouse WL PR 562579 raised; user asked to Playwright-test the 3 remaining board stories (Lockbox tab/section/edit on Revenue Transaction page). Spec verified in `RevenueTransaction.Page.xml` (lines 2919–2930); GUIDs NOT whitelisted in access-resolver (expected → new UI tab likely hidden); 6 session todos created; classic UAT SSO'd in; Transaction Search opened; "Payment" selected from Transaction type dropdown (typing free text does NOT filter — must click dropdown option).
+1. (Prior compacted context) Spouse WL PR 562579 raised; user asked to Playwright-test the 3 remaining board stories (Lockbox tab/section/edit on Revenue Transaction page). Spec verified in `RevenueTransaction.Page.xml` (lines 2919–2930); GUIDs NOT allowlisted in access-resolver (expected → new UI tab likely hidden); 6 session todos created; classic UAT SSO'd in; Transaction Search opened; "Payment" selected from Transaction type dropdown (typing free text does NOT filter — must click dropdown option).
 
 2. Continued classic UI testing (autopilot, this segment):
    - Clicked Search → payment results returned (filter worked this time)
@@ -28,7 +28,7 @@ Completed:
 
 In progress:
 - [ ] Classic negative test: Transaction Search dialog open, Transaction type dropdown expanded — need to click "Pledge" (ref f18e3682, likely stale — re-find), then Search, open a pledge record, verify Lockbox tab HIDDEN. Caveat: pledges may open on a different pageId than 387f861b — if so, note that and treat spec Visible= expression + payment-positive as sufficient, or try "Recurring gift"
-- [ ] New UI testing (all 3 stories): same record at `https://app.blackbaud.com/infinity/ecrm/pages/387f861b-6c03-486c-9ff5-9cc5bb7a5275/records/ef235396-9136-4272-ad44-edbe0f00c034?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&svcid=ecrmsky` — expect tab ABSENT (not whitelisted); document behavior + network evidence
+- [ ] New UI testing (all 3 stories): same record at `https://app.blackbaud.com/infinity/ecrm/pages/387f861b-6c03-486c-9ff5-9cc5bb7a5275/records/ef235396-9136-4272-ad44-edbe0f00c034?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&svcid=ecrmsky` — expect tab ABSENT (not allowlisted); document behavior + network evidence
 - [ ] Keyboard a11y spot-checks (classic Edit dialog auto-focus already observed ✅)
 - [ ] Compile per-story checklist results as chat summary table
 - [ ] Ask/confirm story transitions (prior pattern: HTML test-case comments OUTCOME: PASS + close — stories currently state New; user marked prior batch Resolved himself)
@@ -42,7 +42,7 @@ Snapshots saved (chat cwd / .playwright-mcp): payment-search-results.md, lockbox
 - 3968677 Tab `3df7bbd7-6ba9-496d-ac14-033bc3527738`, Visible=`=Fields!ISPAYMENT and Not Fields!ISMISCELLANEOUSPAYMENT`
 - 3968678 Section `ab57eeda-b7ba-417d-be56-f33429bd4e68`, view DataForm `f7afaa09-ee3d-43d1-950e-2c402e8888d1`
 - 3968679 Action Edit `b2329e02-86c8-4010-b2a6-efe2f56fd3ca`, edit DataForm `1fc17b20-ab0e-4b92-9b85-396aca270ad5`, refreshes current section only
-- None whitelisted in access-resolver → new UI tab expected hidden; stories' descriptions contain ready-to-paste WL blocks for follow-up PRs
+- None allowlisted in access-resolver → new UI tab expected hidden; stories' descriptions contain ready-to-paste WL blocks for follow-up PRs
 
 **Test records:**
 - POSITIVE (works): rev-10001863, recordId `ef235396-9136-4272-ad44-edbe0f00c034` (Julie M. Bach, $33,333 Check payment)
@@ -68,7 +68,7 @@ Snapshots saved (chat cwd / .playwright-mcp): payment-search-results.md, lockbox
 - `C:\Projects\Infinity\DEV\MAIN\Blackbaud.AppFx.Fundraising.Catalog\RevenueTransaction.Page.xml`
   - Spec source; lines 2919–2930 = Lockbox tab/section/Edit definitions (verified)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\` (READ-ONLY)
-  - Lockbox GUIDs absent → new UI whitelist gate; revenue/ folder = target of future WL PRs
+  - Lockbox GUIDs absent → new UI allowlist gate; revenue/ folder = target of future WL PRs
 - Chat-dir snapshots: `payment-search-results.md`, `lockbox-tab-classic.md`, `lockbox-edit-form-classic.md`
   - Evidence for classic UI PASS results
 - `C:/Users/Akshat.Dalmia/.copilot/session-state/d19a3bed-f4f4-4118-b74d-7fe9a982f9e7/checkpoints/003-checklist-testing-both-uis-396.md`
@@ -81,7 +81,7 @@ Snapshots saved (chat cwd / .playwright-mcp): payment-search-results.md, lockbox
 Immediate (browser live, Transaction type dropdown open):
 1. Re-find + click "Pledge" option (`playwright-browser_find` regex `/generic "Pledge"/`), click Search, wait ~4s
 2. Open a pledge record; check page URL/pageId — if it lands on 387f861b, verify Lockbox tab HIDDEN (negative for 3968677); if different page, document that pledges don't use this page and accept payment-positive + spec expression as coverage
-3. New UI: navigate to `https://app.blackbaud.com/infinity/ecrm/pages/387f861b-6c03-486c-9ff5-9cc5bb7a5275/records/ef235396-9136-4272-ad44-edbe0f00c034?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&svcid=ecrmsky` (handle SSO), wait ~8s, verify Lockbox tab absent (not whitelisted), capture tab list + any network evidence
+3. New UI: navigate to `https://app.blackbaud.com/infinity/ecrm/pages/387f861b-6c03-486c-9ff5-9cc5bb7a5275/records/ef235396-9136-4272-ad44-edbe0f00c034?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&svcid=ecrmsky` (handle SSO), wait ~8s, verify Lockbox tab absent (not allowlisted), capture tab list + any network evidence
 4. Compile 3-story checklist results table in chat; update SQL todos; log to daily notes
 5. Confirm with user before story transitions (HTML test-case comments + close, per prior pattern; stories currently New)
 </next_steps>

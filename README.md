@@ -1,12 +1,12 @@
-# Whitelist Readiness Verifier
+# Allowlist Readiness Verifier
 
-Decides whether a Blackbaud CRM story is **ready to be whitelisted** for SKY UX. A story names one page
+Decides whether a Blackbaud CRM story is **ready to be allowlisted** for SKY UX. A story names one page
 component converted from the classic webshell (ExtJS) to SKY UX: a tab, a section, or an action. The verifier
 runs that component in **both** UIs on the developer's **local** CRM, judges the evidence by fixed rules, and
 writes the evidence comment on the Azure DevOps story.
 
-It never whitelists anything. Whitelisting is the change in the Infinity repo (the component GUID added to the
-whitelisted set) and its pull request. **VERIFIED here means "ready to be whitelisted."**
+It never allowlists anything. Allowlisting is the change in the Infinity repo (the component GUID added to the
+allowlisted set) and its pull request. **VERIFIED here means "ready to be allowlisted."**
 
 It is generic: every rule keys off the page spec (Visible expressions, tab nesting, list columns, link fields,
 record operations), not off a product. It has been proven on the Wealth and Ratings pages; the next feature,
@@ -17,8 +17,8 @@ whatever page it sits on, runs the same way.
 ## Quick start
 
 ```powershell
-git clone https://github.com/akshat-dalmia/whitelist-readiness-verifier.git
-cd whitelist-readiness-verifier\readiness-verdict
+git clone https://github.com/Blackbaud-LakshmiSupriya/Allowlist-Readiness-Verifier.git
+cd Allowlist-Readiness-Verifier\readiness-verdict
 .\setup.ps1                                   # checks every prerequisite, applies the safe fixes, prints the fix for the rest
 .\Verify-Readiness.ps1 -Story 4017411 -DryRun # one story → runs\4017411\verdict.json + comment.html (nothing posted)
 .\Verify-Feature.ps1 -Feature 3610843         # every testing story of a feature → runs\feature-3610843\table.md
@@ -33,9 +33,9 @@ Most people set this up through an AI agent. Both paths end in the same place: `
 
 1. Clone the repository and open the folder in the agent you use: GitHub Copilot in VS Code (Chat, agent mode),
    Copilot CLI, Claude Code, or any agent that reads `AGENTS.md`.
-2. Say: **"set up the whitelist readiness verifier on this machine, then check whether story `<id>` is ready to be whitelisted."**
+2. Say: **"set up the allowlist readiness verifier on this machine, then check whether story `<id>` is ready to be allowlisted."**
    The skill is one file, `readiness-verdict/SKILL.md`; every harness finds it through its own entry point
-   (`.github/copilot-instructions.md` and the `/whitelist-readiness` prompt for Copilot, `.claude/skills/` for
+   (`.github/copilot-instructions.md` and the `/allowlist-readiness` prompt for Copilot, `.claude/skills/` for
    Claude Code, `AGENTS.md` for the rest).
 3. The agent runs `setup.ps1`, applies the safe fixes itself (`npm ci`, the template copies, starting `ng serve` and
    the BFF in their own windows), and hands you only what is yours: installing a program, the ADO token, the local
@@ -63,8 +63,8 @@ Most people set this up through an AI agent. Both paths end in the same place: `
 
 1. Clone and run setup from `readiness-verdict\`:
    ```powershell
-   git clone https://github.com/akshat-dalmia/whitelist-readiness-verifier.git
-   cd whitelist-readiness-verifier\readiness-verdict
+   git clone https://github.com/Blackbaud-LakshmiSupriya/Allowlist-Readiness-Verifier.git
+   cd Allowlist-Readiness-Verifier\readiness-verdict
    .\setup.ps1
    ```
    One line per step, ✓ ready, ✗ blocking with the exact fix command under it, ! a note. Setup applies the safe
@@ -104,7 +104,7 @@ words. The agent maps these onto the commands above, runs them in the foreground
 | You want | Say |
 |---|---|
 | The machine checked | "Run the setup check and tell me what is missing." |
-| One story checked | "Check whether story 4017411 is ready to be whitelisted." |
+| One story checked | "Check whether story 4017411 is ready to be allowlisted." |
 | The comment before anything is posted | "Run story 4017411 as a dry run and show me the evidence comment." |
 | A REVIEW, same fields with other names | "Show me the field names that differ on 4017487. If it is only a relabelling, accept it." (the agent runs `-Accept` only on that yes) |
 | A REVIEW, hidden or empty for the test record | "Story 4017509 is hidden for the test record. Create the local test data it needs and run it again." |
@@ -118,7 +118,7 @@ never accepts a REVIEW or creates data outside test-data-forge on its own.
 
 | Exit | Verdict | Meaning | What happens next |
 |---|---|---|---|
-| 0 | VERIFIED | ready to be whitelisted | post on an explicit go |
+| 0 | VERIFIED | ready to be allowlisted | post on an explicit go |
 | 5 | REVIEW | both UIs agree but a person decides | same fields with other names → `-Accept` on a yes. Hidden in both UIs for the test record, or an empty list → missing local test data: the agent runs **test-data-forge** for the component GUID, points the story at the record in `records.json`, re-runs. Only a rule that needs a product the local CRM lacks stays with the person |
 | 1 | FAILED / NOT_VERIFIED | not ready | the blockers in the verdict go to the story's developer |
 | 2 | environment | a service is down, another run is active, no index or token | relay the message; `setup.ps1 -Check` |

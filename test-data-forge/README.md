@@ -11,7 +11,7 @@ It is a skill, not a program: `SKILL.md` is the complete procedure an agent foll
 ADO.NET. Nothing in it writes into this repository; its working files live under
 `%USERPROFILE%\.infinity-data-forge\` (config, GUID index, check scripts, plans, audit log).
 
-In the Whitelist Readiness Verifier it is the answer to a REVIEW verdict that says the component is hidden for
+In the Allowlist Readiness Verifier it is the answer to a REVIEW verdict that says the component is hidden for
 every local record: run the forge for the component's GUID (from `readiness-verdict\runs\<id>\resolve.json`),
 then point the story at the record it created or found with a `story:<id>` entry in `readiness-verdict\records.json`
 and re-run. `readiness-verdict\setup.ps1` reports whether the forge is configured on the machine.

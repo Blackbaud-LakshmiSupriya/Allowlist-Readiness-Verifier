@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Verify the whitelist readiness of every testing story of an ADO feature (or epic), one after another, and
+  Verify the allowlist readiness of every testing story of an ADO feature (or epic), one after another, and
   write one table: story, kind, verdict, seconds, verdict file.
 
 .DESCRIPTION
@@ -28,7 +28,7 @@
   -DryRun is passed per story, runs\<story>\comment.html is rendered and nothing is uploaded — posting
   then stays per story, Verify-Readiness.ps1 -Story <id> -Post.
 
-  Verdict words: VERIFIED = ready to be whitelisted · REVIEW = both UIs agree but a person must decide
+  Verdict words: VERIFIED = ready to be allowlisted · REVIEW = both UIs agree but a person must decide
   (hidden for every local record → run test-data-forge, or accept) · FAILED / NOT_VERIFIED = not ready ·
   NEEDS-INPUT = the run stopped for a person (config TODO, missing record) · ENV = environment problem.
 
@@ -143,7 +143,7 @@ foreach ($r in $rows) {
 # is derived live from those verdicts by src\post-feature-status.ts).
 $modeSuffix = if ($ResolveOnly) { ' (resolve-only pre-check: legacy gate + data check, no UI run)' } else { '' }
 $fileName = if ($ResolveOnly) { 'resolve.json' } else { 'verdict.json' }
-$md = @("# $setName — whitelist readiness$modeSuffix", '', "Run on $(Get-Date -Format 'yyyy-MM-dd HH:mm') · VERIFIED means ready to be whitelisted; nothing is whitelisted by this tool.", '',
+$md = @("# $setName — allowlist readiness$modeSuffix", '', "Run on $(Get-Date -Format 'yyyy-MM-dd HH:mm') · VERIFIED means ready to be allowlisted; nothing is allowlisted by this tool.", '',
   '| Story | Kind | Title | Verdict | Secs | File | Note |', '|---|---|---|---|---:|---|---|')
 $counts = @{}
 foreach ($p in $results) {

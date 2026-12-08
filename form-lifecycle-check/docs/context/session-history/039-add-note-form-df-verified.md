@@ -1,9 +1,9 @@
 <overview>
-Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#whitelist` of its 18 non-order "Unfinished:" stories (Set A). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in Classic + New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test data, and directed me to use an **auction donation record**. Currently mid Add-group testing: just clicked Save on the "Add a note" form (DF ID already captured ✅) and was waiting for the page to refresh to verify the new row.
+Akshat is testing feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) toward `#resolve` + `#allowlist` of its 18 non-order "Unfinished:" stories (Set A). Set B (13 order-variant stories) was previously proven untestable in 5740ux. Active task: **execute the Excel testing-checklist methodology against all 18 Set A stories in Classic + New UI, then deliver a chat-summary report**. User approved full testing including creating + deleting test data, and directed me to use an **auction donation record**. Currently mid Add-group testing: just clicked Save on the "Add a note" form (DF ID already captured ✅) and was waiting for the page to refresh to verify the new row.
 </overview>
 
 <history>
-1. (Prior compacted context) All 7 Activity-tab stories resolved + whitelisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable. Full test matrix with all XML/DF IDs fetched from ADO (in technical_details). User approved full test with data creation; report = chat summary only.
+1. (Prior compacted context) All 7 Activity-tab stories resolved + allowlisted + merge-trained. Feature 3968524 mapped: Set A (18 non-order stories 3968525–3968542) testable; Set B (13 order stories) untestable. Full test matrix with all XML/DF IDs fetched from ADO (in technical_details). User approved full test with data creation; report = chat summary only.
 
 2. User: **"use auction donation"** — switched to record `c0a8e73c-3767-44f0-9239-cd643ec204ff` (7/9/2026 $2,500 auction donation). On it, verified: 3968525 Tab ✅ (URL active-tab param), 3968526 Section ✅ (datalist/section/tab IDs in API), 3968530/31/32 Notification Add/Edit/Delete ID + visibility ✅ via `evaluateDataListSectionActions` API (Add visible, Edit/Delete hidden with AnnotationExists=False), 3968533 Add dropdown ✅ (Note/Media link/Attachment items).
 
@@ -35,7 +35,7 @@ Not done:
 - [ ] Notification cycle on MY note: Add (DF 206a9a13) → re-capture section-actions API (expect Edit/Delete flip visible) → Edit (DF 662fabaf) → Delete (recordop 38a1ec6f) (3968529–32 full)
 - [ ] Delete my 3 rows (recordops 7ca24f25 / 0eeb0580 / df9f3658) (3968540/41/42) — cleanup; leave 3 pre-existing rows
 - [ ] Classic UI parity spot-check
-- [ ] Chat report per Excel checklist; daily notes 2026-07-21/22; offer #resolve + #whitelist
+- [ ] Chat report per Excel checklist; daily notes 2026-07-21/22; offer #resolve + #allowlist
 - [ ] SQL todos update (8 rows: tab-section→done, add-group in_progress, edit-group, openfile, notification, delete-group, classic-parity, report)
 </work_done>
 
@@ -98,7 +98,7 @@ DocumentationTypeCode: 0=Note, 1=Media link, 2=Attachment. 4 Add-group stories A
   - Fallback auction donation record IDs from Classic search
 - `C:\Users\Akshat.Dalmia\.copilot\skills\resolve-story\SKILL.md`
   - Active skill — test-case comment format, task-close gotchas (no RemainingWork edits), title rename Unfinished:→WL:
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
   - Follow-up WL PR skill
 - `C:\Users\Akshat.Dalmia\.copilot\attachments\2b7ddb8f-adee-463f-8f82-56388c4f7266-Testing_Checklist - Private Sheet.xlsx`
   - The "excel parameters" (17-item checklist)
@@ -118,7 +118,7 @@ Immediate (Save was just clicked on Add a note form):
 6. Notification cycle on my Note row: context menu → Add (DF 206a9a13) → save → re-open menu + re-capture evaluateDataListSectionActions (Edit/Delete should be visible=true, Add=false) → Edit (DF 662fabaf) → Delete (recordop 38a1ec6f) (3968529–32)
 7. Delete my 3 rows via context-menu Delete — confirmation prompts, recordops 7ca24f25 / 0eeb0580 / df9f3658 (3968540/41/42) — cleanup included
 8. Classic UI parity spot-check (webshell link "Switch to Classic experience" exists on page, ref f28e877 pre-save)
-9. Update SQL todos; compile per-story chat report (✅/🚫/❌ per checklist category + evidence); daily notes 2026-07-22 + backfill 2026-07-21; offer #resolve all 18 then #whitelist
+9. Update SQL todos; compile per-story chat report (✅/🚫/❌ per checklist category + evidence); daily notes 2026-07-22 + backfill 2026-07-21; offer #resolve all 18 then #allowlist
 
 Risks: page refresh after save invalidates all refs; iframe/Title fill bug will recur on Media link + Attachment forms (use the evaluate workaround); Attachment may require file upload.
 </next_steps>

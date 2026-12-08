@@ -45,7 +45,7 @@ Playwright browser state at compaction: on classic UI Auction Item page (Anonymo
 </work_done>
 
 <technical_details>
-**Target action (story 3968323)**: `<Action ID="11EC7F0F-C267-49f4-BBD5-B4703153719F" Caption="Item name" LinkFieldID="AUCTIONITEMNAME" CaptionResourceKey="$$item_name">` with `<common:ShowPage PageID="7a24dd64-7d18-431a-92d2-fc4809430979">` + `<common:SectionField>AUCTIONITEMID</common:SectionField>`. Lives in `<SummarySection>` of RevenueTransaction.Page.xml. Whitelist TS entry: `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`. Only visible on Auction Donation transactions.
+**Target action (story 3968323)**: `<Action ID="11EC7F0F-C267-49f4-BBD5-B4703153719F" Caption="Item name" LinkFieldID="AUCTIONITEMNAME" CaptionResourceKey="$$item_name">` with `<common:ShowPage PageID="7a24dd64-7d18-431a-92d2-fc4809430979">` + `<common:SectionField>AUCTIONITEMID</common:SectionField>`. Lives in `<SummarySection>` of RevenueTransaction.Page.xml. Allowlist TS entry: `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`. Only visible on Auction Donation transactions.
 
 **Test environments**:
 - Classic: `https://crm5740ux.nxt.blackbaud-test.com/5740ux/webui/webshellpage.aspx?databaseName=5740ux` — SSO cached in Playwright profile, no login needed. Revenue Transaction page = `#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=<GUID>`
@@ -55,7 +55,7 @@ Playwright browser state at compaction: on classic UI Auction Item page (Anonymo
 
 **Checklist structure** (from xlsx, sheet "Testing Checklist - Akshat", 17 items; sheet "Amith" has 20 incl. enablement/visibility condition checks): Sections = Environment Setup (open new UI SPA, open OG CRM UAT), Data Validation (Verify ID, Verify DataFormInstanceId), API & Payload Verification (inspect request payloads, validate number of API calls, verify response from WebShell, verify response from UIModelingService), Database Checks (confirm DB update, validate persisted values), New UI Form Submission (submit unaltered, submit invalid, error handling), New UI Post Submission (appropriate post-submission event / component vs page refresh), New UI Custom Logic (customJS check), Parity & Comparison (compare old vs new UI fields), Accessibility (keyboard-only completion), Functionality (enablement condition, visibility condition — Amith sheet only). Status values: ⬜ Pending / 🚫 Not Applicable / ✅ Passed / ❌ Failed. Bugs sheet exists with 3 sample bugs.
 
-**Checklist adaptation for an ACTION story** (not a data form): Verify ID = action GUID in whitelist; DataFormInstanceId likely N/A (no form); form submission items likely N/A; post-submission = navigation to Auction Item page; parity = link presence/behavior in both UIs; a11y = keyboard reachability/activation of link.
+**Checklist adaptation for an ACTION story** (not a data form): Verify ID = action GUID in allowlist; DataFormInstanceId likely N/A (no form); form submission items likely N/A; post-submission = navigation to Auction Item page; parity = link presence/behavior in both UIs; a11y = keyboard reachability/activation of link.
 
 **Playwright MCP quirks**: webshell content in iframes, snapshots 25KB+ — always save with `filename:` param and grep, never inline. Snapshot files land in `C:\Users\Akshat.Dalmia\.copilot\` (auto-snapshots in `.playwright-mcp\` subfolder). Classic ExtJS comboboxes: `fill()` sets text but doesn't commit value — must click dropdown arrow img then click the option element. Classic pages log ~41 console errors normally (baseline noise). Network inspection via `playwright-browser_network_requests`/`network_request` tools will be needed for API & Payload checks.
 
@@ -82,7 +82,7 @@ Active task: execute the testing checklist for story 3968323 against BOTH UIs. P
 1. Open new UI URL (app.blackbaud.com link user gave) in Playwright; may hit Blackbaud SSO (likely cached). Snapshot to file + grep.
 2. Verify "Item name" link renders in new UI Summary section for record 970a952b; click-verify navigation to Auction Item page equivalent; capture screenshot.
 3. Open same record in classic (`#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=970a952b-5838-46ca-a3a6-2385459947df`) for true same-record parity; compare summary fields.
-4. Data Validation: confirm action ID 11ec7f0f in whitelist (already have from story description).
+4. Data Validation: confirm action ID 11ec7f0f in allowlist (already have from story description).
 5. API & Payload: use playwright-browser_network_requests on new UI page load / link click — check UIModelingService + WebShell responses, count calls.
 6. Accessibility: keyboard-only — Tab to the Item name link, press Enter, verify navigation (both UIs).
 7. Mark N/A items (form submission, DB writes, customJS) with rationale — this is a read-only navigation action, not a form.

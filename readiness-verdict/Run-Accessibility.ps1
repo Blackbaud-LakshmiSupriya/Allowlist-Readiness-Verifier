@@ -66,11 +66,11 @@ New-Item -ItemType Directory -Path $out -Force | Out-Null
 # Opening the dev-mode host URL once stores `skyux-rm-dev-local:*` in localStorage of the agent's
 # browser profile, after which the audited pages load the local bundle against the local BFF.
 $runner = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\form-lifecycle-check'))
-$whitelist = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\readiness-evidence-poster'))
+$allowlist = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\readiness-evidence-poster'))
 $tsx = Join-Path $runner 'node_modules\.bin\tsx.cmd'
 $localCrm = Join-Path $PSScriptRoot 'local-crm.json'
 if (-not (Test-Path $localCrm)) { Fail "local-crm.json not found - run .\setup.ps1 first" 2 }
-$devLines = @(& $tsx (Join-Path $whitelist 'src\sky-dev-url.ts') '--config' $localCrm 2>&1 | ForEach-Object { [string]$_ })
+$devLines = @(& $tsx (Join-Path $allowlist 'src\sky-dev-url.ts') '--config' $localCrm 2>&1 | ForEach-Object { [string]$_ })
 if ($LASTEXITCODE -ne 0 -or -not $devLines) { Fail "SKY UX dev mode is not available: $($devLines -join ' ') - start ng serve in skyux-spa-infinity" 2 }
 $devUrl = ([string]($devLines | Select-Object -Last 1)).Trim()
 $crm = Get-Content $localCrm -Raw | ConvertFrom-Json

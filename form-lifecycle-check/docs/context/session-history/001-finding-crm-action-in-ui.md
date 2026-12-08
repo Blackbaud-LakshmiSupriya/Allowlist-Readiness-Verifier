@@ -17,7 +17,7 @@ Akshat asked (1) for research on the best browser automation approach (needs: fa
 3. User asked "find me this action: 3968323" (wanted the actual XML)
    - Located local spec at `C:\Projects\Infinity\DEV\MAIN\Blackbaud.AppFx.Fundraising.Catalog\RevenueTransaction.Page.xml`
    - Extracted the `<Action>` XML block (line ~115), inside `<SummarySection>` → `<Actions>`
-   - Also surfaced the TS whitelist block from the story description: `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`
+   - Also surfaced the TS allowlist block from the story description: `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`
 
 4. User asked "where do i find this in the ui, use playwright navigate there and let me know when done"
    - Navigated Playwright browser to CRM test env webshell (`https://crm5740ux.nxt.blackbaud-test.com/5740ux/webui/webshellpage.aspx?databaseName=5740ux`)
@@ -44,7 +44,7 @@ Work completed:
 <technical_details>
 - **The target action** (story 3968323): `<Action ID="11EC7F0F-C267-49f4-BBD5-B4703153719F" Caption="Item name" LinkFieldID="AUCTIONITEMNAME" CaptionResourceKey="$$item_name">` containing `<common:ShowPage PageID="7a24dd64-7d18-431a-92d2-fc4809430979"><common:ActionContext><common:SectionField>AUCTIONITEMID</common:SectionField></common:ActionContext></common:ShowPage>`. It lives in `<SummarySection>` of the Revenue Transaction page — renders the AUCTIONITEMNAME summary field as a hyperlink navigating to the **Auction Item Page** with AUCTIONITEMID as context. **Only visible on Auction Donation transactions** (parent feature 3965135 = "Revenue Transaction page (Auction Donation)").
 - Revenue Transaction page spec ID: `387f861b-6c03-486c-9ff5-9cc5bb7a5275`; Auction Item Page spec: `Blackbaud\AppFx\Auction\Catalog\AuctionItem.Page.xml`, ContextRecordType "Auction Item".
-- Whitelist TS block (from story description): `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`
+- Allowlist TS block (from story description): `name: 'Item name', id: '11ec7f0f-c267-49f4-bbd5-b4703153719f', type: ComponentType.Action`
 - **Webshell navigation**: URL hash routing works like `#pageType=fa&faId=...` for functional areas; direct page navigation possible via pageId/recordId hash params (e.g., `#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=<GUID>`) — could shortcut record lookup if a transaction GUID is known.
 - SSO to the test env was already cached in the Playwright browser profile — no credentials needed.
 - Webshell content is inside iframes; a11y snapshots are large (25KB+) — save to file (`filename:` param) and grep, rather than inline snapshots.

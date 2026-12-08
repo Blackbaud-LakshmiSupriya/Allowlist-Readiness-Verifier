@@ -18,7 +18,7 @@ and are extended with section methods.
 ```
 
 First run installs packages and signs in (own `.auth/state.json`). Environment: `CRM_CLASSIC_URL`,
-`CRM_CLASSIC_DB`, `CRM_NEWUI_URL`, `CRM_ENVID`, `CRM_SVCID` (defaults in `src/env.ts`); the whitelist
+`CRM_CLASSIC_DB`, `CRM_NEWUI_URL`, `CRM_ENVID`, `CRM_SVCID` (defaults in `src/env.ts`); the allowlist
 agent sets them from its `config.json`.
 
 **SKY UX must run with the feature filter bypassed** (`featureFilter.bypass: true` in the local
@@ -38,7 +38,7 @@ It finds the owning `*.Page.xml` under `CRM_SPEC_ROOT` (else `C:\Projects\Infini
 config carries local test data (record ids) — and `index.ts` loads it automatically. Exit code 2
 means the section is a type SKY UX does not render (Report, Calendar, Dashboard, …). When the spec
 caption is an expression or empty (common for UI widgets) the config carries a TODO — set the caption as
-rendered. The whitelist agent runs this automatically for a section story without a config.
+rendered. The allowlist agent runs this automatically for a section story without a config.
 
 By hand: `section.kind` is `data-list` | `list-builder` | `data-form` | `ui-widget` with its
 `dataListId` / `queryViewId` / `viewFormId` / `uiWidgetId`. Optional: `expectedFields`,
@@ -77,7 +77,7 @@ npx tsx src/tools/new-tab-config.ts --guid <tab guid> --story <ADO story> --reco
   [--negative <record where its Visible= is false> --negative-label "…"]
 ```
 
-The whitelist agent runs this automatically for a tab story without a config. Tab stories already
+The allowlist agent runs this automatically for a tab story without a config. Tab stories already
 configured in form-lifecycle-check (a feature whose `tab.storyId` is set) are picked up read-only too.
 
 `tests/tab-parity.spec.ts`, per UI (read-only):
@@ -95,7 +95,7 @@ Cross-UI comparison: tab caption · position among the visible tabs · sections 
 sections with content in SKY UX. Each test attaches a full-page `tab-<ui>.png`.
 
 Legacy-only tabs (`Visible=` using `ISOLDPAGE`, FAF flags, …) are caught before testing by the
-whitelist agent's `-LegacyCheck`.
+allowlist agent's `-LegacyCheck`.
 
 ## Actions
 
@@ -108,7 +108,7 @@ npx tsx src/tools/new-action-config.ts --guid <action guid> --story <ADO story> 
   [--negative <record where its Visible= is false>]
 ```
 
-`--page` is needed when the GUID is declared on several pages (the generator lists them); the whitelist
+`--page` is needed when the GUID is declared on several pages (the generator lists them); the allowlist
 agent passes the page id from the run's `nav-plan.json`. Placement (section toolbar / toolbar dropdown /
 row / page action group / page summary) and the execution type with its ids are read from the spec.
 Functional area tasks are not in page specs — write those configs by hand (`placement.kind:

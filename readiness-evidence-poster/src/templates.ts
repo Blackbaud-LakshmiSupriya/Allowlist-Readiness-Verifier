@@ -369,7 +369,7 @@ export interface BlockedInfo {
   notRun?: string[];
   /** Test-data failure from test-data-forge (`data.status` / `data.error` in nav-plan.json). */
   data?: { status: string; error: string | null } | null;
-  /** Visibility conditions / products / whitelist entries the component depends on. */
+  /** Visibility conditions / products / allowlist entries the component depends on. */
   preconditions?: { kind: string; target?: string; name?: string; componentId?: string; expression?: string; note?: string; expected?: unknown; actual?: string }[];
   /** Uploaded ADO attachment URL of the failure screenshot, when one exists. */
   screenshotUrl?: string | null;

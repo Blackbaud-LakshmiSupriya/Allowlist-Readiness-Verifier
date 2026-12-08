@@ -1,5 +1,5 @@
 <overview>
-Akshat's current task (2026-08-25, Monday, B6S2 day 6): Playwright checklist-testing of **3 Lockbox stories** on the Revenue Transaction page — 3968677 (Tab - Lockbox), 3968678 (Section - Lockbox, view form), 3968679 (Action - Edit, edit form) — all under feature 4014417, using "the same parameters" as prior checklist testing (story 3968323): adapted checklist per component type, test BOTH new UI + classic UI, chat-summary results. Progress so far: spec verified, whitelist status checked (NOT whitelisted), classic UI SSO'd in, and I'm mid-way through a classic Transaction Search to find a payment record (Lockbox tab requires `ISPAYMENT and Not ISMISCELLANEOUSPAYMENT`). Also: user announced he's now on **Comet team** (dictionary already up to date from 2026-08-19).
+Akshat's current task (2026-08-25, Monday, B6S2 day 6): Playwright checklist-testing of **3 Lockbox stories** on the Revenue Transaction page — 3968677 (Tab - Lockbox), 3968678 (Section - Lockbox, view form), 3968679 (Action - Edit, edit form) — all under feature 4014417, using "the same parameters" as prior checklist testing (story 3968323): adapted checklist per component type, test BOTH new UI + classic UI, chat-summary results. Progress so far: spec verified, allowlist status checked (NOT allowlisted), classic UI SSO'd in, and I'm mid-way through a classic Transaction Search to find a payment record (Lockbox tab requires `ISPAYMENT and Not ISMISCELLANEOUSPAYMENT`). Also: user announced he's now on **Comet team** (dictionary already up to date from 2026-08-19).
 </overview>
 
 <history>
@@ -10,7 +10,7 @@ Akshat's current task (2026-08-25, Monday, B6S2 day 6): Playwright checklist-tes
 
 3. Continued Lockbox testing setup (autopilot):
    - Verified all 3 GUIDs in `RevenueTransaction.Page.xml` (lines 2919–2930): Tab 3DF7BBD7 (Visible=`=Fields!ISPAYMENT and Not Fields!ISMISCELLANEOUSPAYMENT`), Section AB57EEDA (DataForm f7afaa09), Action B2329E02 Edit (ShowDataForm 1fc17b20 with PageContextID)
-   - Grepped access-resolver: **NOT whitelisted** (no matches for any of the 3 GUIDs) — expected; testing precedes WL PRs
+   - Grepped access-resolver: **NOT allowlisted** (no matches for any of the 3 GUIDs) — expected; testing precedes WL PRs
    - Created 6 session todos (lockbox-find-payment in_progress; classic tab/section/edit tests; new UI tests; compile results)
    - Playwright: navigated to classic UAT → SSO expired → clicked remembered "@blackbaud.me" button → auto-signed-in OK
    - Revenue functional area → Transaction search dialog opened
@@ -23,7 +23,7 @@ Akshat's current task (2026-08-25, Monday, B6S2 day 6): Playwright checklist-tes
 Completed:
 - [x] Team change acknowledged; dictionary confirmed current
 - [x] Spec XML verified for all 3 Lockbox components
-- [x] Whitelist status: none of 3df7bbd7/ab57eeda/b2329e02 in access-resolver
+- [x] Allowlist status: none of 3df7bbd7/ab57eeda/b2329e02 in access-resolver
 - [x] Session todos created (SQL todos table)
 - [x] Classic UI SSO re-auth (auto via cached @blackbaud.me)
 - [x] Transaction Search dialog open; "Payment" now properly selected from Transaction type dropdown
@@ -40,7 +40,7 @@ Untested/not started: everything downstream (tab/section/edit verification in bo
 - **3968677 Tab - Lockbox**: GUID `3df7bbd7-6ba9-496d-ac14-033bc3527738`; Visible: `=Fields!ISPAYMENT and Not Fields!ISMISCELLANEOUSPAYMENT`
 - **3968678 Section - Lockbox**: GUID `ab57eeda-b7ba-417d-be56-f33429bd4e68`; view DataForm `f7afaa09-ee3d-43d1-950e-2c402e8888d1`, PageContextID
 - **3968679 Action - Edit**: GUID `b2329e02-86c8-4010-b2a6-efe2f56fd3ca`; edit DataForm `1fc17b20-ab0e-4b92-9b85-396aca270ad5`, PageContextID, post-action refreshes current section only, HelpKey RPLockboxTab.html
-- Spec: `RevenueTransaction.Page.xml` lines 2919–2930. NOT in access-resolver → **new UI tab likely won't render** (whitelist gate). Test new UI anyway to document behavior; stories' descriptions contain ready-to-paste WL blocks for follow-up PRs (per "Unfinished:" story pattern).
+- Spec: `RevenueTransaction.Page.xml` lines 2919–2930. NOT in access-resolver → **new UI tab likely won't render** (allowlist gate). Test new UI anyway to document behavior; stories' descriptions contain ready-to-paste WL blocks for follow-up PRs (per "Unfinished:" story pattern).
 
 **Payment record search (current activity):** Classic ExtJS combo requires selecting from dropdown list — typing text + Search does NOT apply filter (first search returned Gifts). Payment option was clicked from dropdown; next: click Search (`page.getByRole('button', { name: 'Search', exact: true })` worked before). Results grid columns: Lookup ID, Name, Transaction type, Amount, Payment method, Date, Revenue type, Details, Revenue ID. Result rows are links with URL pattern `#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId={GUID}`. Prior test record rev-10001996 / 9779cac1-9636-4004-939d-b32c87abb65d is an auction donation — NOT valid for Lockbox (also useful as negative test: Lockbox tab should be HIDDEN there).
 
@@ -61,7 +61,7 @@ Untested/not started: everything downstream (tab/section/edit verification in bo
 - `C:\Projects\Infinity\DEV\MAIN\Blackbaud.AppFx.Fundraising.Catalog\RevenueTransaction.Page.xml`
   - Spec source; lines 2919–2930 = Lockbox tab/section/Edit action definitions (verified this session)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\` (READ-ONLY)
-  - Lockbox GUIDs absent → new UI whitelist gate; revenue/ folder will be target of future WL PRs
+  - Lockbox GUIDs absent → new UI allowlist gate; revenue/ folder will be target of future WL PRs
 - `C:/Users/Akshat.Dalmia/.copilot/session-state/d19a3bed-f4f4-4118-b74d-7fe9a982f9e7/checkpoints/003-checklist-testing-both-uis-396.md` (+001–005)
   - Prior testing methodology: checklist adaptation, URL patterns, evidence gathering
 - `~/.copilot/fractal/dictionary/team-members.md`
@@ -75,7 +75,7 @@ Immediate (browser is live, mid-flow):
 1. Re-find + click Search button in Transaction Search dialog (Payment type now selected); wait ~4s
 2. From payment results, pick a payment record (prefer one with a real payment method, e.g. Check/Cash) — capture lookup ID + recordId GUID from its link href
 3. Classic UI: open Revenue Transaction page for that record → verify Lockbox tab visible (3968677), open tab → section renders w/ form fields (3968678), click Edit → form 1fc17b20 opens, cancel or unaltered-save (3968679); keyboard a11y checks; negative test: auction donation record 9779cac1 should NOT show Lockbox tab
-4. New UI: same record at app.blackbaud.com URL → document tab absent (not whitelisted) or present; capture network evidence (createDataFormSession f7afaa09/1fc17b20) if renderable
+4. New UI: same record at app.blackbaud.com URL → document tab absent (not allowlisted) or present; capture network evidence (createDataFormSession f7afaa09/1fc17b20) if renderable
 5. Compile per-story checklist results as chat summary; ask/confirm story transitions (HTML test-case comments + close, per prior pattern)
 6. Update SQL todos as each completes; log to daily notes 2026-08-25
 </next_steps>

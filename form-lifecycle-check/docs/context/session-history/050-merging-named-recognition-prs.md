@@ -1,12 +1,12 @@
 <overview>
-Akshat is executing the **Named Recognition whitelist workflow** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) whitelisting action GUIDs in the Named recognition section of the Recognition tab on the Revenue Transaction Page. All 3 PRs were created yesterday (2026-08-13), got approvals, and he just said **"Merge all of them"** — the merge train is starting now. The proven cherry-pick merge train procedure (used successfully ×14 in July for the Documentation tab) governs this work, codified in the `pr-merge-train` skill.
+Akshat is executing the **Named Recognition allowlist workflow** for feature 4015022 on skyux-spa-infinity: 3 stacked PRs (561477 Add, 561478 Edit, 561479 Delete) allowlisting action GUIDs in the Named recognition section of the Recognition tab on the Revenue Transaction Page. All 3 PRs were created yesterday (2026-08-13), got approvals, and he just said **"Merge all of them"** — the merge train is starting now. The proven cherry-pick merge train procedure (used successfully ×14 in July for the Documentation tab) governs this work, codified in the `pr-merge-train` skill.
 </overview>
 
 <history>
-1. (Prior compacted context, July 2026) Documentation tab whitelist for feature 3968524: 14 stacked PRs all squash-merged via cherry-pick merge train; all 14 stories closed; created `pr-merge-train` skill with 3-strategy vote-reset handling.
+1. (Prior compacted context, July 2026) Documentation tab allowlist for feature 3968524: 14 stacked PRs all squash-merged via cherry-pick merge train; all 14 stories closed; created `pr-merge-train` skill with 3-strategy vote-reset handling.
 
-2. User (2026-08-13): "Raise 3 PRs to whitelist the ids for the actions in feature 4015022, they go under revenue > recognition tab I think — check and let me know, then create 3 PRs"
-   - Batch-fetched 7 children of feature 4015022; identified the 3 whitelist stories: 3968485 (Add, was Active), 3968486 (Edit, was Active), 3968487 (Delete, Resolved)
+2. User (2026-08-13): "Raise 3 PRs to allowlist the ids for the actions in feature 4015022, they go under revenue > recognition tab I think — check and let me know, then create 3 PRs"
+   - Batch-fetched 7 children of feature 4015022; identified the 3 allowlist stories: 3968485 (Add, was Active), 3968486 (Edit, was Active), 3968487 (Delete, Resolved)
    - Fetched full descriptions → extracted action GUIDs: Add `35d0c5a0-12fd-4399-ae5d-717dfff9cef3`, Edit `37e30d69-0437-43e0-b26a-aaa449701e88`, Delete `955858ff-76c8-4f82-a987-3699e95d358d`
    - Verified on master: `recognition-tab.ts` exists, Named recognition section (`80456052-b7ee-41be-80af-da21663b9e42`) exists with empty `descendants: []`; grep confirmed no duplicate GUIDs in access-resolver → no `context.sectionId` needed; no allowed-features.ts changes needed
    - Confirmed with user: actions belong under Revenue > Recognition tab (his hunch was right); flagged that PRs must be stacked (same array in same file) and 2 stories were still Active
@@ -25,7 +25,7 @@ Akshat is executing the **Named Recognition whitelist workflow** for feature 401
 
 <work_done>
 Completed (this task):
-- [x] 3 whitelist stories verified, resolved, and renamed to `WL:` (3968485, 3968486, 3968487)
+- [x] 3 allowlist stories verified, resolved, and renamed to `WL:` (3968485, 3968486, 3968487)
 - [x] 3 stacked branches pushed: WL-named-recognition-add/edit/delete (tips: 2ff67db0, c81ebff8, cb41827e)
 - [x] 3 PRs created + work items linked: 561477 (Add), 561478 (Edit), 561479 (Delete)
 - [x] Daily notes 2026-08-13.md logged
@@ -68,8 +68,8 @@ Pending cleanup from July (user never confirmed):
   - Currently at delete-branch state (all 3 actions present)
 - `C:\Users\Akshat.Dalmia\.copilot\skills\pr-merge-train\SKILL.md`
   - Governs the merge procedure — Strategy A (cherry-pick train) applies to this repo
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md`
-  - Governing skill for whitelist workflow (loaded)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md`
+  - Governing skill for allowlist workflow (loaded)
 - `~/.copilot/fractal/data/daily-notes/2026-08-14.md`
   - Today's notes — must log merge results here (create if missing)
 - Scratch clone `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\wl-doc-tab`

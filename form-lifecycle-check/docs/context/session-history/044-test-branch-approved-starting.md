@@ -1,9 +1,9 @@
 <overview>
-Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) through the whitelist-stories skill. Testing is DONE; 14 stories are Resolved with `WL:` titles; Set B (12 order-variant stories) already tagged `Deferred release`. The consolidated **test branch `users/akshat/WL-documentation-all-test` is pushed and user-approved** ("looks good let's begin the prs"). Active task: create **14 stacked branches + 14 PRs** (one per story) exactly like the previous Activity-tab round (PRs 555637–555643), then Slack approval message, then later a merge train.
+Akshat is working feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) through the allowlist-stories skill. Testing is DONE; 14 stories are Resolved with `WL:` titles; Set B (12 order-variant stories) already tagged `Deferred release`. The consolidated **test branch `users/akshat/WL-documentation-all-test` is pushed and user-approved** ("looks good let's begin the prs"). Active task: create **14 stacked branches + 14 PRs** (one per story) exactly like the previous Activity-tab round (PRs 555637–555643), then Slack approval message, then later a merge train.
 </overview>
 
 <history>
-1. (Prior compacted context) Set A testing complete on auction donation record; Set B tagged `Deferred release`; 14 Resolved WL: stories identified (3968525–28, 3968533–42); all whitelist GUIDs extracted from story descriptions; 5 stories excluded (3968529–32 Notification group + 3968544, all reset to "Unfinished:"/New).
+1. (Prior compacted context) Set A testing complete on auction donation record; Set B tagged `Deferred release`; 14 Resolved WL: stories identified (3968525–28, 3968533–42); all allowlist GUIDs extracted from story descriptions; 5 stories excluded (3968529–32 Notification group + 3968544, all reset to "Unfinished:"/New).
 
 2. User asked for a consolidated test branch first, then individual PRs after his confirmation.
    - Read master versions of `revenue/activity-tab.ts`, `revenue-transaction-page.ts`, listed all access-resolver files
@@ -37,7 +37,7 @@ Scratch clone lives at `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce
 </work_done>
 
 <technical_details>
-**The 14 stories → whitelist entries (file order in documentation-tab.ts = stacking order for actions):**
+**The 14 stories → allowlist entries (file order in documentation-tab.ts = stacking order for actions):**
 
 | # | Story | Entry name | GUID | Type |
 |---|---|---|---|---|
@@ -64,13 +64,13 @@ Scratch clone lives at `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce
 - Each branch exactly 1 commit ahead of predecessor; all PRs target `refs/heads/master`; merge order 1→14
 - Note: previous round used prefix `users/akshat/WL-<name>` (e.g. WL-activity-tab). Since `WL-documentation-all-test` exists, avoid collision — `WL-doc-*` or `WL-documentation-tab` both fine, but branch names feed preview URLs `pr-users-akshat-<branch-with-dashes>`
 
-**PR creation pattern (proven, checkpoint 027/028):** `ado-repo_create_pull_request` with `project: "Products"`, `repositoryId: "skyux-spa-infinity"`, sourceRefName `refs/heads/users/akshat/WL-...`, targetRefName `refs/heads/master`, title `WL: <Entry> action in Documentation section (Revenue Transaction page)` (Tab/Section variants accordingly), `workItems: "<story-id>"` (verified this param DOES attach links), description with: whitelisted name/GUID/type, `**Story:** #<id>`, stacked warning `⚠️ **Stacked PR N/14** — merge AFTER PR !<pred-id> (<pred name>). Diff shows predecessor commits until it merges.` (PR 1: "merge FIRST"). Create sequentially to capture predecessor IDs.
+**PR creation pattern (proven, checkpoint 027/028):** `ado-repo_create_pull_request` with `project: "Products"`, `repositoryId: "skyux-spa-infinity"`, sourceRefName `refs/heads/users/akshat/WL-...`, targetRefName `refs/heads/master`, title `WL: <Entry> action in Documentation section (Revenue Transaction page)` (Tab/Section variants accordingly), `workItems: "<story-id>"` (verified this param DOES attach links), description with: allowlisted name/GUID/type, `**Story:** #<id>`, stacked warning `⚠️ **Stacked PR N/14** — merge AFTER PR !<pred-id> (<pred name>). Diff shows predecessor commits until it merges.` (PR 1: "merge FIRST"). Create sequentially to capture predecessor IDs.
 
 **Merge-train procedure (for later, checkpoint 031):** per PR: cherry-pick original commit onto fresh origin/master → `git push --force-with-lease=<ref>:<exact-remote-SHA>` (SHA via ls-remote) → `ado-repo_update_pull_request` autoComplete Squash → poll master. Approvals persist through force-pushes.
 
 **Slack message format:**
 ```
-Hi everyone! 👋 Kindly approve these whitelisting PRs when you get a chance:
+Hi everyone! 👋 Kindly approve these allowlisting PRs when you get a chance:
 1. [PR Title](https://dev.azure.com/blackbaud/Products/_git/skyux-spa-infinity/pullrequest/<id>)
 ...
 Thank you! 🙏
@@ -90,7 +90,7 @@ Thank you! 🙏
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\documentation-tab.ts` — NEW file (full 14-entry content on test branch); stacked branches recreate it incrementally
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\revenue-transaction-page.ts` — MODIFIED: `import { documentationTab } from './documentation-tab';` after detailsTab import + `documentationTab,` in descendants after `detailsTab,` (change belongs to Branch 1)
 - `C:\Projects\SkyUX\skyux-spa-infinity\src\app\shared\access-resolver\interaction\documentation-tab.ts` (master, read-only) — naming precedent source
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md` — active skill (PR + Slack steps remain); known doc gaps: stacked-branch exception, prefix is `users/akshat/`
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md` — active skill (PR + Slack steps remain); known doc gaps: stacked-branch exception, prefix is `users/akshat/`
 - Session checkpoints 027/028/031 — full previous-round procedure (PR params, description format, merge train)
 - `~/.copilot/fractal/data/daily-notes/2026-07-23.md` — needs creation + activity log entry
 </important_files>
@@ -101,7 +101,7 @@ Thank you! 🙏
 2. Create 14 PRs sequentially via `ado-repo_create_pull_request` (params + description format in technical_details), capturing each PR ID for the next description's predecessor reference. workItems param per story ID.
 3. Spot-check work-item links (`includeWorkItemRefs: true`) on first + last PR.
 4. Deliver summary table (story × branch × PR # × link) + ready-to-paste Slack approval message with merge-order warning.
-5. Append to daily notes (create 2026-07-23.md if missing) — whitelist-stories log entry with all PR IDs.
+5. Append to daily notes (create 2026-07-23.md if missing) — allowlist-stories log entry with all PR IDs.
 6. Later (after approvals): merge train per checkpoint 031 procedure; then optionally delete test branches `WL-documentation-all-test` + stale `WL-activity-all-test` (never approved for deletion).
 
 Outstanding/low priority: missing daily notes 2026-07-21/22; cleanup `fractal-test-attachment.txt` in cwd; skill doc updates (stacked-branch exception, branch prefix).

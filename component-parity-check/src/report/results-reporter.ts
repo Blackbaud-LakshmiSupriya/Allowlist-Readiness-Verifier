@@ -29,7 +29,7 @@ const UI_LABEL: Record<UiKind, string> = { classic: 'Classic UI', 'new-ui': 'New
  * Aggregates the per-test `checklist.json` attachments into:
  *   results/results.json   — machine-readable, one entry per story with per-UI checks
  *   results/summary.md     — one table per story (Check | Classic UI | New UI) for chat / wiki
- *   (the ADO comment itself is rendered by readiness-verdict/src/post.ts with the whitelist agent's template)
+ *   (the ADO comment itself is rendered by readiness-verdict/src/post.ts with the allowlist agent's template)
  */
 export default class ResultsReporter implements Reporter {
   readonly #outputDir: string;

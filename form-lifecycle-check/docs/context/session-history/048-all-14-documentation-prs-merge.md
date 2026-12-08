@@ -1,9 +1,9 @@
 <overview>
-Akshat is completing the **whitelist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. The **merge train for all 14 stacked PRs (556854–556867) is now COMPLETE — all merged to master** via cherry-pick → force-push → autocomplete-squash per PR. Final verification found master matches the approved test branch for `documentation-tab.ts` exactly; the only diff is `solicitorsTab` in `revenue-transaction-page.ts`, which came from someone else's PR 556838 (merged today 09:36, "Added solicitors tab") — my stale cherry-picks removed it from master, and I was investigating this when compaction hit. **This must be restored.**
+Akshat is completing the **allowlist-stories** workflow for feature **3968524 "Tab - Documentation"** (RevenueTransactionPage) in `skyux-spa-infinity`. The **merge train for all 14 stacked PRs (556854–556867) is now COMPLETE — all merged to master** via cherry-pick → force-push → autocomplete-squash per PR. Final verification found master matches the approved test branch for `documentation-tab.ts` exactly; the only diff is `solicitorsTab` in `revenue-transaction-page.ts`, which came from someone else's PR 556838 (merged today 09:36, "Added solicitors tab") — my stale cherry-picks removed it from master, and I was investigating this when compaction hit. **This must be restored.**
 </overview>
 
 <history>
-1. (Prior context) 14 stacked PRs created for Documentation tab whitelist; CodeRabbit nesting fix applied (Note/Media link/Attachment nested in Add's `descendants`); branches rebuilt/force-pushed; approvals received; merge train started — PRs 1–2 merged (556854 → dafbe985, 556855 via 7c7ddf5).
+1. (Prior context) 14 stacked PRs created for Documentation tab allowlist; CodeRabbit nesting fix applied (Note/Media link/Attachment nested in Add's `descendants`); branches rebuilt/force-pushed; approvals received; merge train started — PRs 1–2 merged (556854 → dafbe985, 556855 via 7c7ddf5).
 
 2. Merge train continued (PRs 3–4):
    - PR 3 (556856, WL-doc-add): cherry-picked 06ca38f → 1439a08, pushed, autocomplete, merged ✅
@@ -55,7 +55,7 @@ In progress at compaction:
 
 **Final PR→merge map:** 556854(3968525)→dafbe985 · 556855(3968526) · 556856(3968533) · 556857(3968534) · 556858(3968535)→e84b9f8 · 556859(3968536) · 556860(3968527) · 556861(3968528) · 556862(3968537) · 556863(3968538) · 556864(3968539) · 556865(3968540)→a2c34b6 · 556866(3968541)→046f4ec · 556867(3968542)→7f127ac.
 
-**Whitelist content (now on master, documentation-tab.ts):** Tab a1e89906-890a-426a-9277-a7cb987e1a1a > Section 1d6d5998-fbe1-4213-9a05-5058852255ba > Add group 873fb047 with nested descendants [Note 6ac9164f, Media link a63db6d1, Attachment 0a14e9b9]; siblings: Open file n/ml e40bf47f, Open file att 39d30b37, Edit note 76b08492, Edit ml 3d614de7, Edit att 2c9725bc, Delete note 0398a249, Delete ml 946450ee, Delete att 6db086bd. revenue-transaction-page.ts got documentationTab import+registration (PR 1).
+**Allowlist content (now on master, documentation-tab.ts):** Tab a1e89906-890a-426a-9277-a7cb987e1a1a > Section 1d6d5998-fbe1-4213-9a05-5058852255ba > Add group 873fb047 with nested descendants [Note 6ac9164f, Media link a63db6d1, Attachment 0a14e9b9]; siblings: Open file n/ml e40bf47f, Open file att 39d30b37, Edit note 76b08492, Edit ml 3d614de7, Edit att 2c9725bc, Delete note 0398a249, Delete ml 946450ee, Delete att 6db086bd. revenue-transaction-page.ts got documentationTab import+registration (PR 1).
 
 **Environment:** Scratch clone `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\wl-doc-tab` (currently on users/akshat/WL-doc-delete-attachment). Repo GUID d50dc6ab-727e-4fa7-8691-0ad1f350e9ce, project Products. ADO MCP intermittent TLS errors — retry once. No Python; use Node. CRLF: `\r?\n` regexes, `-c core.autocrlf=true`. Local `C:\Projects\SkyUX\skyux-spa-infinity` READ-ONLY. Deferred-release-tagged order stories: 3968543–3968555. Test record: recurring gift 58B53EA7-3DE4-4AB8-9C60-8A9D9AF8A4A3; RevenueTransactionPage pageId 387f861b-6c03-486c-9ff5-9cc5bb7a5275.
 
@@ -68,7 +68,7 @@ In progress at compaction:
 - `wl-doc-tab\src\app\shared\access-resolver\revenue\documentation-tab.ts` — verified identical to test branch on master ✅
 - `C:\Users\Akshat.Dalmia\.copilot\chats\97af01dc-8bdc-4fce-99e0-afab32519010\{build_stack.js, build_stack.py, fix_stack.js}` — scratch generators, DELETE in cleanup
 - `~/.copilot/fractal/data/daily-notes/2026-07-23.md` — needs merge-train completion entry
-- `C:\Users\Akshat.Dalmia\.copilot\skills\whitelist-stories\SKILL.md` + `resolve-story\SKILL.md` — governing skills; whitelist skill may get updates (nested action-group pattern, stacked-branch exception)
+- `C:\Users\Akshat.Dalmia\.copilot\skills\allowlist-stories\SKILL.md` + `resolve-story\SKILL.md` — governing skills; allowlist skill may get updates (nested action-group pattern, stacked-branch exception)
 </important_files>
 
 <next_steps>
@@ -76,5 +76,5 @@ In progress at compaction:
 2. Report final summary table to user: 14/14 merged with PR links/merge commits, file verified identical, solicitorsTab explanation.
 3. Append merge-train entry to daily notes 2026-07-23.md (Agent Activity Log).
 4. Cleanup (ask user first): delete scratch scripts; delete remote branches `users/akshat/WL-documentation-all-test` and stale `users/akshat/WL-activity-all-test`.
-5. Likely user follow-ups: `#resolve` for the 14 stories (resolve-story skill loaded); whitelist-stories SKILL.md updates (nested Add-group pattern, merge-train procedure).
+5. Likely user follow-ups: `#resolve` for the 14 stories (resolve-story skill loaded); allowlist-stories SKILL.md updates (nested Add-group pattern, merge-train procedure).
 </next_steps>

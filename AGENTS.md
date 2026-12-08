@@ -1,15 +1,15 @@
-# Whitelist Readiness Verifier — guidance for coding agents
+# Allowlist Readiness Verifier — guidance for coding agents
 
 Decides whether a Blackbaud CRM story (a tab, section or action converted to SKY UX) is **ready to be
-whitelisted**: the component is run in the **classic webshell (ExtJS)** and in **SKY UX** on the developer's
+allowlisted**: the component is run in the **classic webshell (ExtJS)** and in **SKY UX** on the developer's
 **LOCAL** CRM (`https://localhost/MAIN`, database `BBInfinity`, SKY UX in dev mode against the local BFF) and
-the evidence is judged by fixed rules. It never whitelists anything (that is the Infinity change + pull
-request); VERIFIED means "ready to be whitelisted". `readiness-verdict` refuses any other classic host. Private, internal.
+the evidence is judged by fixed rules. It never allowlists anything (that is the Infinity change + pull
+request); VERIFIED means "ready to be allowlisted". `readiness-verdict` refuses any other classic host. Private, internal.
 
-The skill every agent uses is `whitelist-readiness`, one file: `readiness-verdict/SKILL.md`. Each harness reaches it
+The skill every agent uses is `allowlist-readiness`, one file: `readiness-verdict/SKILL.md`. Each harness reaches it
 its own way: this file (any agent that reads AGENTS.md), `.github/copilot-instructions.md` and the
-`/whitelist-readiness` prompt in `.github/prompts/` (GitHub Copilot in VS Code and Copilot CLI), and a pointer in
-`.claude/skills/whitelist-readiness/SKILL.md` (Claude Code). None of them carries rules of its own.
+`/allowlist-readiness` prompt in `.github/prompts/` (GitHub Copilot in VS Code and Copilot CLI), and a pointer in
+`.claude/skills/allowlist-readiness/SKILL.md` (Claude Code). None of them carries rules of its own.
 
 ## Layout — one entry point, two runners, one data skill
 

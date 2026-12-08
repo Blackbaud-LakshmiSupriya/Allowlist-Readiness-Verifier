@@ -297,7 +297,7 @@ file that the live search did not find.
 **Determine the owner.** For a spec GUID, the owning spec is the file whose
 root element `ID` attribute equals the requested GUID. For a **page-element
 GUID** (a `Tab`, `Section`, `Action`, `Tile`, … `ID` inside a
-`PageDefinitionSpec` -- typical for SKY UX whitelist stories), no file has it
+`PageDefinitionSpec` -- typical for SKY UX allowlist stories), no file has it
 as its root ID: the owner is the non-revision `PageDefinitionSpec` that
 contains exactly one element with that `ID`. Record `ownerSpecId` = the page
 ID, `elementKind` = the element's local name, and its parent tab / `Visible=`

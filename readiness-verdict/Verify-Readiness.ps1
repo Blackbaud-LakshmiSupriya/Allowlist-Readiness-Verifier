@@ -121,7 +121,7 @@ function Find-ConfigFile([string[]]$dirs, [string]$pattern) {
 
 $runner = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\form-lifecycle-check'))
 $parity = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\component-parity-check'))
-$whitelist = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\readiness-evidence-poster'))
+$allowlist = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\readiness-evidence-poster'))
 $tsx = Join-Path $runner 'node_modules\.bin\tsx.cmd'
 $runDir = Join-Path $PSScriptRoot "runs\$Story"
 $localCrmFile = Join-Path $PSScriptRoot 'local-crm.json'
@@ -206,7 +206,7 @@ if ($nodeVersion -notmatch '^v(2[4-9]|[3-9]\d)\.') {
 if (-not $ResolveOnly) {
 
 # SKY UX dev mode: ng serve must be serving the local bundle; sky-dev-url.ts prints the host URL (exit 2 otherwise).
-$devLines = @(Invoke-Native $tsx @((Join-Path $whitelist 'src\sky-dev-url.ts'), '--config', $localCrmFile))
+$devLines = @(Invoke-Native $tsx @((Join-Path $allowlist 'src\sky-dev-url.ts'), '--config', $localCrmFile))
 if ($LASTEXITCODE -ne 0 -or -not $devLines) { Fail "SKY UX dev mode is not available: $($devLines -join ' ') — start ng serve in skyux-spa-infinity (local-crm.json sky.localUrl)" 2 }
 $skyDevUrl = ([string]($devLines | Select-Object -Last 1)).Trim()
 
