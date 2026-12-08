@@ -16,8 +16,10 @@
  * (VERIFIED posts as evidence; FAILED / NOT_VERIFIED post with a blockers banner; REVIEW posts with a
  * review banner — person's go of 2026-11-18/19; only ENV_MISMATCH never posts), or an
  * input the comment depends on (screenshots, run token, results hash) is missing or inconsistent.
- * Idempotent: posting writes runs\<id>\posted.json; while that file exists nothing is posted again
- * (2026-11-16: replaces the visible footer-token comment search — the comment carries no footer).
+ * Every run posts (2026-12-08, person's instruction): existing comments on the story are never read,
+ * compared against or deleted — this file only checks and ADDS a comment. runs\<id>\posted.json records
+ * the latest post (run identity, attachments); it never gates (2026-11-16: the footer-token comment
+ * search stays removed — the comment carries no footer).
  */
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
@@ -484,14 +486,9 @@ ${docRows}
     return;
   }
 
+  // Every run posts (2026-12-08): no gate on posted.json or on comments already on the story,
+  // and nothing is ever deleted — posted.json below only records the latest post.
   const postedPath = path.join(path.dirname(path.resolve(verdictPath)), 'posted.json');
-  if (fs.existsSync(postedPath)) {
-    const prior = readJson<{ commentUrl?: string; postedAt?: string }>(postedPath, 'posted.json');
-    console.log(
-      `already posted: ${prior.commentUrl ?? 'a comment'} on story ${story} (${prior.postedAt ?? 'earlier'}) — delete the ADO comment and ${postedPath} to post again`,
-    );
-    return;
-  }
   const images: Partial<Record<UiKind, string>> = {};
   for (const ui of UI_ORDER) images[ui] = await uploadAttachment(screenshots[ui]!);
   const a11yUrl = a11yDoc ? await uploadAttachment(a11yDoc) : undefined;

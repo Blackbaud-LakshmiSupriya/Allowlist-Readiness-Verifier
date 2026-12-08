@@ -22,7 +22,7 @@ cd Allowlist-Readiness-Verifier\readiness-verdict
 .\setup.ps1                                   # checks every prerequisite, applies the safe fixes, prints the fix for the rest
 .\Verify-Readiness.ps1 -Story 4017411 -DryRun # one story → runs\4017411\verdict.json + comment.html (nothing posted)
 .\Verify-Feature.ps1 -Feature 3610843         # every testing story of a feature → runs\feature-3610843\table.md
-.\Verify-Readiness.ps1 -Story 4017411 -Post   # post the comment: only VERIFIED, only on an explicit go, never twice
+.\Verify-Readiness.ps1 -Story 4017411 -Post   # post the comment after a -DryRun / -NoPost run (every run adds its own comment; existing comments are never considered or deleted)
 ```
 
 ## Set up a new machine
@@ -87,7 +87,7 @@ first run and writes it back.
 | `.\Verify-Readiness.ps1 -Story <id>` | resolve → run both UIs on the local CRM → verify. 1.5 to 3 minutes for a tab, section or action; 2.5 to 5 for an add, edit or delete |
 | `… -Story <id> -DryRun` | the same, plus `runs\<id>\comment.html`: the evidence comment exactly as it would be posted, nothing uploaded |
 | `… -Story <id> -Accept` | no new run: records the person's confirmation of a REVIEW verdict (same fields, other names) in `verify-policy.json` and verifies again |
-| `… -Story <id> -Post` | posts the comment to the story: VERIFIED and FAILED post (FAILED with a blockers banner), never twice (`runs\<id>\posted.json`) |
+| `… -Story <id> -Post` | posts the comment to the story after a `-DryRun` / `-NoPost` run; every run adds its own comment — existing comments are never considered or deleted (2026-12-08) |
 | `… -Headed`, `-SkipAuth` | show the browsers; trust the saved sign-in |
 | `.\Verify-Feature.ps1 -Feature <id>` | every open testing story of the feature, sections before actions; the table is printed, every artefact stays story-wise under `runs\<story>\` |
 | `.\Verify-Feature.ps1 -Feature <id> -Only <id>,<id>` | a subset, after a fix |

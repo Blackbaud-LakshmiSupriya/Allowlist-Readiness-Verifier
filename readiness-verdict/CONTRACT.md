@@ -138,9 +138,10 @@ Plain HTML, nothing else:
    findings in `runs\<id>\findings.json` when that file exists (2026-11-16: an array of
    `{ area, classic, skyux, severity? }` recorded by the person; entries missing any of the three text
    fields are ignored).
-Posting: refuse unless verdict is VERIFIED and `--story` equals `verdict.storyId`; skip while
-`runs\<id>\posted.json` exists — delete the ADO comment and that file to post again (2026-11-16: replaces
-the footer-token comment search); `--dry-run` prints the HTML and uploads nothing; attachments
+Posting: refuse only ENV_MISMATCH and when `--story` differs from `verdict.storyId`; post on EVERY run
+(2026-12-08, person's instruction): comments already on the story are never read, compared against or
+deleted — the job is to check and add a comment; `runs\<id>\posted.json` records the latest post only and
+never gates (2026-11-16: the footer-token comment search stays removed); `--dry-run` prints the HTML and uploads nothing; attachments
 are uploaded first, then the comment. Reuse the REST calls in `readiness-evidence-poster/src/post-comment.ts`
 (copy the two functions; they are not exported) and `ADO_ORG`/`ADO_PROJECT` from form-lifecycle-check's ado.ts.
 

@@ -510,7 +510,8 @@ if ($outcome -eq 'REVIEW') {
 }
 # Posting is the default (2026-12-08): the person's standing gos (2026-11-17/18/19) cover every verdict —
 # VERIFIED as evidence, FAILED / NOT_VERIFIED with the blockers banner, REVIEW with the review banner; only
-# ENV_MISMATCH never posts. post.ts guards against double posts (runs\<id>\posted.json / idempotent footer).
+# ENV_MISMATCH never posts. Every run ADDS its comment (person's instruction 2026-12-08): existing comments
+# are never considered or deleted; runs\<id>\posted.json records the latest post only.
 if ($NoPost) {
   Write-Host "  -NoPost: the comment was not posted — post it later with .\Verify-Readiness.ps1 -Story $Story -Post"
 } else {

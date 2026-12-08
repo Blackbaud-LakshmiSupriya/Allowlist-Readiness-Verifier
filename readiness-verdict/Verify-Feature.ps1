@@ -24,7 +24,8 @@
   (person's decision, 2026-11-18): the summary table is printed at the end, and the feature status
   comment is derived live from runs\<story>\verdict.json by src\post-feature-status.ts. Each story's ADO
   comment is POSTED as part of its own run (posting is Verify-Readiness.ps1's default since 2026-12-08,
-  standing gos 2026-11-17/18/19; post.ts prevents double posts). With -NoPost the old behavior is back:
+  standing gos 2026-11-17/18/19; every run adds its comment — existing comments are never considered or
+  deleted, person's instruction 2026-12-08). With -NoPost the old behavior is back:
   -DryRun is passed per story, runs\<story>\comment.html is rendered and nothing is uploaded — posting
   then stays per story, Verify-Readiness.ps1 -Story <id> -Post.
 
