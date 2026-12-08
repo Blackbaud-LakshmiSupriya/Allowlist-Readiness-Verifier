@@ -1,0 +1,26 @@
+<div><b>✅ Checklist Testing — Action — Delete phone number — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-09-07 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> d51ac03e-d0da-4462-bbb7-74f9cdbffad4</div>
+<div><b>Condition:</b> =Fields!CONTACTTYPECODE = 2 — record operation 9607C710 (Phone: Delete)</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Relationship: Eric A. Adamson ↔ Anne Adamson (constituent 389b82ec…, 4 addresses / 1 email / 12 phones)</li><li><b>New UI:</b> Relationship: Eric A. Adamson ↔ Anne Adamson (constituent 389b82ec…, 4 addresses / 1 email / 12 phones)</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Update contact information&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;Update contact information - Eric A. Adamson - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;Update contact information - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab under test is selected</td><td>✅ PASS<br/><small>tab=&quot;Eric A. Adamson&quot;</small></td><td>✅ PASS<br/><small>tab=&quot;Eric A. Adamson&quot;</small></td></tr>
+<tr><td>Section &quot;Contact information&quot; renders</td><td>✅ PASS<br/><small>heading=&quot;Contact information&quot;</small></td><td>✅ PASS<br/><small>heading=&quot;Contact information (17)&quot;</small></td></tr>
+<tr><td>Data list has a &quot;Phone number&quot; row</td><td>✅ PASS<br/><small>17 data rows; using first &quot;Phone number&quot; row</small></td><td>✅ PASS<br/><small>17 data rows; using first &quot;Phone number&quot; row</small></td></tr>
+<tr><td>Row actions for &quot;Phone number&quot; row include &quot;Delete&quot;</td><td>✅ PASS<br/><small>&quot;Delete&quot; available on Phone number row</small></td><td>✅ PASS<br/><small>&quot;Delete&quot; available on Phone number row</small></td></tr>
+<tr><td>&quot;Delete&quot; shows a confirmation prompt</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Prompt text is &quot;Are you sure you want to delete this phone number?&quot;</td><td>✅ PASS<br/><small>observed &quot;Are you sure you want to delete this phone number?&quot;</small></td><td>✅ PASS<br/><small>observed &quot;Are you sure you want to delete this phone number?&quot;</small></td></tr>
+<tr><td>Prompt offers a confirm and a decline button</td><td>✅ PASS<br/><small>Yes / No</small></td><td>✅ PASS<br/><small>Delete / No</small></td></tr>
+<tr><td>A11y: default focus on the safe (decline) button</td><td>✅ PASS<br/><small>&quot;No&quot; is focused by default</small></td><td>⚠️ WARN<br/><small>&quot;Delete&quot; is focused by default — destructive default; Enter would delete</small></td></tr>
+<tr><td>Network: section action actionId=d51ac03e… → 200</td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td></tr>
+<tr><td>Network: record operation 9607c710… referenced (prompt call or action metadata)</td><td>✅ PASS<br/><small>getPageDataListSectionAction metadata references recordOperationId (HTTP 200)</small></td><td>✅ PASS<br/><small>getPageDataListSectionAction metadata references recordOperationId (HTTP 200)</small></td></tr>
+<tr><td>Decline (&quot;No&quot;) closes the prompt</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>SAFETY: row count unchanged — nothing deleted</td><td>✅ PASS<br/><small>17 rows before and after</small></td><td>✅ PASS<br/><small>17 rows before and after</small></td></tr>
+<tr><td>Page intact after flow (section still rendered)</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>No new console errors during the flow</td><td>✅ PASS<br/><small>none</small></td><td>✅ PASS<br/><small>none</small></td></tr>
+<tr><td>SAFETY: no data-form save issued</td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td></tr>
+<tr><td>SAFETY: no record operation performed</td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

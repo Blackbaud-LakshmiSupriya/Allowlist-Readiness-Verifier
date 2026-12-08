@@ -1,0 +1,23 @@
+<div><b>✅ Checklist Testing — Tab — Tab - Lockbox — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-09-07 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 3df7bbd7-6ba9-496d-ac14-033bc3527738</div>
+<div><b>Tab - Lockbox — PASS</b></div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Payment rev-10001863 — Julie M. Bach, $33,333.00 Check, 12/10/2025</li><li><b>New UI:</b> Payment rev-10001863 — Julie M. Bach, $33,333.00 Check, 12/10/2025</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Revenue Transaction&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;12/10/2025 Payment: $33,333.00 - Details - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;12/10/2025 Payment: $33,333.00 - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab &quot;Lockbox&quot; is visible in the tab strip</td><td>✅ PASS<br/><small>tabs: Details | Benefits | Matching Gifts | Letters | Attributes | Documentation | GL Distributions | Tributes | Gift Aid Refunds | Lockbox | Adjustment History</small></td><td>✅ PASS<br/><small>tabs: Details | Benefits | Matching Gifts | Letters | Attributes | Documentation | GL Distributions | Tributes | Gift Aid Refunds | Lockbox | Adjustment History</small></td></tr>
+<tr><td>Clicking the tab selects it</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>URL reflects the tab id (3df7bbd7…)</td><td>✅ PASS<br/><small>/5740ux/webui/webshellpage.aspx?databaseName=5740ux#pageType=p&amp;pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&amp;tabId=3df7bbd7-6ba9-496d-ac14-033bc3527738&amp;recordId=ef235396-9136-4272-ad44-edbe0f00c034</small></td><td>✅ PASS<br/><small>/infinity/ecrm/pages/387f861b-6c03-486c-9ff5-9cc5bb7a5275/records/ef235396-9136-4272-ad44-edbe0f00c034?envid=t-NAN3JMC3rkCLUbzZyHNnPQ&amp;svcid=ecrmsky&amp;387f861b-6c03-486c-9ff5-9cc5bb7a5275-active-tab=3df7bbd7-6ba9-496d-ac14-033bc3527738</small></td></tr>
+<tr><td>Tab hosts section &quot;Lockbox&quot;</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>A11y: tab is keyboard reachable and focused after activation</td><td>✅ PASS<br/><small>focused: &lt;a&gt; &quot;Lockbox&quot;</small></td><td>✅ PASS<br/><small>focused: &lt;a&gt; &quot;Lockbox&quot;</small></td></tr>
+<tr><td>No new console errors while switching tabs</td><td>⚠️ WARN<br/><small>9 new: af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function ‖ af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function ‖ af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function</small></td><td>✅ PASS<br/><small>none</small></td></tr>
+</table>
+<div><b>Tab - Lockbox (negative) — PASS</b></div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Pledge 7/3/2026 $10.00 — ABC Learning Center (ISPAYMENT = false)</li><li><b>New UI:</b> Pledge 7/3/2026 $10.00 — ABC Learning Center (ISPAYMENT = false)</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Revenue Transaction&quot; loads for negative record</td><td>✅ PASS<br/><small>title=&quot;7/3/2026 Pledge: $10.00 - Details - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;7/3/2026 Pledge: $10.00 - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab &quot;Lockbox&quot; is ABSENT (Visible= condition false)</td><td>✅ PASS<br/><small>tabs present: Details | Installment/Write-off Activity | Benefits | Recognition | Solicitors | Letters | Attributes | Documentation | GL Distributions | Tributes | Campaigns | Business Units | Currency Revaluations</small></td><td>✅ PASS<br/><small>tabs present: Details | Installment/Write-off Activity | Benefits | Recognition | Solicitors | Letters | Attributes | Documentation | GL Distributions | Tributes | Campaigns | Business Units | Currency Revaluations</small></td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

@@ -1,0 +1,28 @@
+[START] 2026-10-28 17:08:17 · lifecycle email · both UIs · commit be6c38f
+[00:03] ▶ Checking sign-in for classic + new UI
+[00:29] [auth] classic UI: clicking remembered account…
+[00:52] test-results\auth.setup.ts-authenticate-classic-new-UI-auth\test-failed-1.png
+[00:52] 1 failed
+[00:52] ! headless sign-in failed — opening a browser window; complete the Blackbaud ID sign-in there (up to 4 min)
+[01:12] [auth] classic UI: clicking remembered account…
+[01:51] [auth] classic UI: signed in (https://crm5740ux.nxt.blackbaud-test.com/5740ux/webui/webshellpage.aspx)
+[02:00] [auth] new UI: signed in (https://app.blackbaud.com/infinity/ecrm/pages/d82c4e5c-a28a-48a1-963a-86cd6fdc6c0c/records/970a952b-5838-46ca-a3a6-2385459947df)
+[02:08] [auth] storage state saved → .auth/state.json
+[02:19] 1 passed (1.4m)
+[02:19] ▶ Running the lifecycle checklist — feature: contact-information · UI: both · output: results-email
+[02:19] ! this WRITES marked rows to the UAT record (created → edited → deleted); lifecycles run serially
+[03:52] ok 1 [classic] › tests\form-lifecycle.spec.ts:43:13 › contact-information › deep lifecycle: Email address — add / edit / delete lifecycle › add [4042041] → edit [4042044] → delete [4042047] (1.4m)
+[07:08] ok 2 [new-ui] › tests\form-lifecycle.spec.ts:43:13 › contact-information › deep lifecycle: Email address — add / edit / delete lifecycle › add [4042041] → edit [4042044] → delete [4042047] (3.1m)
+[07:23] 2 passed (5.0m)
+[07:25] [results] 3 stories → C:\Projects\crm-testing-framework\form-lifecycle-check\results-email\summary.md
+[07:38] ▶ Results
+[07:38] # Checklist results — 2026-10-28 11:40
+[07:38] | Story | Component | Classic UI | New UI | Outcome |
+[07:38] | 4042041 | Action — Add > Email address (deep) | ✅ PASS | ✅ PASS | ✅ PASS |
+[07:38] | 4042044 | Action — Edit email address (deep) | ✅ PASS | ✅ PASS | ✅ PASS |
+[07:38] | 4042047 | Action — Delete email address (deep) | ✅ PASS | ✅ PASS | ✅ PASS |
+[07:39] Checks: 0 failed · 1 warnings · Cross-UI: 24 match · 18 differ
+[07:39] Summary : C:\Projects\crm-testing-framework\form-lifecycle-check\results-email\summary.md
+[07:39] ADO     : C:\Projects\crm-testing-framework\form-lifecycle-check\results-email\ado\<storyId>.html
+[07:39] Report  : npx playwright show-report playwright-report-email
+[END] exit=0 · 07:39

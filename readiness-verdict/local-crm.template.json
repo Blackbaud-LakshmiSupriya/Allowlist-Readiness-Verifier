@@ -1,0 +1,15 @@
+{
+  "$comment": "Copy to local-crm.json (git-ignored). LOCAL CRM only: Verify-Readiness.ps1 refuses a classic.baseUrl whose host is not localhost. resolve.ts builds resolve.json#urls from these values (and falls back to this template, with a warning, when local-crm.json is missing). Verify-Readiness.ps1 maps them onto form-lifecycle-check's environment: classic.baseUrl -> CRM_CLASSIC_URL, classic.databaseName -> CRM_CLASSIC_DB, sky.hostUrl -> CRM_NEWUI_URL, sky.envId -> CRM_ENVID, sky.svcId -> CRM_SVCID, and CRM_SKY_DEV_URL comes from `readiness-evidence-poster/src/sky-dev-url.ts --config local-crm.json` (the `sky` block has the shape that script reads: hostUrl + localUrl, or devModeUrl as an explicit override). sky.bffUrl is the local BFF (inf-uxbff-svc) that the dev-mode bundle calls — see skyux-spa-infinity/skyuxconfig.serve.json serviceClients.inf-uxbff; preflight refuses to run while it does not answer.",
+  "classic": {
+    "baseUrl": "https://localhost/MAIN",
+    "databaseName": "BBInfinity"
+  },
+  "sky": {
+    "hostUrl": "https://app.blackbaud.com/infinity/ecrm",
+    "envId": "t--i078WBgtkqAVpbTaGFVng",
+    "svcId": "ecrmsky",
+    "localUrl": "https://localhost:4200/infinity/",
+    "devModeUrl": "",
+    "bffUrl": "https://localhost:5237/"
+  }
+}

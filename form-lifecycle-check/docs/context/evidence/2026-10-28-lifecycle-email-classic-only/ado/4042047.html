@@ -1,0 +1,16 @@
+<div><b>✅ Checklist Testing — Action — Delete email address (deep) — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-10-28 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 8c8bc399-b871-41b6-bd82-cd45007c1cd1</div>
+<div><b>Condition:</b> =Fields!CONTACTTYPECODE = 1 — record operation 2A7DE962 (Email Address: Delete)</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Relationship: Eric A. Adamson ↔ Anne Adamson (constituent 389b82ec…, 4 addresses / 1 email / 12 phones)</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Row actions include &quot;Delete&quot;; prompt &quot;Are you sure you want to delete this email address?&quot; appears</td><td>✅ PASS<br/><small>buttons: Yes / No; focused: No</small></td><td>—</td></tr>
+<tr><td>Delete: service calls (in order)</td><td>ℹ️ INFO<br/><small>UIModelingService:createDataFormSession(200) → WebShellService:evaluateDataListSectionActions(200) → htmlform:constituent/emailaddressviewform.html(200) → WebShellService:getPageDataListSectionAction(200) → WebShellService:recordOperationPerform(200) → WebShellDataListService:GET(200) → UIModelingService:closeFormSession(200)</small></td><td>—</td></tr>
+<tr><td>Delete: record operation executed → 200</td><td>✅ PASS<br/><small>recordOperationPerform recordOperationId=2a7de962-ceae-44a2-9f5d-c064096433be recordId=f0718fcb-74ac-4527-bb38-6f09c5d679eb</small></td><td>—</td></tr>
+<tr><td>Delete: record operation id matches the spec (2a7de962…)</td><td>✅ PASS<br/><small>recordOperationPerform=2a7de962-ceae-44a2-9f5d-c064096433be</small></td><td>—</td></tr>
+<tr><td>Delete: perform request</td><td>ℹ️ INFO<br/><small>4 bytes</small></td><td>—</td></tr>
+<tr><td>Delete: perform response</td><td>ℹ️ INFO<br/><small>2 bytes</small></td><td>—</td></tr>
+<tr><td>Delete: &quot;chktest.s20xan.edited@example.com&quot; row is gone</td><td>✅ PASS</td><td>—</td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

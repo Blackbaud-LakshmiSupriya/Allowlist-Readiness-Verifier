@@ -1,0 +1,17 @@
+<div><b>✅ Checklist Testing — Action — Delete (deep) — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-10-30 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 6eecafa3-428c-4ddc-804a-93f3ecfe74ec</div>
+<div><b>Condition:</b> =(Fields!ATTRIBUTEKEY).Length() &gt; 0</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Eric A. Adamson</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Row actions include &quot;Delete&quot;; prompt &quot;Are you sure you want to delete this model scores and ratings attribute?&quot; appears</td><td>✅ PASS<br/><small>buttons: Yes / No; focused: No</small></td><td>—</td></tr>
+<tr><td>Delete: service calls (in order)</td><td>ℹ️ INFO<br/><small>UIModelingService:createDataFormSession(200) → WebShellService:evaluateDataListSectionActions(200) → htmlform:prospectresearch/modelingandpropensity/modelscoresandratingsdetailviewform.html(200) → WebShellService:getPageDataListSectionAction(200) → WebShellService:recordOperationPerform(200) → UIModelingService:closeFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → htmlform:wealthpoint/consolidatedwealthview/wealthsummarytab.html(200) → htmlform:wealthpoint/givingsummarytab.html(200) → htmlform:wealthpoint/affiliationssummarytab.html(200) → UIModelingService:createDataFormSession(200) → WebShellDataListService:GET(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)</small></td><td>—</td></tr>
+<tr><td>Delete: record operation executed → 200</td><td>✅ PASS<br/><small>recordOperationPerform recordOperationId=01791462-7b5f-4a4c-8c19-d818d129dd3a recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_779eefa8-57bd-4041-aae5-f045d61f620d</small></td><td>—</td></tr>
+<tr><td>Delete: record operation id matches the spec (01791462…)</td><td>✅ PASS<br/><small>recordOperationPerform=01791462-7b5f-4a4c-8c19-d818d129dd3a</small></td><td>—</td></tr>
+<tr><td>Delete: perform request</td><td>ℹ️ INFO<br/><small>4 bytes</small></td><td>—</td></tr>
+<tr><td>Delete: perform response</td><td>ℹ️ INFO<br/><small>2 bytes</small></td><td>—</td></tr>
+<tr><td>Delete: &quot;CHKTEST ukrg5q edited&quot; row is gone</td><td>✅ PASS</td><td>—</td></tr>
+<tr><td>Timing (wall clock per phase)</td><td>ℹ️ INFO<br/><small>Delete: prompt + confirm + verify row gone 6.7 s</small></td><td>—</td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

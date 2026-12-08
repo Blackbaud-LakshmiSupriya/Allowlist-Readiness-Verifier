@@ -1,0 +1,14 @@
+<div><b>✅ Checklist Testing — Section — Section - Lockbox — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-09-17 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> ab57eeda-b7ba-417d-be56-f33429bd4e68</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Payment rev-10001863 — Julie M. Bach, $33,333.00 Check, 12/10/2025</li><li><b>New UI:</b> Payment rev-10001863 — Julie M. Bach, $33,333.00 Check, 12/10/2025</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Revenue Transaction&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;12/10/2025 Payment: $33,333.00 - Lockbox - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;12/10/2025 Payment: $33,333.00 - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab hosting the section can be activated</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Section &quot;Lockbox&quot; renders with its caption</td><td>✅ PASS<br/><small>heading=&quot;Lockbox&quot;</small></td><td>✅ PASS<br/><small>heading=&quot;Lockbox&quot;</small></td></tr>
+<tr><td>Expected fields render: Lockbox, Batch number, Batch sequence</td><td>✅ PASS<br/><small>3 fields rendered</small></td><td>✅ PASS<br/><small>3 fields rendered</small></td></tr>
+<tr><td>Network: createDataFormSession (view form f7afaa09…) → 200</td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td></tr>
+<tr><td>No new console errors while rendering the section</td><td>⚠️ WARN<br/><small>9 new: af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function ‖ af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function ‖ af.toUpperCase is not a function ‖ ad.data.indexOf is not a function ‖ ad.indexOf is not a function</small></td><td>✅ PASS<br/><small>none</small></td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

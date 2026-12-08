@@ -1,0 +1,13 @@
+# auth state contains live session cookies — never commit
+.auth/
+
+node_modules/
+test-results/
+playwright-report/
+results/
+*.log
+.env
+
+test-results-*/
+playwright-report-*/
+results-*/

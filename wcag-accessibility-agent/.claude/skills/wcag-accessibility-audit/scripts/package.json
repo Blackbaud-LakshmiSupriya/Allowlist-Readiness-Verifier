@@ -1,0 +1,23 @@
+{
+  "name": "wcag-accessibility-scan",
+  "version": "2.1.0",
+  "description": "WCAG 2.2 audit tooling: axe-core crawl scan, plus a CDP-attached real browser for SSO-gated apps",
+  "main": "scan.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install-browser": "playwright install chromium",
+    "scan": "node scan.js",
+    "launch": "node launch-browser.js",
+    "drive": "node drive.js",
+    "audit-form": "node audit-form.js",
+    "audit-grid": "node audit-grid.js",
+    "audit-tabs": "node audit-tabs.js",
+    "audit-view": "node audit-view.js"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.51.0"
+  }
+}

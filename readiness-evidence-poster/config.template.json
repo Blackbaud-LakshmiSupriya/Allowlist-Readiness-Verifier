@@ -1,0 +1,71 @@
+{
+  "$comment": "Copy to config.json and fill in. config.json is git-ignored. Never put a PAT or a user ID in here; those come from environment variables.",
+
+  "classic": {
+    "$comment": "Local Classic CRM web shell. baseUrl is everything before /webui.",
+    "baseUrl": "https://localhost/MAIN",
+    "databaseName": "BBInfinity"
+  },
+
+  "sky": {
+    "$comment": "PREREQUISITE: you run `ng serve` in skyux-spa-infinity yourself. hostUrl is the SKY host; capture.mjs appends pagePath and keeps any query string. When SKY shows its options/environment picker, the script clicks the entry whose text matches localDbOption (case-insensitive regex) so the local database is used. envId/svcId are added as ?envid=/?svcid= when set (copy both from a working SKY URL, e.g. ...?envid=t-XXXX&svcid=ecrmsky). A nav-plan tab step with tabId is deep-linked as ?<pageId>-active-tab=<tabId>. SKY dev mode is automatic: before any SKY step the agent checks that ng serve is serving localUrl (your local bundle) and builds the 'SKY UX Host URL' itself (?local=true&_cfgbr=..., same as ng serve prints - dev asset names are stable), so the host shows 'SKY UX Dev Mode: local' and your local bundle runs against your local CRM. Change localUrl only if ng serve uses another port/base href. devModeUrl is an optional override (leave empty).",
+    "hostUrl": "https://app.blackbaud.com/infinity/ecrm",
+    "localDbOption": "local",
+    "envId": "",
+    "svcId": "ecrmsky",
+    "localUrl": "https://localhost:4200/infinity/",
+    "devModeUrl": "",
+    "pagePath": "/pages/{pageId}/records/{recordId}",
+    "pagePathNoRecord": "/pages/{pageId}"
+  },
+
+  "ado": {
+    "$comment": "PAT with Work Items (read & write) scope. Resolution order: ADO_PAT env var -> env var named by patEnv -> the pat value below. Prefer env vars; config.json is git-ignored, but a pasted PAT is still a secret on disk.",
+    "orgUrl": "https://dev.azure.com/blackbaud",
+    "project": "Products",
+    "patEnv": "ADO_PAT",
+    "pat": ""
+  },
+
+  "browser": {
+    "$comment": "Headed by default so you can sign in once; the profile (and the CRM/BBID session cookies) is reused across runs. launchMode: 'auto' tries Playwright's pipe launch and falls back to CDP over cdpPort (needed where Avecto/privilege tools relaunch Chrome elevated); 'cdp' skips the pipe attempt. channel: msedge (Microsoft Edge, default) or chrome; executablePath overrides the browser location for CDP mode (defaults to the installed Edge/Chrome for the channel). Keep a separate profileDir per browser - profiles are not portable between Edge and Chrome. classicTimeoutMs: the classic page can take >60s on a cold app pool.",
+    "channel": "msedge",
+    "headless": false,
+    "profileDir": ".browser-profile-edge",
+    "launchMode": "auto",
+    "cdpPort": 9333,
+    "executablePath": "",
+    "viewport": { "width": 1400, "height": 1000 },
+    "classicTimeoutMs": 120000,
+    "skyTimeoutMs": 30000,
+    "settleMs": 3000
+  },
+
+  "index": {
+    "$comment": "Spec index used by Phase 1 (test-data-forge). Indexing is asked about only once — when no index exists; there is no age limit.",
+    "dataForgeDir": "%USERPROFILE%\\.infinity-data-forge"
+  },
+
+  "skip": {
+    "$comment": "Tag gate — checked FIRST, before Phase 1. If the user story OR its parent feature has one of these tags (case-insensitive, whole tag), the story is not tested: the agent posts a 'Not going to test this story because it is tagged …' comment and the run ends.",
+    "tags": ["NoEnterpriseProduct", "Will Not Address", "Deferred"]
+  },
+
+  "legacy": {
+    "$comment": "Phase 1 legacy-only check. If the component's Visible= expression (or any ancestor section/tab's) contains one of these flags, the story gets the tag below plus a comment ('We are not supporting this because of this condition ...') and the run ends — no Phases 2-5. A flag preceded by 'Not' (e.g. 'Not Page.Fields!ISOLDPAGE') means 'new page only' and does NOT match, unless the condition itself starts with 'Not'.",
+    "tag": "Deferred",
+    "conditions": [
+      "Page.Fields!ISOLDPAGE",
+      "Not Globals.IsWebShell",
+      "Products.ProductIsInstalled(InstalledProducts.FriendsAskingFriends)",
+      "Products.ProductIsInstalled(InstalledProducts.FriendsAskingFriendsNationalEvents)",
+      "Page.Fields!ISFAFREGISTRANT",
+      "Page.Fields!ISGIFTTHROUGHFAFEVENT",
+      "Page.Fields!ISPAYMENTTHROUGHFAFEVENT",
+      "Page.Fields!ISTEAMFUNDRAISINGEVENT",
+      "Not Page.Fields!ENTERPRISE_FLAG",
+      "Page.Fields!LINKEDTORE7",
+      "Page.Fields!RE7WEBCONFIGURED"
+    ]
+  }
+}

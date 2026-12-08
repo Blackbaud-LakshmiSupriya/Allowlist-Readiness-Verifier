@@ -1,0 +1,752 @@
+- generic [active] [ref=f11e1]:
+  - iframe [ref=f11e5]:
+    - navigation "Blackbaud CRM" [ref=f15e8]:
+      - generic [ref=f15e11]:
+        - generic [ref=f15e13]:
+          - button [ref=f15e14] [cursor=pointer]
+          - link "Blackbaud CRM" [ref=f15e21] [cursor=pointer]:
+            - /url: https://host.nxt.blackbaud.com/infinity-navigation/ecrm?svcid=ecrm&envid=t-NAN3JMC3rkCLUbzZyHNnPQ
+        - menubar "Application navigation"
+      - generic [ref=f15e24]:
+        - generic [ref=f15e25]:
+          - menuitem [ref=f15e28] [cursor=pointer]
+          - menuitem [ref=f15e37] [cursor=pointer]
+          - menuitem [ref=f15e46] [cursor=pointer]
+          - menuitem [ref=f15e55] [cursor=pointer]
+          - menuitem [ref=f15e64] [cursor=pointer]
+          - menuitem [ref=f15e73] [cursor=pointer]
+        - button [ref=f15e86] [cursor=pointer]
+        - button "AD" [ref=f15e94] [cursor=pointer]
+  - generic [ref=f11e6]: Dev Support CRM
+  - generic [ref=f11e8]:
+    - generic [ref=f11e9]:
+      - generic "Help" [ref=f11e10] [cursor=pointer]
+      - generic [ref=f11e11]:
+        - generic "Search the Help Center" [ref=f11e12] [cursor=pointer]
+        - generic "Search the Help Center" [ref=f11e13] [cursor=pointer]
+    - generic [ref=f11e16]:
+      - table [ref=f11e19]:
+        - rowgroup [ref=f11e20]:
+          - row [ref=f11e21]:
+            - cell [ref=f11e22]:
+              - table [ref=f11e23]:
+                - rowgroup [ref=f11e24]:
+                  - row [ref=f11e25]:
+                    - cell [ref=f11e26]
+                    - cell "Home" [ref=f11e28]:
+                      - table [ref=f11e29] [cursor=pointer]:
+                        - rowgroup [ref=f11e30]:
+                          - row [ref=f11e31]:
+                            - cell [ref=f11e32]
+                            - cell [ref=f11e34]
+                            - cell [ref=f11e35]
+                          - row "Home" [ref=f11e37]:
+                            - cell [ref=f11e38]
+                            - cell [ref=f11e40]:
+                              - emphasis [ref=f11e41]:
+                                - button "Home" [ref=f11e42]
+                            - cell [ref=f11e43]
+                          - row [ref=f11e45]:
+                            - cell [ref=f11e46]
+                            - cell [ref=f11e48]
+                            - cell [ref=f11e49]
+                    - cell [ref=f11e51]
+                    - cell "Constituents" [ref=f11e53]:
+                      - table [ref=f11e54] [cursor=pointer]:
+                        - rowgroup [ref=f11e55]:
+                          - row [ref=f11e56]:
+                            - cell [ref=f11e57]
+                            - cell [ref=f11e59]
+                            - cell [ref=f11e60]
+                          - row "Constituents" [ref=f11e62]:
+                            - cell [ref=f11e63]
+                            - cell [ref=f11e65]:
+                              - emphasis [ref=f11e66]:
+                                - button "Constituents" [ref=f11e67]
+                            - cell [ref=f11e68]
+                          - row [ref=f11e70]:
+                            - cell [ref=f11e71]
+                            - cell [ref=f11e73]
+                            - cell [ref=f11e74]
+                    - cell [ref=f11e76]
+                    - cell "Marketing and Communications" [ref=f11e78]:
+                      - table [ref=f11e79] [cursor=pointer]:
+                        - rowgroup [ref=f11e80]:
+                          - row [ref=f11e81]:
+                            - cell [ref=f11e82]
+                            - cell [ref=f11e84]
+                            - cell [ref=f11e85]
+                          - row "Marketing and Communications" [ref=f11e87]:
+                            - cell [ref=f11e88]
+                            - cell [ref=f11e90]:
+                              - emphasis [ref=f11e91]:
+                                - button "Marketing and Communications" [ref=f11e92]
+                            - cell [ref=f11e93]
+                          - row [ref=f11e95]:
+                            - cell [ref=f11e96]
+                            - cell [ref=f11e98]
+                            - cell [ref=f11e99]
+                    - cell [ref=f11e101]
+                    - cell "Revenue" [ref=f11e103]:
+                      - table [ref=f11e104] [cursor=pointer]:
+                        - rowgroup [ref=f11e105]:
+                          - row [ref=f11e106]:
+                            - cell [ref=f11e107]
+                            - cell [ref=f11e109]
+                            - cell [ref=f11e110]
+                          - row "Revenue" [ref=f11e112]:
+                            - cell [ref=f11e113]
+                            - cell [ref=f11e115]:
+                              - emphasis [ref=f11e116]:
+                                - button "Revenue" [ref=f11e117]
+                            - cell [ref=f11e118]
+                          - row [ref=f11e120]:
+                            - cell [ref=f11e121]
+                            - cell [ref=f11e123]
+                            - cell [ref=f11e124]
+                    - cell [ref=f11e126]
+                    - cell "Events" [ref=f11e128]:
+                      - table [ref=f11e129] [cursor=pointer]:
+                        - rowgroup [ref=f11e130]:
+                          - row [ref=f11e131]:
+                            - cell [ref=f11e132]
+                            - cell [ref=f11e134]
+                            - cell [ref=f11e135]
+                          - row "Events" [ref=f11e137]:
+                            - cell [ref=f11e138]
+                            - cell [ref=f11e140]:
+                              - emphasis [ref=f11e141]:
+                                - button "Events" [ref=f11e142]
+                            - cell [ref=f11e143]
+                          - row [ref=f11e145]:
+                            - cell [ref=f11e146]
+                            - cell [ref=f11e148]
+                            - cell [ref=f11e149]
+                    - cell [ref=f11e151]
+                    - cell "Memberships" [ref=f11e153]:
+                      - table [ref=f11e154] [cursor=pointer]:
+                        - rowgroup [ref=f11e155]:
+                          - row [ref=f11e156]:
+                            - cell [ref=f11e157]
+                            - cell [ref=f11e159]
+                            - cell [ref=f11e160]
+                          - row "Memberships" [ref=f11e162]:
+                            - cell [ref=f11e163]
+                            - cell [ref=f11e165]:
+                              - emphasis [ref=f11e166]:
+                                - button "Memberships" [ref=f11e167]
+                            - cell [ref=f11e168]
+                          - row [ref=f11e170]:
+                            - cell [ref=f11e171]
+                            - cell [ref=f11e173]
+                            - cell [ref=f11e174]
+                    - cell [ref=f11e176]
+                    - cell "Prospects" [ref=f11e178]:
+                      - table [ref=f11e179] [cursor=pointer]:
+                        - rowgroup [ref=f11e180]:
+                          - row [ref=f11e181]:
+                            - cell [ref=f11e182]
+                            - cell [ref=f11e184]
+                            - cell [ref=f11e185]
+                          - row "Prospects" [ref=f11e187]:
+                            - cell [ref=f11e188]
+                            - cell [ref=f11e190]:
+                              - emphasis [ref=f11e191]:
+                                - button "Prospects" [ref=f11e192]
+                            - cell [ref=f11e193]
+                          - row [ref=f11e195]:
+                            - cell [ref=f11e196]
+                            - cell [ref=f11e198]
+                            - cell [ref=f11e199]
+                    - cell [ref=f11e201]
+                    - cell "Volunteers" [ref=f11e203]:
+                      - table [ref=f11e204] [cursor=pointer]:
+                        - rowgroup [ref=f11e205]:
+                          - row [ref=f11e206]:
+                            - cell [ref=f11e207]
+                            - cell [ref=f11e209]
+                            - cell [ref=f11e210]
+                          - row "Volunteers" [ref=f11e212]:
+                            - cell [ref=f11e213]
+                            - cell [ref=f11e215]:
+                              - emphasis [ref=f11e216]:
+                                - button "Volunteers" [ref=f11e217]
+                            - cell [ref=f11e218]
+                          - row [ref=f11e220]:
+                            - cell [ref=f11e221]
+                            - cell [ref=f11e223]
+                            - cell [ref=f11e224]
+                    - cell [ref=f11e226]
+                    - cell "Foundations" [ref=f11e228]:
+                      - table [ref=f11e229] [cursor=pointer]:
+                        - rowgroup [ref=f11e230]:
+                          - row [ref=f11e231]:
+                            - cell [ref=f11e232]
+                            - cell [ref=f11e234]
+                            - cell [ref=f11e235]
+                          - row "Foundations" [ref=f11e237]:
+                            - cell [ref=f11e238]
+                            - cell [ref=f11e240]:
+                              - emphasis [ref=f11e241]:
+                                - button "Foundations" [ref=f11e242]
+                            - cell [ref=f11e243]
+                          - row [ref=f11e245]:
+                            - cell [ref=f11e246]
+                            - cell [ref=f11e248]
+                            - cell [ref=f11e249]
+                    - cell [ref=f11e251]
+                    - cell "Sponsorship" [ref=f11e253]:
+                      - table [ref=f11e254] [cursor=pointer]:
+                        - rowgroup [ref=f11e255]:
+                          - row [ref=f11e256]:
+                            - cell [ref=f11e257]
+                            - cell [ref=f11e259]
+                            - cell [ref=f11e260]
+                          - row "Sponsorship" [ref=f11e262]:
+                            - cell [ref=f11e263]
+                            - cell [ref=f11e265]:
+                              - emphasis [ref=f11e266]:
+                                - button "Sponsorship" [ref=f11e267]
+                            - cell [ref=f11e268]
+                          - row [ref=f11e270]:
+                            - cell [ref=f11e271]
+                            - cell [ref=f11e273]
+                            - cell [ref=f11e274]
+                    - cell [ref=f11e276]
+                    - cell "Fundraising" [ref=f11e278]:
+                      - table [ref=f11e279] [cursor=pointer]:
+                        - rowgroup [ref=f11e280]:
+                          - row [ref=f11e281]:
+                            - cell [ref=f11e282]
+                            - cell [ref=f11e284]
+                            - cell [ref=f11e285]
+                          - row "Fundraising" [ref=f11e287]:
+                            - cell [ref=f11e288]
+                            - cell [ref=f11e290]:
+                              - emphasis [ref=f11e291]:
+                                - button "Fundraising" [ref=f11e292]
+                            - cell [ref=f11e293]
+                          - row [ref=f11e295]:
+                            - cell [ref=f11e296]
+                            - cell [ref=f11e298]
+                            - cell [ref=f11e299]
+                    - cell [ref=f11e301]
+                    - cell "Treasury" [ref=f11e303]:
+                      - table [ref=f11e304] [cursor=pointer]:
+                        - rowgroup [ref=f11e305]:
+                          - row [ref=f11e306]:
+                            - cell [ref=f11e307]
+                            - cell [ref=f11e309]
+                            - cell [ref=f11e310]
+                          - row "Treasury" [ref=f11e312]:
+                            - cell [ref=f11e313]
+                            - cell [ref=f11e315]:
+                              - emphasis [ref=f11e316]:
+                                - button "Treasury" [ref=f11e317]
+                            - cell [ref=f11e318]
+                          - row [ref=f11e320]:
+                            - cell [ref=f11e321]
+                            - cell [ref=f11e323]
+                            - cell [ref=f11e324]
+                    - cell [ref=f11e326]
+                    - cell "Web" [ref=f11e328]:
+                      - table [ref=f11e329] [cursor=pointer]:
+                        - rowgroup [ref=f11e330]:
+                          - row [ref=f11e331]:
+                            - cell [ref=f11e332]
+                            - cell [ref=f11e334]
+                            - cell [ref=f11e335]
+                          - row "Web" [ref=f11e337]:
+                            - cell [ref=f11e338]
+                            - cell [ref=f11e340]:
+                              - emphasis [ref=f11e341]:
+                                - button "Web" [ref=f11e342]
+                            - cell [ref=f11e343]
+                          - row [ref=f11e345]:
+                            - cell [ref=f11e346]
+                            - cell [ref=f11e348]
+                            - cell [ref=f11e349]
+                    - cell [ref=f11e351]
+                    - cell "Analysis" [ref=f11e353]:
+                      - table [ref=f11e354] [cursor=pointer]:
+                        - rowgroup [ref=f11e355]:
+                          - row [ref=f11e356]:
+                            - cell [ref=f11e357]
+                            - cell [ref=f11e359]
+                            - cell [ref=f11e360]
+                          - row "Analysis" [ref=f11e362]:
+                            - cell [ref=f11e363]
+                            - cell [ref=f11e365]:
+                              - emphasis [ref=f11e366]:
+                                - button "Analysis" [ref=f11e367]
+                            - cell [ref=f11e368]
+                          - row [ref=f11e370]:
+                            - cell [ref=f11e371]
+                            - cell [ref=f11e373]
+                            - cell [ref=f11e374]
+                    - cell [ref=f11e376]
+                    - cell "Administration" [ref=f11e378]:
+                      - table [ref=f11e379] [cursor=pointer]:
+                        - rowgroup [ref=f11e380]:
+                          - row [ref=f11e381]:
+                            - cell [ref=f11e382]
+                            - cell [ref=f11e384]
+                            - cell [ref=f11e385]
+                          - row "Administration" [ref=f11e387]:
+                            - cell [ref=f11e388]
+                            - cell [ref=f11e390]:
+                              - emphasis [ref=f11e391]:
+                                - button "Administration" [ref=f11e392]
+                            - cell [ref=f11e393]
+                          - row [ref=f11e395]:
+                            - cell [ref=f11e396]
+                            - cell [ref=f11e398]
+                            - cell [ref=f11e399]
+                    - cell [ref=f11e401]
+                    - cell "Workflow" [ref=f11e403]:
+                      - table [ref=f11e404] [cursor=pointer]:
+                        - rowgroup [ref=f11e405]:
+                          - row [ref=f11e406]:
+                            - cell [ref=f11e407]
+                            - cell [ref=f11e409]
+                            - cell [ref=f11e410]
+                          - row "Workflow" [ref=f11e412]:
+                            - cell [ref=f11e413]
+                            - cell [ref=f11e415]:
+                              - emphasis [ref=f11e416]:
+                                - button "Workflow" [ref=f11e417]
+                            - cell [ref=f11e418]
+                          - row [ref=f11e420]:
+                            - cell [ref=f11e421]
+                            - cell [ref=f11e423]
+                            - cell [ref=f11e424]
+                    - cell [ref=f11e426]
+            - cell:
+              - table:
+                - rowgroup:
+                  - row:
+                    - cell:
+                      - table:
+                        - rowgroup:
+                          - row
+                    - cell:
+                      - table:
+                        - rowgroup:
+                          - row
+      - generic:
+        - generic:
+          - generic:
+            - table:
+              - rowgroup [ref=f11e428]:
+                - row [ref=f11e429]:
+                  - cell [ref=f11e430]:
+                    - table [ref=f11e432] [cursor=pointer]:
+                      - rowgroup [ref=f11e433]:
+                        - row
+                        - row [ref=f11e434]:
+                          - cell [ref=f11e435]:
+                            - emphasis [ref=f11e436]:
+                              - button "Application features" [ref=f11e437]
+                        - row
+                  - cell [ref=f11e438]:
+                    - textbox "Feature (e.g. Information Library)" [ref=f11e439]
+                  - cell [ref=f11e440]:
+                    - button [ref=f11e442] [cursor=pointer]
+    - generic [ref=f11e444]:
+      - generic [ref=f11e446]:
+        - generic [ref=f11e447]:
+          - generic [ref=f11e5706]:
+            - generic [ref=f11e5707]:
+              - generic [ref=f11e5708]:
+                - generic [ref=f11e5709] [cursor=pointer]
+                - text: Tasks
+              - list [ref=f11e5712]:
+                - listitem [ref=f11e5713]:
+                  - button "Edit posted payment" [ref=f11e5714] [cursor=pointer]
+                - listitem [ref=f11e5717]:
+                  - button "Edit original amount" [ref=f11e5718] [cursor=pointer]
+                - listitem [ref=f11e5721]:
+                  - button "Edit VAT" [ref=f11e5722] [cursor=pointer]
+                - listitem [ref=f11e5725]:
+                  - button "Change constituent on payment" [ref=f11e5726] [cursor=pointer]
+                - listitem [ref=f11e5729]:
+                  - button "Edit revenue ID" [ref=f11e5730] [cursor=pointer]
+                - listitem [ref=f11e5733]:
+                  - button "Delete payment" [ref=f11e5734] [cursor=pointer]
+                - listitem [ref=f11e5737]:
+                  - button "Change receipt preference" [ref=f11e5738] [cursor=pointer]
+            - generic [ref=f11e5741]:
+              - generic [ref=f11e5742]:
+                - generic [ref=f11e5743] [cursor=pointer]
+                - text: More information
+              - list [ref=f11e5746]:
+                - listitem [ref=f11e5747]:
+                  - button "History" [ref=f11e5748] [cursor=pointer]
+                - listitem [ref=f11e5751]:
+                  - button "Revenue and recognition" [ref=f11e5752] [cursor=pointer]
+          - generic [ref=f11e448]:
+            - generic [ref=f11e449]:
+              - generic [ref=f11e450] [cursor=pointer]
+              - text: Shortcuts
+            - list [ref=f11e453]:
+              - listitem [ref=f11e454]:
+                - button "Add this page to shortcuts" [ref=f11e455] [cursor=pointer]
+              - listitem [ref=f11e458]:
+                - link "Manage my shortcuts" [ref=f11e459] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=cc07d0b3-be2a-497f-9281-d57a9acdbb8a"
+              - separator [ref=f11e462]
+              - listitem [ref=f11e463]:
+                - button "Event search" [ref=f11e464] [cursor=pointer]
+              - listitem [ref=f11e467]:
+                - link "25th Anniversary Fundraising Gala" [ref=f11e468] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=9988b807-97b2-434c-8be1-bbee6b944b2c&recordId=b56cefb1-2e35-4427-a7f4-76d65cb390ec"
+              - listitem [ref=f11e471]:
+                - link "Event Registration Types" [ref=f11e472] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=6a8ffabf-2681-4efd-b574-3649796c1a23"
+              - listitem [ref=f11e475]:
+                - link "25th Anniversary Fundraising" [ref=f11e476] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=9988b807-97b2-434c-8be1-bbee6b944b2c&recordId=b56cefb1-2e35-4427-a7f4-76d65cb390ec"
+          - generic [ref=f11e479]:
+            - generic [ref=f11e480]:
+              - generic [ref=f11e481] [cursor=pointer]
+              - text: Recent searches
+            - list [ref=f11e3460]:
+              - listitem [ref=f11e3461]:
+                - button "Transaction search" [ref=f11e3462] [cursor=pointer]
+              - listitem [ref=f11e3465]:
+                - button "Constituent search" [ref=f11e3466] [cursor=pointer]
+              - listitem [ref=f11e3469]:
+                - button "Batch search" [ref=f11e3470] [cursor=pointer]
+              - listitem [ref=f11e3473]:
+                - button "Sponsorship search" [ref=f11e3474] [cursor=pointer]
+              - listitem [ref=f11e3477]:
+                - button "Appeal search" [ref=f11e3478] [cursor=pointer]
+          - generic [ref=f11e505]:
+            - generic [ref=f11e506]:
+              - generic [ref=f11e507] [cursor=pointer]
+              - text: Recently accessed
+            - list [ref=f11e5755]:
+              - listitem [ref=f11e5756]:
+                - 'link "12/10/2025 Payment: $33,333.00 - Julie M. Bach" [ref=f11e5757] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=ef235396-9136-4272-ad44-edbe0f00c034"
+              - listitem [ref=f11e5760]:
+                - 'link "5/17/2025 Matching gift claim: 562.00 FRC - AAA Concrete 5" [ref=f11e5761] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=e14a5b23-faf2-485d-9c3a-3a293b94fb60"
+              - listitem [ref=f11e5764]:
+                - link "Amrita M. Mishra" [ref=f11e5765] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=88159265-2b7e-4c7b-82a2-119d01ecd40f&recordId=cb43daeb-4891-470b-9f96-064a424ce63e"
+              - listitem [ref=f11e5768]:
+                - link "Marriage Options" [ref=f11e5769] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=36381a87-65fa-4859-a4ca-a5013fcb49fc&recordId=cb43daeb-4891-470b-9f96-064a424ce63e"
+              - listitem [ref=f11e5772]:
+                - link "Membership programs" [ref=f11e5773] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=0f241990-968b-45fc-90d4-0cbdaef44c4c"
+              - listitem [ref=f11e5776]:
+                - 'link "12/1/2000 Payment: $50.00 - Julie M. Bach" [ref=f11e5777] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=39780f2d-5e94-472f-a7d8-77e60f427515"
+              - listitem [ref=f11e5780]:
+                - 'link "7/9/2026 Auction donation: $2,500.00 - 1014-1203NewHHMember Household" [ref=f11e5781] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=c0a8e73c-3767-44f0-9239-cd643ec204ff"
+              - listitem [ref=f11e5784]:
+                - 'link "7/16/2026 Recurring gift: $500.00 - Mark D. Adamson" [ref=f11e5785] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=58B53EA7-3DE4-4AB8-9C60-8A9D9AF8A4A3"
+              - listitem [ref=f11e5788]:
+                - link "Information Library" [ref=f11e5789] [cursor=pointer]:
+                  - /url: "#pageType=p&pageId=a5b552bc-d387-47a3-8c35-e36cc2f1af4e"
+              - listitem [ref=f11e5792]:
+                - 'link "6/25/2026 Auction donation: $2,510.00 - ABC AAA" [ref=f11e5793] [cursor=pointer]':
+                  - /url: "#pageType=p&pageId=387f861b-6c03-486c-9ff5-9cc5bb7a5275&recordId=9779cac1-9636-4004-939d-b32c87abb65d"
+          - generic [ref=f11e551]:
+            - generic [ref=f11e552]:
+              - generic [ref=f11e553] [cursor=pointer]
+              - text: Last login date
+            - generic [ref=f11e554]: 8/18/2026 9:14:54 AM
+        - generic "Hide the explorer bar" [ref=f11e557] [cursor=pointer]
+      - generic [ref=f11e5704]:
+        - generic [ref=f11e5796]:
+          - generic [ref=f11e5798]:
+            - button "Julie M. Bach" [ref=f11e5800] [cursor=pointer]
+            - 'heading "12/10/2025 Payment: $33,333.00" [level=2] [ref=f11e5801]'
+          - generic [ref=f11e5805]:
+            - table [ref=f11e5808]:
+              - rowgroup [ref=f11e5809]:
+                - row [ref=f11e5810]:
+                  - cell [ref=f11e5811]:
+                    - table [ref=f11e5812]:
+                      - rowgroup [ref=f11e5813]:
+                        - row "Transaction summary" [ref=f11e5814]:
+                          - cell [ref=f11e5815]:
+                            - table [ref=f11e5816] [cursor=pointer]:
+                              - rowgroup [ref=f11e5817]:
+                                - row [ref=f11e5818]:
+                                  - cell [ref=f11e5819]
+                                  - cell [ref=f11e5821]
+                                  - cell [ref=f11e5822]
+                                - row [ref=f11e5824]:
+                                  - cell [ref=f11e5825]
+                                  - cell [ref=f11e5827]:
+                                    - emphasis [ref=f11e5828]:
+                                      - button [ref=f11e5829]
+                                  - cell [ref=f11e5830]
+                                - row [ref=f11e5832]:
+                                  - cell [ref=f11e5833]
+                                  - cell [ref=f11e5835]
+                                  - cell [ref=f11e5836]
+                          - cell "Transaction summary" [ref=f11e5838]
+                          - cell [ref=f11e5840]
+                          - cell [ref=f11e5842]
+                          - cell [ref=f11e5844]:
+                            - table [ref=f11e5845] [cursor=pointer]:
+                              - rowgroup [ref=f11e5846]:
+                                - row [ref=f11e5847]:
+                                  - cell [ref=f11e5848]
+                                  - cell [ref=f11e5850]
+                                  - cell [ref=f11e5851]
+                                - row [ref=f11e5853]:
+                                  - cell [ref=f11e5854]
+                                  - cell [ref=f11e5856]:
+                                    - emphasis [ref=f11e5857]:
+                                      - button [ref=f11e5858]
+                                  - cell [ref=f11e5859]
+                                - row [ref=f11e5861]:
+                                  - cell [ref=f11e5862]
+                                  - cell [ref=f11e5864]
+                                  - cell [ref=f11e5865]
+                  - cell:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - cell:
+                            - table:
+                              - rowgroup:
+                                - row
+                          - cell:
+                            - table:
+                              - rowgroup:
+                                - row
+            - generic [ref=f11e5870]:
+              - generic [ref=f11e5871]:
+                - generic:
+                  - table [ref=f11e5873]:
+                    - rowgroup [ref=f11e5874]:
+                      - row [ref=f11e5875]:
+                        - cell [ref=f11e5876]:
+                          - strong [ref=f11e5877]: "Payment amount:"
+                        - cell [ref=f11e5878]:
+                          - strong [ref=f11e5879]: $33,333.00
+                      - row [ref=f11e5880]:
+                        - cell "Base amount:" [ref=f11e5881]
+                        - cell "$33,333.00" [ref=f11e5882]
+                      - row [ref=f11e5883]:
+                        - cell "Receipt amount:" [ref=f11e5884]
+                        - cell "$33,333.00" [ref=f11e5885]
+                      - row [ref=f11e5886]:
+                        - cell "VAT amount:" [ref=f11e5887]
+                        - cell "$0.00" [ref=f11e5888]
+                  - table [ref=f11e5890]:
+                    - rowgroup [ref=f11e5891]:
+                      - row [ref=f11e5892]:
+                        - cell "Date:" [ref=f11e5893]
+                        - cell [ref=f11e5894]:
+                          - strong [ref=f11e5895]: 12/10/2025
+                      - row [ref=f11e5896]:
+                        - cell "Batch number:" [ref=f11e5897]
+                        - cell [ref=f11e5898]
+                      - row [ref=f11e5899]:
+                        - cell "Revenue ID:" [ref=f11e5900]
+                        - cell "rev-10001863" [ref=f11e5901]
+                - generic:
+                  - generic:
+                    - generic [ref=f11e5902]:
+                      - heading "Status" [level=3] [ref=f11e5903]
+                      - table [ref=f11e5904]:
+                        - rowgroup [ref=f11e5905]:
+                          - row [ref=f11e5906]:
+                            - cell "Acknowledgements:" [ref=f11e5907]
+                            - cell "Not acknowledged" [ref=f11e5908]
+                          - row [ref=f11e5909]:
+                            - cell "Receipt preference:" [ref=f11e5910]
+                            - cell "Per payment" [ref=f11e5911]
+                          - row [ref=f11e5912]:
+                            - cell "Receipt status:" [ref=f11e5913]
+                            - cell "Not receipted" [ref=f11e5914]
+                          - row [ref=f11e5915]:
+                            - cell "Receipt date:" [ref=f11e5916]
+                            - cell [ref=f11e5917]
+                          - row [ref=f11e5918]:
+                            - cell "Receipt number:" [ref=f11e5919]
+                            - cell [ref=f11e5920]
+                          - row [ref=f11e5921]:
+                            - cell "Post status:" [ref=f11e5922]
+                            - cell "Posted" [ref=f11e5923]
+                          - row [ref=f11e5924]:
+                            - cell "Post date:" [ref=f11e5925]
+                            - cell "12/10/2025" [ref=f11e5926]
+                          - row [ref=f11e5927]:
+                            - cell "Post process ID:" [ref=f11e5928]
+                            - cell [ref=f11e5929]:
+                              - link "gl-10000007" [ref=f11e5930] [cursor=pointer]:
+                                - /url: "#"
+                    - generic [ref=f11e5931]:
+                      - generic [ref=f11e5932]:
+                        - heading "Payment method" [level=3] [ref=f11e5933]
+                        - table [ref=f11e5934]:
+                          - rowgroup [ref=f11e5935]:
+                            - row [ref=f11e5936]:
+                              - cell "Payment method:" [ref=f11e5937]
+                              - cell "Check" [ref=f11e5938]
+                            - row [ref=f11e5939]:
+                              - cell "Check number:" [ref=f11e5940]
+                              - cell [ref=f11e5941]
+                            - row [ref=f11e5942]:
+                              - cell "Check date:" [ref=f11e5943]
+                              - cell [ref=f11e5944]
+                      - generic [ref=f11e5945]:
+                        - heading "Gift Aid" [level=3] [ref=f11e5946]
+                        - table [ref=f11e5947]:
+                          - rowgroup [ref=f11e5948]:
+                            - row [ref=f11e5949]:
+                              - cell "Potential total tax claim amount:" [ref=f11e5950]
+                              - cell "$8,333.25" [ref=f11e5951]
+                            - row [ref=f11e5952]:
+                              - cell "Potential gross payment amount:" [ref=f11e5953]
+                              - cell "$41,666.25" [ref=f11e5954]
+              - table [ref=f11e5957]:
+                - rowgroup [ref=f11e5958]:
+                  - row [ref=f11e5959]:
+                    - cell "eReceipt URL:" [ref=f11e5960]
+                    - cell "0" [ref=f11e5961]
+                  - row [ref=f11e5962]:
+                    - cell "ERBCodeTableAttributeOPR:" [ref=f11e5963]
+                    - cell [ref=f11e5964]
+                  - row [ref=f11e5965]:
+                    - cell "ERBConstituentAttributeOPR:" [ref=f11e5966]
+                    - cell [ref=f11e5967]
+        - generic [ref=f11e5968]:
+          - list [ref=f11e5971]:
+            - listitem [ref=f11e5972]:
+              - link "Details" [ref=f11e5973] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5974]:
+                  - generic [ref=f11e5975]: Details
+            - listitem [ref=f11e5977]:
+              - link "Benefits" [ref=f11e5978] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5979]:
+                  - generic [ref=f11e5980]: Benefits
+            - listitem [ref=f11e5982]:
+              - link "Matching Gifts" [ref=f11e5983] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5984]:
+                  - generic [ref=f11e5985]: Matching Gifts
+            - listitem [ref=f11e5987]:
+              - link "Letters" [ref=f11e5988] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5989]:
+                  - generic [ref=f11e5990]: Letters
+            - listitem [ref=f11e5992]:
+              - link "Attributes" [ref=f11e5993] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5994]:
+                  - generic [ref=f11e5995]: Attributes
+            - listitem [ref=f11e5997]:
+              - link "Documentation" [ref=f11e5998] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e5999]:
+                  - generic [ref=f11e6000]: Documentation
+            - listitem [ref=f11e6002]:
+              - link "GL Distributions" [ref=f11e6003] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e6004]:
+                  - generic [ref=f11e6005]: GL Distributions
+            - listitem [ref=f11e6007]:
+              - link "Tributes" [ref=f11e6008] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e6009]:
+                  - generic [ref=f11e6010]: Tributes
+            - listitem [ref=f11e6012]:
+              - link "Gift Aid Refunds" [ref=f11e6013] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e6014]:
+                  - generic [ref=f11e6015]: Gift Aid Refunds
+            - listitem [ref=f11e6017]:
+              - link "Lockbox" [ref=f11e6018]:
+                - /url: "#"
+                - emphasis [ref=f11e6019]:
+                  - generic [ref=f11e6020]: Lockbox
+            - listitem [ref=f11e6022]:
+              - link "Adjustment History" [ref=f11e6023] [cursor=pointer]:
+                - /url: "#"
+                - emphasis [ref=f11e6024]:
+                  - generic [ref=f11e6025]: Adjustment History
+            - listitem [ref=f11e6027]:
+              - generic [ref=f11e6028] [cursor=pointer]
+          - generic [ref=f11e6268]:
+            - table [ref=f11e6271]:
+              - rowgroup [ref=f11e6272]:
+                - row [ref=f11e6273]:
+                  - cell [ref=f11e6274]:
+                    - table [ref=f11e6275]:
+                      - rowgroup [ref=f11e6276]:
+                        - row "Lockbox Edit" [ref=f11e6277]:
+                          - cell "Lockbox" [ref=f11e6278]
+                          - cell [ref=f11e6280]
+                          - cell [ref=f11e6282]
+                          - cell "Edit" [ref=f11e6284]:
+                            - table [ref=f11e6285] [cursor=pointer]:
+                              - rowgroup [ref=f11e6286]:
+                                - row [ref=f11e6287]:
+                                  - cell [ref=f11e6288]
+                                  - cell [ref=f11e6290]
+                                  - cell [ref=f11e6291]
+                                - row "Edit" [ref=f11e6293]:
+                                  - cell [ref=f11e6294]
+                                  - cell [ref=f11e6296]:
+                                    - emphasis [ref=f11e6297]:
+                                      - button "Edit" [ref=f11e6298]
+                                  - cell [ref=f11e6299]
+                                - row [ref=f11e6301]:
+                                  - cell [ref=f11e6302]
+                                  - cell [ref=f11e6304]
+                                  - cell [ref=f11e6305]
+                          - cell [ref=f11e6307]
+                          - cell [ref=f11e6309]:
+                            - table [ref=f11e6310] [cursor=pointer]:
+                              - rowgroup [ref=f11e6311]:
+                                - row [ref=f11e6312]:
+                                  - cell [ref=f11e6313]
+                                  - cell [ref=f11e6315]
+                                  - cell [ref=f11e6316]
+                                - row [ref=f11e6318]:
+                                  - cell [ref=f11e6319]
+                                  - cell [ref=f11e6321]:
+                                    - emphasis [ref=f11e6322]:
+                                      - button [ref=f11e6323]
+                                  - cell [ref=f11e6324]
+                                - row [ref=f11e6326]:
+                                  - cell [ref=f11e6327]
+                                  - cell [ref=f11e6329]
+                                  - cell [ref=f11e6330]
+                  - cell:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - cell:
+                            - table:
+                              - rowgroup:
+                                - row
+                          - cell:
+                            - table:
+                              - rowgroup:
+                                - row
+            - table [ref=f11e6334]:
+              - rowgroup [ref=f11e6335]:
+                - row [ref=f11e6336]:
+                  - cell "Lockbox:" [ref=f11e6337]
+                  - cell [ref=f11e6338]
+                - row [ref=f11e6339]:
+                  - cell "Batch number:" [ref=f11e6340]
+                  - cell [ref=f11e6341]
+                - row [ref=f11e6342]:
+                  - cell "Batch sequence:" [ref=f11e6343]
+                  - cell "0" [ref=f11e6344]

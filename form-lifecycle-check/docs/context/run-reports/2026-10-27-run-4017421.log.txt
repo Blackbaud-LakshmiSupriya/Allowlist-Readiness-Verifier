@@ -1,0 +1,104 @@
+[START] 2026-10-27 16:10:38.741 · cwd=C:\Projects\crm-testing-framework\form-lifecycle-check · node v20.19.0 · story 4017421 · record 389b82ec-c3e6-47b3-829e-11358a842137
+[00:01.329] At C:\Projects\crm-testing-framework\form-lifecycle-check\Run-FormLifecycle.ps1:127 char:124
+[00:01.335] + ... en (results-$OutSuffix) â€” see test-results-$OutSuffix for errors" }
+[00:01.335] +                                                                         ~
+[00:01.341] Unexpected token '}' in expression or statement.
+[00:01.343]     + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+[00:01.345]     + FullyQualifiedErrorId : UnexpectedToken
+[00:01.347]  
+[END] exit=1 · elapsed=00:01.355 · 16:10:40.096
+
+[START attempt 2] 2026-10-27 16:12:28.131 · after BOM fix
+[00:02.357] 
+[00:02.367] ▶ Generating feature config from ADO stories + Infinity spec catalogs
+[00:30.204] ! the generated config has TODOs — review them (values, markers); deep mode writes data using those values.
+[00:30.206] ! re-run with -Feature wealth-and-ratings-page-model-scores-and-ratings after reviewing, or continue now with -Mode safe (cancel-only).
+[00:30.219] 
+[00:30.219] ▶ Checking sign-in for classic + new UI
+
+[START attempt 3] 2026-10-27 16:16:55.263 · -Mode safe -Force (after fail-closed guard fix)
+[00:01.278] 
+[00:01.284] ▶ Generating feature config from ADO stories + Infinity spec catalogs
+[00:21.493] 
+[00:21.494] ▶ Checking sign-in for classic + new UI
+[02:08.859] test-results\auth.setup.ts-authenticate-classic-new-UI-auth\test-failed-1.png
+[02:08.860] 1 failed
+[02:09.112] ! headless sign-in failed — opening a browser window; complete the Blackbaud ID sign-in there (up to 4 min)
+[06:26.145] test-results\auth.setup.ts-authenticate-classic-new-UI-auth\test-failed-1.png
+[06:26.146] 1 failed
+[06:26.427] ✗ sign-in did not complete
+[END attempt 3] exit=1 · elapsed=06:26.474 · 16:23:21.736
+
+[START attempt 4] 2026-10-27 16:30:06.310 · -Mode safe -Force · after auth fast-fail fix · user ready to sign in
+[00:01.182] 
+[00:01.187] ▶ Generating feature config from ADO stories + Infinity spec catalogs
+[00:14.149] 
+[00:14.150] ▶ Checking sign-in for classic + new UI
+[02:04.986] test-results\auth.setup.ts-authenticate-classic-new-UI-auth\test-failed-1.png
+[02:04.990] 1 failed
+[02:05.521] ! headless sign-in failed — opening a browser window; complete the Blackbaud ID sign-in there (up to 4 min)
+[02:27.257] [auth] classic UI: please complete sign-in in the browser window (waiting up to 4 min)…
+[03:04.524] [auth] classic UI: signed in (https://crm5740ux.nxt.blackbaud-test.com/5740ux/webui/webshellpage.aspx)
+[03:14.405] [auth] new UI: signed in (https://app.blackbaud.com/infinity/ecrm/pages/d82c4e5c-a28a-48a1-963a-86cd6fdc6c0c/records/970a952b-5838-46ca-a3a6-2385459947df)
+[03:21.622] [auth] storage state saved → .auth/state.json
+[03:23.048] 1 passed (1.2m)
+[03:23.303] 
+[03:23.304] ▶ Running safe checklist — feature: wealth-and-ratings-page-model-scores-and-ratings · UI: both · output: results-4017421
+[04:32.121] x  1 [classic] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (58.0s)
+[04:39.542] x  2 [new-ui] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (1.1m)
+[05:32.562] x  3 [classic] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (retry #1) (55.2s)
+[05:49.672] x  4 [new-ui] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (retry #1) (1.0m)
+[05:50.124] Error: 1 checklist parameter(s) failed for [4017421] Add (classic):
+[05:50.126] ✗ Data list has a first row — expect(locator).toBeVisible() failed Locator: locator('.bbui-pages-section-container').filter({ has: locator('.bbui-pages-section-tbarcaption').filter({ hasText: /^\s*Model scores and ratings\s*$/ }) }).visible().first().locator('.x-grid3-row').first() Expected: visible Timeout: 15000ms
+[05:50.127] test-results-4017421\action-wealth-and-ratings--f4209-21-Add-checklist-—-add-form-classic\test-failed-1.png
+[05:50.129] Error: 1 checklist parameter(s) failed for [4017421] Add (classic):
+[05:50.131] ✗ Data list has a first row — expect(locator).toBeVisible() failed Locator: locator('.bbui-pages-section-container').filter({ has: locator('.bbui-pages-section-tbarcaption').filter({ hasText: /^\s*Model scores and ratings\s*$/ }) }).visible().first().locator('.x-grid3-row').first() Expected: visible Timeout: 15000ms
+[05:50.137] test-results-4017421\action-wealth-and-ratings--f4209-21-Add-checklist-—-add-form-classic-retry1\test-failed-1.png
+[05:50.138] Error: 1 checklist parameter(s) failed for [4017421] Add (new-ui):
+[05:50.139] ✗ Data list has a first row — expect(locator).toBeVisible() failed Locator: getByRole('region').filter({ has: getByRole('heading', { name: /^\s*Model scores and ratings\s*(\(\d+\))?\s*$/, level: 2 }) }).visible().first().getByRole('row').filter({ has: getByRole('button', { name: /context menu/i }) }).first() Expected: visible Timeout: 15000ms
+[05:50.140] test-results-4017421\action-wealth-and-ratings--f4209-21-Add-checklist-—-add-form-new-ui\test-failed-1.png
+[05:50.141] Error: 1 checklist parameter(s) failed for [4017421] Add (new-ui):
+[05:50.142] ✗ Data list has a first row — expect(locator).toBeVisible() failed Locator: getByRole('region').filter({ has: getByRole('heading', { name: /^\s*Model scores and ratings\s*(\(\d+\))?\s*$/, level: 2 }) }).visible().first().getByRole('row').filter({ has: getByRole('button', { name: /context menu/i }) }).first() Expected: visible Timeout: 15000ms
+[05:50.143] test-results-4017421\action-wealth-and-ratings--f4209-21-Add-checklist-—-add-form-new-ui-retry1\test-failed-1.png
+[05:50.144] 2 failed
+[05:50.661] [results] 1 story → C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\summary.md
+[05:56.094] 
+[05:56.095] ▶ Results
+[05:56.110] # Checklist results â€” 2026-10-27 11:03
+[05:56.111] 
+[05:56.113] | Story | Component | Classic UI | New UI | Outcome |
+[05:56.125] | 4017421 | Action â€” Add | âŒ FAIL | âŒ FAIL | âŒ FAIL |
+[05:56.136] 
+[05:56.137] Checks: 0 failed · 0 warnings · Cross-UI: 0 match · 0 differ
+[05:56.146] Summary : C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\summary.md
+[05:56.149] ADO     : C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\ado\<storyId>.html
+[05:56.154] Report  : npx playwright show-report playwright-report-4017421
+[END attempt 4] exit=1 · elapsed=05:56.223 · 16:36:02.533
+
+[START attempt 5] 2026-10-27 16:48:22.146 · -Mode safe -Force · after generator placement + empty-list BLOCKED + auth fixes
+[00:01.183] 
+[00:01.188] ▶ Generating feature config from ADO stories + Infinity spec catalogs
+[00:31.533] 
+[00:31.536] ▶ Checking sign-in for classic + new UI
+[00:49.990] [auth] classic UI: signed in (https://crm5740ux.nxt.blackbaud-test.com/5740ux/webui/webshellpage.aspx)
+[01:01.698] [auth] new UI: signed in (https://app.blackbaud.com/infinity/ecrm/pages/d82c4e5c-a28a-48a1-963a-86cd6fdc6c0c/records/970a952b-5838-46ca-a3a6-2385459947df)
+[01:05.288] [auth] storage state saved → .auth/state.json
+[01:06.244] 1 passed (30.1s)
+[01:06.461] 
+[01:06.463] ▶ Running safe checklist — feature: wealth-and-ratings-page-model-scores-and-ratings · UI: both · output: results-4017421
+[01:40.500] ok 2 [classic] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (25.2s)
+[01:49.018] ok 1 [new-ui] › tests\action.spec.ts:23:11 › wealth-and-ratings-page-model-scores-and-ratings › [4017421] Add › checklist — add-form (34.5s)
+[01:50.182] 2 passed (39.0s)
+[01:50.347] [results] 1 story → C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\summary.md
+[01:55.042] 
+[01:55.044] ▶ Results
+[01:55.061] # Checklist results — 2026-10-27 11:19
+[01:55.062] 
+[01:55.064] | Story | Component | Classic UI | New UI | Outcome |
+[01:55.074] | 4017421 | Action — Add | ✅ PASS | ✅ PASS | ✅ PASS |
+[01:55.086] 
+[01:55.087] Checks: 0 failed · 0 warnings · Cross-UI: 0 match · 0 differ
+[01:55.098] Summary : C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\summary.md
+[01:55.102] ADO     : C:\Projects\crm-testing-framework\form-lifecycle-check\results-4017421\ado\<storyId>.html
+[01:55.105] Report  : npx playwright show-report playwright-report-4017421
+[END attempt 5] exit=0 · elapsed=01:55.178 · 16:50:17.324

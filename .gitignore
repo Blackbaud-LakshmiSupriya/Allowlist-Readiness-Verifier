@@ -1,0 +1,24 @@
+# Repo-wide ignores. form-lifecycle-check/ has its own .gitignore for run artifacts and auth state.
+node_modules/
+.auth/
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store
+
+# readiness-evidence-poster: machine-local config + signed-in browser profile + cached nav-plans
+readiness-evidence-poster/config.json
+readiness-evidence-poster/.browser-profile*/
+readiness-evidence-poster/plans/
+
+# readiness-verdict: machine-local test records + CRM endpoints + per-run working folders
+readiness-verdict/records.json
+readiness-verdict/local-crm.json
+readiness-verdict/runs/
+
+# agent scratch (e.g. a watcher's pid note)
+*.pid
+
+# wcag-accessibility-agent (bundled): its script dependencies are installed on first use
+wcag-accessibility-agent/.claude/skills/wcag-accessibility-audit/scripts/node_modules/

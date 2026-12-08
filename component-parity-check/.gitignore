@@ -1,0 +1,16 @@
+# auth state contains live session cookies — never commit
+.auth/
+
+node_modules/
+test-results/
+playwright-report/
+results/
+*.log
+.env
+
+test-results-*/
+playwright-report-*/
+results-*/
+
+# generated per-story configs hold local test data (record ids) — never commit
+src/config/*/generated/

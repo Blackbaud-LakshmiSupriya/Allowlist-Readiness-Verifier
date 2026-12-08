@@ -1,0 +1,25 @@
+<div><b>✅ Checklist Testing — Action — Add — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-10-27 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 5faff0ee-25af-426d-9367-72872d7438ca</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Eric A. Adamson (constituent)</li><li><b>New UI:</b> Eric A. Adamson (constituent)</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Wealth and Ratings Page&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;Eric A. Adamson - Wealth and Ratings - Model Scores - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;Eric A. Adamson - Wealth and Ratings - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab under test is selected</td><td>✅ PASS<br/><small>tab=&quot;Model Scores&quot;</small></td><td>✅ PASS<br/><small>tab=&quot;Model Scores&quot;</small></td></tr>
+<tr><td>Section &quot;Model scores and ratings&quot; renders</td><td>✅ PASS<br/><small>heading=&quot;Model scores and ratings&quot;</small></td><td>✅ PASS<br/><small>heading=&quot;Model scores and ratings (0)&quot;</small></td></tr>
+<tr><td>Section header shows &quot;Add&quot; button</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>&quot;Add&quot; opens a form dialog</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Dialog title is &quot;Add a model scores and ratings attribute&quot;</td><td>✅ PASS<br/><small>observed &quot;Add a model scores and ratings attribute&quot;</small></td><td>✅ PASS<br/><small>observed &quot;Add a model scores and ratings attribute&quot;</small></td></tr>
+<tr><td>Form renders ≥ 1 field(s)</td><td>✅ PASS<br/><small>5 visible controls</small></td><td>✅ PASS<br/><small>5 visible controls</small></td></tr>
+<tr><td>Rendered field labels</td><td>ℹ️ INFO<br/><small>Category, Value, Start date, End date, Comment</small></td><td>ℹ️ INFO<br/><small>Category, Value, Start date, End date, Comment</small></td></tr>
+<tr><td>A11y: focus moves into the dialog on open</td><td>✅ PASS<br/><small>first control focused: &quot;Category:&quot;</small></td><td>✅ PASS<br/><small>div focused: &quot;Add a model scores and ratings attributeShow help content fo&quot;</small></td></tr>
+<tr><td>Network: section action actionId=5faff0ee… → 200</td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td></tr>
+<tr><td>Network: createDataFormSession dataFormInstanceId=77e2beb6… → 200</td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td></tr>
+<tr><td>A11y: Escape closes the dialog</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Cancel closes the dialog without saving</td><td>🚫 N/A<br/><small>already closed via Escape</small></td><td>🚫 N/A<br/><small>already closed via Escape</small></td></tr>
+<tr><td>Page intact after flow (section still rendered)</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>No new console errors during the flow</td><td>✅ PASS<br/><small>none</small></td><td>✅ PASS<br/><small>none</small></td></tr>
+<tr><td>SAFETY: no data-form save issued</td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td></tr>
+<tr><td>SAFETY: no record operation performed</td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

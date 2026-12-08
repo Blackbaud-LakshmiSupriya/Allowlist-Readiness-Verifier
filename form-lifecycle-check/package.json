@@ -1,0 +1,26 @@
+{
+  "name": "form-lifecycle-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Config-driven Playwright checklist testing for Blackbaud CRM page components (tabs, sections, actions) in both classic webshell and new SKY UX UI. ADO story 4106182.",
+  "scripts": {
+    "auth": "playwright test --project=auth --headed",
+    "auth:check": "playwright test --project=auth",
+    "test": "playwright test",
+    "test:classic": "playwright test --project=classic",
+    "test:newui": "playwright test --project=new-ui",
+    "test:headed": "playwright test --headed --workers=1",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts",
+    "rerender": "tsx src/report/rerender.ts",
+    "generate": "tsx src/tools/generate-config.ts --"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^20.14.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "tsx": "^4.23.13",
+    "typescript": "^5.6.0"
+  }
+}

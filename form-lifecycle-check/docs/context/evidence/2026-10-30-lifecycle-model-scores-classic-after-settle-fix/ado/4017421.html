@@ -1,0 +1,49 @@
+<div><b>✅ Checklist Testing — Action — Add (deep) — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-10-30 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 5faff0ee-25af-426d-9367-72872d7438ca</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Eric A. Adamson</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Wealth and Ratings Page&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;Eric A. Adamson - Wealth and Ratings - Model Scores - Blackbaud CRM&quot;</small></td><td>—</td></tr>
+<tr><td>Baseline: data rows before lifecycle</td><td>ℹ️ INFO<br/><small>0</small></td><td>—</td></tr>
+<tr><td>&quot;Add&quot; opens &quot;Add a model scores and ratings attribute&quot;</td><td>✅ PASS<br/><small>observed &quot;Add a model scores and ratings attribute&quot;</small></td><td>—</td></tr>
+<tr><td>Open: service calls (in order)</td><td>ℹ️ INFO<br/><small>WebShellService:getPageDataListSectionAction(200) → UIModelingService:createDataFormSession(200) → htmlform:platform/attribute/attributeaddform.html(200)</small></td><td>—</td></tr>
+<tr><td>Open: WebShell section-action call carries actionId=5faff0ee… → 200</td><td>✅ PASS<br/><small>getPageDataListSectionAction contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 pageRecordId=389b82ec-c3e6-47b3-829e-11358a842137 sectionId=72c19d9c… tabId=1d27a18e…</small></td><td>—</td></tr>
+<tr><td>Open: UIModel createDataFormSession carries dataFormInstanceId=77e2beb6… → 200</td><td>✅ PASS<br/><small>contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 recordId=—</small></td><td>—</td></tr>
+<tr><td>Open: record ids — action call vs form session</td><td>✅ PASS<br/><small>both use contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137</small></td><td>—</td></tr>
+<tr><td>Open: action-metadata response</td><td>ℹ️ INFO<br/><small>201 bytes</small></td><td>—</td></tr>
+<tr><td>Open: createDataFormSession response</td><td>ℹ️ INFO<br/><small>3235 bytes</small></td><td>—</td></tr>
+<tr><td>Open: createDataFormSession request</td><td>ℹ️ INFO<br/><small>4 bytes</small></td><td>—</td></tr>
+<tr><td>Open: no duplicate service calls</td><td>✅ PASS<br/><small>2 distinct service calls (+1 form HTML/module fetch)</small></td><td>—</td></tr>
+<tr><td>Custom JS in form HTML</td><td>ℹ️ INFO<br/><small>none — platform/attribute/attributeaddform.html has no &lt;script&gt; tags</small></td><td>—</td></tr>
+<tr><td>Form fields (ordered)</td><td>ℹ️ INFO<br/><small>Category*〔combobox〕 → Value*〔textarea〕 → Start date〔date〕 → End date〔date〕 → Comment〔textarea〕</small></td><td>—</td></tr>
+<tr><td>Required markers on: Category</td><td>✅ PASS<br/><small>marked required: Category, Value</small></td><td>—</td></tr>
+<tr><td>Empty save: rejected — dialog stays open and an error is shown</td><td>✅ PASS<br/><small>Required field missing:  Category</small></td><td>—</td></tr>
+<tr><td>Empty save: flags the required field(s) Category</td><td>✅ PASS<br/><small>flagged: Category</small></td><td>—</td></tr>
+<tr><td>Empty save: validation messages</td><td>ℹ️ INFO<br/><small>Required field missing:  Category</small></td><td>—</td></tr>
+<tr><td>Empty save: validation round-trip</td><td>ℹ️ INFO<br/><small>server-side — confirmFormSession → HTTP 400</small></td><td>—</td></tr>
+<tr><td>Empty save: nothing was saved</td><td>✅ PASS<br/><small>no successful save call</small></td><td>—</td></tr>
+<tr><td>Invalid-value save: enter Category={&quot;option&quot;:&quot;PlannedGivingLikelihood&quot;}</td><td>✅ PASS</td><td>—</td></tr>
+<tr><td>Invalid-value save: enter Value=&quot;CHKTEST ukrg5q invalid&quot;</td><td>✅ PASS</td><td>—</td></tr>
+<tr><td>Invalid-value save: enter Start date=&quot;99/99/9999&quot;</td><td>✅ PASS<br/><small>rejected on entry: &quot;&quot;99/99/9999&quot; is not a valid value for Start date.&quot;</small></td><td>—</td></tr>
+<tr><td>Invalid-value save: rejected — dialog stays open and an error is shown</td><td>✅ PASS<br/><small>field-level (modal on leaving Start date): &quot;99/99/9999&quot; is not a valid value for Start date.</small></td><td>—</td></tr>
+<tr><td>Invalid-value save: validation messages</td><td>ℹ️ INFO<br/><small>&quot;99/99/9999&quot; is not a valid value for Start date.</small></td><td>—</td></tr>
+<tr><td>Invalid-value save: validation round-trip</td><td>ℹ️ INFO<br/><small>field-level — rejected on entry, before any save call</small></td><td>—</td></tr>
+<tr><td>Invalid-value save: nothing was saved</td><td>✅ PASS<br/><small>Save not attempted — the invalid value was rejected on entry</small></td><td>—</td></tr>
+<tr><td>Add: keyboard focus path</td><td>ℹ️ INFO<br/><small>Category → (focus → body) → Start date → (Shift+Tab) → Value → Start date → End date → Comment → [Save]</small></td><td>—</td></tr>
+<tr><td>Add: A11y — dialog takes focus when it opens</td><td>✅ PASS<br/><small>focus was inside the dialog on open</small></td><td>—</td></tr>
+<tr><td>Add: A11y — focus stays inside the dialog while filling</td><td>⚠️ WARN<br/><small>focus dropped to &lt;body&gt; after Category — a keyboard user must press Tab to get back in</small></td><td>—</td></tr>
+<tr><td>Add: A11y — form completed and saved using only the keyboard</td><td>✅ PASS<br/><small>2 field(s) entered by Tab/typing, Save activated with Enter</small></td><td>—</td></tr>
+<tr><td>Add: A11y — Tab order follows the visual field order</td><td>⚠️ WARN<br/><small>visited: Category → Start date → Value → End date → Comment vs visual: Category → Value → Start date → End date → Comment</small></td><td>—</td></tr>
+<tr><td>Add: Save closes the dialog</td><td>✅ PASS</td><td>—</td></tr>
+<tr><td>Add save: service calls (in order)</td><td>ℹ️ INFO<br/><small>UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:updateField(200) → UIModelingService:updateField(200) → UIModelingService:confirmFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → htmlform:wealthpoint/consolidatedwealthview/wealthsummarytab.html(200) → htmlform:wealthpoint/givingsummarytab.html(200) → htmlform:wealthpoint/affiliationssummarytab.html(200) → UIModelingService:createDataFormSession(200) → WebShellDataListService:GET(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)</small></td><td>—</td></tr>
+<tr><td>Add: save POST (confirmFormSession) → 200</td><td>✅ PASS<br/><small>formSessionId=1e2a2b94… request 4 bytes, response 90 bytes</small></td><td>—</td></tr>
+<tr><td>Add save: request body</td><td>ℹ️ INFO<br/><small>null</small></td><td>—</td></tr>
+<tr><td>Add save: response body</td><td>ℹ️ INFO<br/><small>{&quot;formUpdateResult&quot;:{&quot;modelUpdateResults&quot;:[]},&quot;id&quot;:&quot;779eefa8-57bd-4041-aae5-f045d61f620d&quot;}</small></td><td>—</td></tr>
+<tr><td>Add: post-save — section data list refreshed</td><td>✅ PASS<br/><small>WebShellDataListService reload HTTP 200</small></td><td>—</td></tr>
+<tr><td>Add: row with &quot;CHKTEST ukrg5q&quot; appears; row count = 1</td><td>✅ PASS<br/><small>row: &quot;PlannedGivingLikelihood CHKTEST ukrg5q 10/30/2026 Custom&quot;</small></td><td>—</td></tr>
+<tr><td>Integrity: data-row count back to baseline (only the test row was created/deleted)</td><td>✅ PASS<br/><small>0 rows, no run-token rows left</small></td><td>—</td></tr>
+<tr><td>No new console errors during the lifecycle</td><td>✅ PASS<br/><small>none (2 expected 4xx entries from the rejected-save probes excluded)</small></td><td>—</td></tr>
+<tr><td>Timing (wall clock per phase)</td><td>ℹ️ INFO<br/><small>Page load + baseline 52.6 s · Add: open form + field inventory 4.8 s · Add: empty-save probe 6.7 s · Add: invalid-save probe 6.6 s · Add: re-open clean form 5.3 s · Add: keyboard fill + save + verify row 17.3 s · Integrity + console check 0.2 s · lifecycle total 114.6 s</small></td><td>—</td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

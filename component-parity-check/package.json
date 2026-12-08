@@ -1,0 +1,22 @@
+{
+  "name": "component-parity-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only Classic vs SKY UX parity checks for page sections (data list, list builder, data form, UI widget) before they are allowlisted in SKY UX.",
+  "scripts": {
+    "auth": "playwright test --project=auth --headed",
+    "test": "playwright test",
+    "test:classic": "playwright test --project=classic",
+    "test:newui": "playwright test --project=new-ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "rerender": "tsx src/report/rerender.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^20.14.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "tsx": "^4.23.13",
+    "typescript": "^5.6.0"
+  }
+}

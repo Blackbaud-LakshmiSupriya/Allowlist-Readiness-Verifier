@@ -1,0 +1,24 @@
+<div><b>⚠️ Checklist Testing — Action — Delete (deep) — OUTCOME: PARTIAL</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-10-30 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 6eecafa3-428c-4ddc-804a-93f3ecfe74ec</div>
+<div><b>Condition:</b> =(Fields!ATTRIBUTEKEY).Length() &gt; 0</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Eric A. Adamson</li><li><b>New UI:</b> Eric A. Adamson</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Delete &quot;CHKTEST ukdsr6&quot; row</td><td>⛔ BLOCKED<br/><small>row not found</small></td><td>—</td></tr>
+<tr><td>Timing (wall clock per phase)</td><td>ℹ️ INFO<br/><small>Delete: prompt + confirm + verify row gone 15.2 s</small></td><td>ℹ️ INFO<br/><small>Delete: prompt + confirm + verify row gone 11.5 s</small></td></tr>
+<tr><td>Row actions include &quot;Delete&quot;; prompt &quot;Are you sure you want to delete this model scores and ratings attribute?&quot; appears</td><td>—</td><td>✅ PASS<br/><small>buttons: Delete / No; focused: Delete</small></td></tr>
+<tr><td>Delete: service calls (in order)</td><td>—</td><td>ℹ️ INFO<br/><small>WebShellService:evaluateDataListSectionActions(200) → WebShellService:getPageDataListSectionAction(200) → WebShellService:recordOperationPerform(200) → WebShellService:getPage(200) → module:A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE(200) → UIModelingService:closeFormSession(200) → WebShellService:getPageTab(200) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png(404) → module:browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png(404) → module:browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png(404) → module:browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png(404) → UIModelingService:createDataFormSession(200) → UIModelingService:createDataFormSession(200) → module:d7a0cadb-7648-4a19-90e8-ce85b4d5677a(404) → UIModelingService:GetFieldImage(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png(404) → WebShellDataListService:GET(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → WebShellService:evaluateDataFormSectionActions(200)</small></td></tr>
+<tr><td>Delete: record operation executed → 200</td><td>—</td><td>✅ PASS<br/><small>recordOperationPerform recordOperationId=01791462-7b5f-4a4c-8c19-d818d129dd3a recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_b07ca2a7-b9f4-41f2-81af-70cec659c7c3</small></td></tr>
+<tr><td>Delete: record operation id matches the spec (01791462…)</td><td>—</td><td>✅ PASS<br/><small>recordOperationPerform=01791462-7b5f-4a4c-8c19-d818d129dd3a</small></td></tr>
+<tr><td>Delete: perform request</td><td>—</td><td>ℹ️ INFO<br/><small>2 bytes</small></td></tr>
+<tr><td>Delete: perform response</td><td>—</td><td>ℹ️ INFO<br/><small>2 bytes</small></td></tr>
+<tr><td>Delete: &quot;CHKTEST ukjf2b edited&quot; row is gone</td><td>—</td><td>✅ PASS</td></tr>
+</table>
+<div><b>Cross-UI comparison:</b> 0 match · 1 differ · 2 info</div>
+<table border="1" cellpadding="4" cellspacing="0"><tr><th>Aspect</th><th>Result</th><th>Detail</th></tr>
+<tr><td>Delete: service calls</td><td>🟠 DIFF</td><td>classic-only: — · new-UI-only (extra): WebShellService:evaluateDataListSectionActions, WebShellService:getPageDataListSectionAction, WebShellService:recordOperationPerform, WebShellService:getPage, UIModelingService:closeFormSession, WebShellService:getPageTab, UIModelingService:createDataFormSession, UIModelingService:GetFieldImage, WebShellDataListService:, WebShellService:evaluateDataFormSectionActions · common: </td></tr>
+<tr><td>Delete: repeated calls</td><td>ℹ️ INFO</td><td>classic repeats: 0 · new UI repeats: 1 · new UI remote-module fetches: 15</td></tr>
+<tr><td>Timing — Delete: prompt + confirm + verify row gone</td><td>ℹ️ INFO</td><td>classic 15.2 s · new UI 11.5 s (−3.7 s)</td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

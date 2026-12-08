@@ -1,0 +1,11 @@
+{
+  "$comment": "Copy to records.json (git-ignored). Keys: 'story:<ADO id>' → the record ONE story must open (e.g. a constituent who has a prospect manager, for the Prospect Manager stories); a page's PageDefinitionSpec ID (any case) → the LOCAL record that page opens for; or 'type:<context record type>' (e.g. type:constituent) → the default record for every page of that type. A story entry wins over the page entry. When neither exists, resolve.ts picks a record from the local database for the types it knows (constituent / individual / organization via sqlcmd), writes it here with a note, and carries on; for other types it exits 3 and names the page id to add. The all-zero placeholders below count as missing.",
+  "type:constituent": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "label": "<an individual constituent on the local database, e.g. Jim Biong 8-10000000>"
+  },
+  "a6c2fffb-2df0-44c9-8238-2ae74443f1de": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "label": "<page-specific record, e.g. the constituent whose Wealth and Ratings page is used>"
+  }
+}

@@ -1,0 +1,3916 @@
+{
+  "generatedAt": "2026-10-30T07:09:38.228Z",
+  "startedAt": "2026-10-30T07:06:36.896Z",
+  "stories": [
+    {
+      "storyId": 4017421,
+      "storyName": "Add (deep)",
+      "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+      "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+      "componentType": "Action",
+      "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+      "byUi": {
+        "classic": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017421,
+              "storyName": "Add (deep)",
+              "componentType": "Action",
+              "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+              "ui": "classic",
+              "record": "Eric A. Adamson"
+            },
+            "results": [
+              {
+                "name": "Page \"Wealth and Ratings Page\" loads for record",
+                "status": "PASS",
+                "detail": "title=\"Eric A. Adamson - Wealth and Ratings - Model Scores - Blackbaud CRM\""
+              },
+              {
+                "name": "Baseline: data rows before lifecycle",
+                "status": "INFO",
+                "detail": "0",
+                "data": {
+                  "rows": 0
+                }
+              },
+              {
+                "name": "\"Add\" opens \"Add a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Add a model scores and ratings attribute\""
+              },
+              {
+                "name": "Open: service calls (in order)",
+                "status": "INFO",
+                "detail": "WebShellService:getPageDataListSectionAction(200) → UIModelingService:createDataFormSession(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → htmlform:constituent/common/ConstituentProfileViewForm.js(200) → htmlform:platform/attribute/attributeaddform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Open",
+                  "calls": [
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "5faff0ee-25af-426d-9367-72872d7438ca",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "77e2beb6-b3c9-4c24-a665-3b48a6e3a559",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "constituent/common/ConstituentProfileViewForm.js",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "platform/attribute/attributeaddform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage0"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage1"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage2"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage3"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Open: WebShell section-action call carries actionId=5faff0ee… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 pageRecordId=389b82ec-c3e6-47b3-829e-11358a842137 sectionId=72c19d9c… tabId=1d27a18e…"
+              },
+              {
+                "name": "Open: UIModel createDataFormSession carries dataFormInstanceId=77e2beb6… → 200",
+                "status": "PASS",
+                "detail": "contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 recordId=—"
+              },
+              {
+                "name": "Open: record ids — action call vs form session",
+                "status": "PASS",
+                "detail": "both use contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137",
+                "data": {
+                  "actionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "sessionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "pageRecord": "389b82ec-c3e6-47b3-829e-11358a842137"
+                }
+              },
+              {
+                "name": "Open: action-metadata response",
+                "status": "INFO",
+                "detail": "201 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "contextRecordId": "389b82ec-c3e6-47b3-829e-11358a842137",
+                    "dataFormInstanceId": "77e2beb6-b3c9-4c24-a665-3b48a6e3a559",
+                    "helpKey": "MGWPModelPropensityAttrAdd.html",
+                    "postActionEvent": {
+                      "refreshPage": true
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession response",
+                "status": "INFO",
+                "detail": "3235 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "formComponent": {
+                      "model": {
+                        "culture": "en-US",
+                        "dialogActions": [
+                          {
+                            "actionType": 0,
+                            "enabled": true,
+                            "visible": true
+                          },
+                          {
+                            "actionType": 2,
+                            "enabled": true,
+                            "visible": true
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "caption": "Header",
+                            "fieldType": 13,
+                            "name": "FORMHEADER",
+                            "value": "Add a model scores and ratings attribute"
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "HEADERCAPTION",
+                            "value": "Model scores and ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Category",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "name": "ATTRIBUTECATEGORYID",
+                            "required": true
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "maxLength": 250,
+                            "name": "STRINGVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 8,
+                            "name": "NUMBERVALUE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 10,
+                            "name": "MONEYVALUE",
+                            "value": "$0.00",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 2,
+                            "name": "DATEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "dataSource": [
+                              {
+                                "lbl": "",
+                                "val": ""
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "No",
+                                "val": 0
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "Yes",
+                                "val": 1
+                              }
+                            ],
+                            "enableTypeAhead": true,
+                            "fieldType": 19,
+                            "name": "BOOLEANVALUE",
+                            "value": 0,
+                            "visible": false
+                          },
+                          {
+                            "allowAdd": true,
+                            "allowDelete": true,
+                            "allowUpdate": true,
+                            "caption": "Value",
+                            "fieldType": 20,
+                            "name": "CODETABLEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "allowMonthDayOnFuzzyDate": false,
+                            "caption": "Value",
+                            "fieldType": 5,
+                            "name": "FUZZYDATEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "enableQuickFind": true,
+                            "fieldType": 23,
+                            "name": "CONSTITUENTIDVALUE",
+                            "searchListId": "23c5c603-d7d8-4106-aecc-65392b563887",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 7,
+                            "name": "HOURMINUTEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "name": "MEMOVALUE",
+                            "required": true
+                          },
+                          {
+                            "collectionFieldDefaultItem": {
+                              "fields": [
+                                {
+                                  "fieldType": 6,
+                                  "name": "ID"
+                                },
+                                {
+                                  "fieldType": 8,
+                                  "name": "DATATYPECODE",
+                                  "value": "0"
+                                },
+                                {
+                                  "fieldType": 6,
+                                  "name": "CONSTITUENTSEARCHLISTCATALOGID"
+                                },
+                                {
+                                  "fieldType": 13,
+                                  "name": "CODETABLENAME"
+                                }
+                              ]
+                            },
+                            "collectionFieldValue": [
+                              {
+                                "fields": [
+                                  {
+                                    "name": "ID",
+                                    "value": "0d17999f-e6cb-4aef-8abd-9e51048ec90f"
+                                  },
+                                  {
+                                    "name": "DATATYPECODE",
+                                    "value": "0"
+                                  },
+                                  {
+                                    "name": "CONSTITUENTSEARCHLISTCATALOGID"
+                                  },
+                                  {
+                                    "name": "CODETABLENAME",
+                                    "value": ""
+                                  }
+                                ]
+                              }
+                            ],
+                            "fieldType": 22,
+                            "name": "ATTRIBUTECATEGORIES",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Comment",
+                            "fieldType": 13,
+                            "maxLength": 255,
+                            "name": "COMMENT"
+                          },
+                          {
+                            "caption": "Start date",
+                            "fieldType": 2,
+                            "name": "STARTDATE"
+                          },
+                          {
+                            "caption": "End date",
+                            "fieldType": 2,
+                            "name": "ENDDATE"
+                          },
+                          {
+                            "caption": "Record type",
+                            "fieldType": 13,
+                            "name": "RECORDTYPESTRING",
+                            "value": "Model Scores and Ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Currency",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "labelDisplayText": "US Dollar (USD)",
+                            "name": "CURRENCYID",
+                            "value": "6abe6c7e-fedc-473d-abe8-505807c94e0e",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Transaction currency",
+                            "fieldType": 6,
+                            "name": "TRANSACTIONCURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Base currency",
+                            "fieldType": 6,
+                            "name": "BASECURRENCYID",
+                            "visible": false
+                          }
+                        ],
+                        "helpKey": "MGWPModelPropensityAttrAdd.html",
+                        "mode": 2,
+                        "userInterfaceUrl": "browser/htmlforms/platform/attribute/attributeaddform.html.639186647743004011_bbcf.ashx"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession request",
+                "status": "INFO",
+                "detail": "4 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": null
+                }
+              },
+              {
+                "name": "Open: no duplicate service calls",
+                "status": "WARN",
+                "detail": "UIModelingService getFieldImage ×4 (+3 form HTML/module fetches)",
+                "data": {
+                  "dupes": [
+                    [
+                      "UIModelingService getFieldImage",
+                      4
+                    ]
+                  ],
+                  "moduleFetches": 3
+                }
+              },
+              {
+                "name": "Custom JS in form HTML",
+                "status": "INFO",
+                "detail": "none — platform/attribute/attributeaddform.html has no <script> tags",
+                "data": {
+                  "ui": "classic",
+                  "exists": false,
+                  "file": "platform/attribute/attributeaddform.html",
+                  "files": [],
+                  "inlineBlocks": 0
+                }
+              },
+              {
+                "name": "Form fields (ordered)",
+                "status": "INFO",
+                "detail": "Category*〔combobox〕 → Value*〔textarea〕 → Start date〔date〕 → End date〔date〕 → Comment〔textarea〕",
+                "data": {
+                  "controls": [
+                    {
+                      "label": "Category",
+                      "type": "combobox",
+                      "required": true
+                    },
+                    {
+                      "label": "Value",
+                      "type": "textarea",
+                      "required": true
+                    },
+                    {
+                      "label": "Start date",
+                      "type": "date",
+                      "required": false
+                    },
+                    {
+                      "label": "End date",
+                      "type": "date",
+                      "required": false
+                    },
+                    {
+                      "label": "Comment",
+                      "type": "textarea",
+                      "required": false
+                    }
+                  ],
+                  "tabs": []
+                }
+              },
+              {
+                "name": "Required markers on: Category",
+                "status": "PASS",
+                "detail": "marked required: Category, Value",
+                "data": {
+                  "flagged": [
+                    "Category",
+                    "Value"
+                  ]
+                }
+              },
+              {
+                "name": "Empty save: rejected — dialog stays open and an error is shown",
+                "status": "PASS",
+                "detail": "Required field missing:  Category"
+              },
+              {
+                "name": "Empty save: flags the required field(s) Category",
+                "status": "PASS",
+                "detail": "flagged: Category"
+              },
+              {
+                "name": "Empty save: validation messages",
+                "status": "INFO",
+                "detail": "Required field missing:  Category",
+                "data": {
+                  "phase": "Empty save",
+                  "messages": [
+                    "Required field missing:  Category"
+                  ],
+                  "fields": [
+                    "Category"
+                  ]
+                }
+              },
+              {
+                "name": "Empty save: validation round-trip",
+                "status": "INFO",
+                "detail": "server-side — confirmFormSession → HTTP 400",
+                "data": {
+                  "phase": "Empty save",
+                  "serverCalls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "confirmFormSession",
+                      "method": "POST",
+                      "status": 400,
+                      "ids": {}
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Empty save: nothing was saved",
+                "status": "PASS",
+                "detail": "no successful save call"
+              },
+              {
+                "name": "Invalid-value save: enter Category={\"option\":\"PlannedGivingLikelihood\"}",
+                "status": "PASS"
+              },
+              {
+                "name": "Invalid-value save: enter Value=\"CHKTEST umpov7 invalid\"",
+                "status": "PASS"
+              },
+              {
+                "name": "Invalid-value save: enter Start date=\"99/99/9999\"",
+                "status": "PASS",
+                "detail": "rejected on entry: \"\"99/99/9999\" is not a valid value for Start date.\""
+              },
+              {
+                "name": "Invalid-value save: rejected — dialog stays open and an error is shown",
+                "status": "PASS",
+                "detail": "field-level (modal on leaving Start date): \"99/99/9999\" is not a valid value for Start date."
+              },
+              {
+                "name": "Invalid-value save: validation messages",
+                "status": "INFO",
+                "detail": "\"99/99/9999\" is not a valid value for Start date.",
+                "data": {
+                  "phase": "Invalid-value save",
+                  "messages": [
+                    "\"99/99/9999\" is not a valid value for Start date."
+                  ],
+                  "fields": [
+                    "Start date"
+                  ]
+                }
+              },
+              {
+                "name": "Invalid-value save: validation round-trip",
+                "status": "INFO",
+                "detail": "field-level — rejected on entry, before any save call",
+                "data": {
+                  "phase": "Invalid-value save",
+                  "serverCalls": []
+                }
+              },
+              {
+                "name": "Invalid-value save: nothing was saved",
+                "status": "PASS",
+                "detail": "Save not attempted — the invalid value was rejected on entry"
+              },
+              {
+                "name": "Add: keyboard focus path",
+                "status": "INFO",
+                "detail": "Category → Value → Start date → End date → Comment → [Save]",
+                "data": {
+                  "phase": "Add",
+                  "path": [
+                    "Category",
+                    "Value",
+                    "Start date",
+                    "End date",
+                    "Comment",
+                    "[Save]"
+                  ]
+                }
+              },
+              {
+                "name": "Add: A11y — dialog takes focus when it opens",
+                "status": "PASS",
+                "detail": "focus was inside the dialog on open",
+                "data": {
+                  "tabsToEnter": 0
+                }
+              },
+              {
+                "name": "Add: A11y — focus stays inside the dialog while filling",
+                "status": "PASS",
+                "detail": "focus never left the dialog",
+                "data": {
+                  "focusLost": []
+                }
+              },
+              {
+                "name": "Add: A11y — form completed and saved using only the keyboard",
+                "status": "PASS",
+                "detail": "2 field(s) entered by Tab/typing, Save activated with Enter"
+              },
+              {
+                "name": "Add: A11y — Tab order follows the visual field order",
+                "status": "PASS",
+                "detail": "5 controls visited in visual order"
+              },
+              {
+                "name": "Add: Save closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Add save: service calls (in order)",
+                "status": "INFO",
+                "detail": "UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:updateField(200) → UIModelingService:updateField(200) → UIModelingService:confirmFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → htmlform:wealthpoint/consolidatedwealthview/wealthsummarytab.html(200) → htmlform:wealthpoint/givingsummarytab.html(200) → htmlform:wealthpoint/affiliationssummarytab.html(200) → UIModelingService:createDataFormSession(200) → WebShellDataListService:GET(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Add save",
+                  "calls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "stringvalue"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "confirmFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/wealthsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/givingsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/affiliationssummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage0"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage1"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage2"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage3"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Add: save POST (confirmFormSession) → 200",
+                "status": "PASS",
+                "detail": "formSessionId=30f568a3… request 4 bytes, response 90 bytes"
+              },
+              {
+                "name": "Add save: request body",
+                "status": "INFO",
+                "detail": "null",
+                "data": {
+                  "phase": "Add",
+                  "json": null
+                }
+              },
+              {
+                "name": "Add save: response body",
+                "status": "INFO",
+                "detail": "{\"formUpdateResult\":{\"modelUpdateResults\":[]},\"id\":\"4c519aaf-709c-4552-9e31-a48e04170f72\"}",
+                "data": {
+                  "phase": "Add",
+                  "json": {
+                    "formUpdateResult": {
+                      "modelUpdateResults": []
+                    },
+                    "id": "4c519aaf-709c-4552-9e31-a48e04170f72"
+                  }
+                }
+              },
+              {
+                "name": "Add: post-save — section data list refreshed",
+                "status": "PASS",
+                "detail": "WebShellDataListService reload HTTP 200"
+              },
+              {
+                "name": "Add: row with \"CHKTEST umpov7\" appears; row count = 1",
+                "status": "PASS",
+                "detail": "row: \"PlannedGivingLikelihood CHKTEST umpov7 10/30/2026 Custom\""
+              },
+              {
+                "name": "Integrity: data-row count back to baseline (only the test row was created/deleted)",
+                "status": "PASS",
+                "detail": "0 rows, no run-token rows left"
+              },
+              {
+                "name": "No new console errors during the lifecycle",
+                "status": "PASS",
+                "detail": "none (2 expected 4xx entries from the rejected-save probes excluded)"
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Page load + baseline 16.5 s · Add: open form + field inventory 4.4 s · Add: empty-save probe 3.1 s · Add: invalid-save probe 5.7 s · Add: re-open clean form 4.6 s · Add: keyboard fill + save + verify row 21.8 s · Integrity + console check 0.1 s · lifecycle total 79.6 s",
+                "data": {
+                  "phases": {
+                    "Page load + baseline": 16460,
+                    "Add: open form + field inventory": 4435,
+                    "Add: empty-save probe": 3124,
+                    "Add: invalid-save probe": 5675,
+                    "Add: re-open clean form": 4608,
+                    "Add: keyboard fill + save + verify row": 21790,
+                    "Integrity + console check": 99
+                  },
+                  "totalMs": 79636
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 79640
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        },
+        "new-ui": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017421,
+              "storyName": "Add (deep)",
+              "componentType": "Action",
+              "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+              "ui": "new-ui",
+              "record": "Eric A. Adamson"
+            },
+            "results": [
+              {
+                "name": "Page \"Wealth and Ratings Page\" loads for record",
+                "status": "PASS",
+                "detail": "title=\"Eric A. Adamson - Wealth and Ratings - Blackbaud CRM\""
+              },
+              {
+                "name": "Baseline: data rows before lifecycle",
+                "status": "INFO",
+                "detail": "0",
+                "data": {
+                  "rows": 0
+                }
+              },
+              {
+                "name": "\"Add\" opens \"Add a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Add a model scores and ratings attribute\""
+              },
+              {
+                "name": "Open: service calls (in order)",
+                "status": "INFO",
+                "detail": "WebShellService:getPageDataListSectionAction(200) → UIModelingService:createDataFormSession(200) → module:browser_htmlforms_platform_attribute_attributeaddform.html(200) → module:browser_htmlforms_platform_attribute_attributeaddform.html(200) → module:browser_htmlforms_platform_attribute_attributeaddform.html(200) → module:browser_htmlforms_platform_attribute_attributeaddform.html(200)",
+                "data": {
+                  "phase": "Open",
+                  "calls": [
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "5faff0ee-25af-426d-9367-72872d7438ca",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "77e2beb6-b3c9-4c24-a665-3b48a6e3a559",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeaddform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeaddform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeaddform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeaddform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Open: WebShell section-action call carries actionId=5faff0ee… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 pageRecordId=389b82ec-c3e6-47b3-829e-11358a842137 sectionId=72c19d9c… tabId=1d27a18e…"
+              },
+              {
+                "name": "Open: UIModel createDataFormSession carries dataFormInstanceId=77e2beb6… → 200",
+                "status": "PASS",
+                "detail": "contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 recordId=—"
+              },
+              {
+                "name": "Open: record ids — action call vs form session",
+                "status": "PASS",
+                "detail": "both use contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137",
+                "data": {
+                  "actionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "sessionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "pageRecord": "389b82ec-c3e6-47b3-829e-11358a842137"
+                }
+              },
+              {
+                "name": "Open: action-metadata response",
+                "status": "INFO",
+                "detail": "201 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "contextRecordId": "389b82ec-c3e6-47b3-829e-11358a842137",
+                    "dataFormInstanceId": "77e2beb6-b3c9-4c24-a665-3b48a6e3a559",
+                    "helpKey": "MGWPModelPropensityAttrAdd.html",
+                    "postActionEvent": {
+                      "refreshPage": true
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession response",
+                "status": "INFO",
+                "detail": "3235 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "formComponent": {
+                      "model": {
+                        "culture": "en-US",
+                        "dialogActions": [
+                          {
+                            "actionType": 0,
+                            "enabled": true,
+                            "visible": true
+                          },
+                          {
+                            "actionType": 2,
+                            "enabled": true,
+                            "visible": true
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "caption": "Header",
+                            "fieldType": 13,
+                            "name": "FORMHEADER",
+                            "value": "Add a model scores and ratings attribute"
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "HEADERCAPTION",
+                            "value": "Model scores and ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Category",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "name": "ATTRIBUTECATEGORYID",
+                            "required": true
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "maxLength": 250,
+                            "name": "STRINGVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 8,
+                            "name": "NUMBERVALUE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 10,
+                            "name": "MONEYVALUE",
+                            "value": "$0.00",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 2,
+                            "name": "DATEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "dataSource": [
+                              {
+                                "lbl": "",
+                                "val": ""
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "No",
+                                "val": 0
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "Yes",
+                                "val": 1
+                              }
+                            ],
+                            "enableTypeAhead": true,
+                            "fieldType": 19,
+                            "name": "BOOLEANVALUE",
+                            "value": 0,
+                            "visible": false
+                          },
+                          {
+                            "allowAdd": true,
+                            "allowDelete": true,
+                            "allowUpdate": true,
+                            "caption": "Value",
+                            "fieldType": 20,
+                            "name": "CODETABLEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "allowMonthDayOnFuzzyDate": false,
+                            "caption": "Value",
+                            "fieldType": 5,
+                            "name": "FUZZYDATEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "enableQuickFind": true,
+                            "fieldType": 23,
+                            "name": "CONSTITUENTIDVALUE",
+                            "searchListId": "23c5c603-d7d8-4106-aecc-65392b563887",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 7,
+                            "name": "HOURMINUTEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "name": "MEMOVALUE",
+                            "required": true
+                          },
+                          {
+                            "collectionFieldDefaultItem": {
+                              "fields": [
+                                {
+                                  "fieldType": 6,
+                                  "name": "ID"
+                                },
+                                {
+                                  "fieldType": 8,
+                                  "name": "DATATYPECODE",
+                                  "value": "0"
+                                },
+                                {
+                                  "fieldType": 6,
+                                  "name": "CONSTITUENTSEARCHLISTCATALOGID"
+                                },
+                                {
+                                  "fieldType": 13,
+                                  "name": "CODETABLENAME"
+                                }
+                              ]
+                            },
+                            "collectionFieldValue": [
+                              {
+                                "fields": [
+                                  {
+                                    "name": "ID",
+                                    "value": "0d17999f-e6cb-4aef-8abd-9e51048ec90f"
+                                  },
+                                  {
+                                    "name": "DATATYPECODE",
+                                    "value": "0"
+                                  },
+                                  {
+                                    "name": "CONSTITUENTSEARCHLISTCATALOGID"
+                                  },
+                                  {
+                                    "name": "CODETABLENAME",
+                                    "value": ""
+                                  }
+                                ]
+                              }
+                            ],
+                            "fieldType": 22,
+                            "name": "ATTRIBUTECATEGORIES",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Comment",
+                            "fieldType": 13,
+                            "maxLength": 255,
+                            "name": "COMMENT"
+                          },
+                          {
+                            "caption": "Start date",
+                            "fieldType": 2,
+                            "name": "STARTDATE"
+                          },
+                          {
+                            "caption": "End date",
+                            "fieldType": 2,
+                            "name": "ENDDATE"
+                          },
+                          {
+                            "caption": "Record type",
+                            "fieldType": 13,
+                            "name": "RECORDTYPESTRING",
+                            "value": "Model Scores and Ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Currency",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "labelDisplayText": "US Dollar (USD)",
+                            "name": "CURRENCYID",
+                            "value": "6abe6c7e-fedc-473d-abe8-505807c94e0e",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Transaction currency",
+                            "fieldType": 6,
+                            "name": "TRANSACTIONCURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Base currency",
+                            "fieldType": 6,
+                            "name": "BASECURRENCYID",
+                            "visible": false
+                          }
+                        ],
+                        "helpKey": "MGWPModelPropensityAttrAdd.html",
+                        "mode": 2,
+                        "userInterfaceUrl": "browser/htmlforms/platform/attribute/attributeaddform.html.639186647743004011_bbcf.ashx"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession request",
+                "status": "INFO",
+                "detail": "empty body",
+                "data": {
+                  "phase": "Open"
+                }
+              },
+              {
+                "name": "Open: no duplicate service calls",
+                "status": "PASS",
+                "detail": "2 distinct service calls (+4 form HTML/module fetches)",
+                "data": {
+                  "dupes": [],
+                  "moduleFetches": 4
+                }
+              },
+              {
+                "name": "Custom JS in form HTML",
+                "status": "INFO",
+                "detail": "new UI: form implemented as remote module browser_htmlforms_platform_attribute_attributeaddform.html — custom-JS scan applies to classic; parity judged in the comparison",
+                "data": {
+                  "ui": "new-ui",
+                  "modules": [
+                    "browser_htmlforms_platform_attribute_attributeaddform.html"
+                  ]
+                }
+              },
+              {
+                "name": "Form fields (ordered)",
+                "status": "INFO",
+                "detail": "Category*〔combobox〕 → Value*〔textarea〕 → Start date〔text〕 → End date〔text〕 → Comment〔textarea〕",
+                "data": {
+                  "controls": [
+                    {
+                      "label": "Category",
+                      "type": "combobox",
+                      "required": true
+                    },
+                    {
+                      "label": "Value",
+                      "type": "textarea",
+                      "required": true
+                    },
+                    {
+                      "label": "Start date",
+                      "type": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "End date",
+                      "type": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Comment",
+                      "type": "textarea",
+                      "required": false
+                    }
+                  ],
+                  "tabs": []
+                }
+              },
+              {
+                "name": "Required markers on: Category",
+                "status": "PASS",
+                "detail": "marked required: Category, Value",
+                "data": {
+                  "flagged": [
+                    "Category",
+                    "Value"
+                  ]
+                }
+              },
+              {
+                "name": "Empty save: rejected — dialog stays open and an error is shown",
+                "status": "PASS",
+                "detail": "Error: Category is required. ‖ Error: Value is required."
+              },
+              {
+                "name": "Empty save: flags the required field(s) Category",
+                "status": "PASS",
+                "detail": "flagged: Category, Value"
+              },
+              {
+                "name": "Empty save: validation messages",
+                "status": "INFO",
+                "detail": "Error: Category is required. ‖ Error: Value is required.",
+                "data": {
+                  "phase": "Empty save",
+                  "messages": [
+                    "Error: Category is required.",
+                    "Error: Value is required."
+                  ],
+                  "fields": [
+                    "Category",
+                    "Value"
+                  ]
+                }
+              },
+              {
+                "name": "Empty save: validation round-trip",
+                "status": "INFO",
+                "detail": "client-side — no confirmFormSession call issued",
+                "data": {
+                  "phase": "Empty save",
+                  "serverCalls": []
+                }
+              },
+              {
+                "name": "Empty save: nothing was saved",
+                "status": "PASS",
+                "detail": "no successful save call"
+              },
+              {
+                "name": "Invalid-value save: enter Category={\"option\":\"PlannedGivingLikelihood\"}",
+                "status": "PASS"
+              },
+              {
+                "name": "Invalid-value save: enter Value=\"CHKTEST umrhn4 invalid\"",
+                "status": "PASS"
+              },
+              {
+                "name": "Invalid-value save: enter Start date=\"99/99/9999\"",
+                "status": "PASS"
+              },
+              {
+                "name": "Invalid-value save: rejected — dialog stays open and an error is shown",
+                "status": "PASS",
+                "detail": "Error: Start date is required. ‖ Error: Select or enter a valid date. ‖ Error: \"99/99/9999\" is not a valid value for Start date."
+              },
+              {
+                "name": "Invalid-value save: validation messages",
+                "status": "INFO",
+                "detail": "Error: Start date is required. ‖ Error: Select or enter a valid date. ‖ Error: \"99/99/9999\" is not a valid value for Start date.",
+                "data": {
+                  "phase": "Invalid-value save",
+                  "messages": [
+                    "Error: Start date is required.",
+                    "Error: Select or enter a valid date.",
+                    "Error: \"99/99/9999\" is not a valid value for Start date."
+                  ],
+                  "fields": [
+                    "Start date"
+                  ]
+                }
+              },
+              {
+                "name": "Invalid-value save: validation round-trip",
+                "status": "INFO",
+                "detail": "client-side — no confirmFormSession call issued",
+                "data": {
+                  "phase": "Invalid-value save",
+                  "serverCalls": []
+                }
+              },
+              {
+                "name": "Invalid-value save: nothing was saved",
+                "status": "PASS",
+                "detail": "no successful save call"
+              },
+              {
+                "name": "Add: keyboard focus path",
+                "status": "INFO",
+                "detail": "Category → Value → Start date → [Open calendar for Start date] → End date → [Open calendar for End date] → Comment → [Save]",
+                "data": {
+                  "phase": "Add",
+                  "path": [
+                    "Category",
+                    "Value",
+                    "Start date",
+                    "[Open calendar for Start date]",
+                    "End date",
+                    "[Open calendar for End date]",
+                    "Comment",
+                    "[Save]"
+                  ]
+                }
+              },
+              {
+                "name": "Add: A11y — dialog takes focus when it opens",
+                "status": "PASS",
+                "detail": "focus was inside the dialog on open",
+                "data": {
+                  "tabsToEnter": 0
+                }
+              },
+              {
+                "name": "Add: A11y — focus stays inside the dialog while filling",
+                "status": "PASS",
+                "detail": "focus never left the dialog",
+                "data": {
+                  "focusLost": []
+                }
+              },
+              {
+                "name": "Add: A11y — form completed and saved using only the keyboard",
+                "status": "PASS",
+                "detail": "2 field(s) entered by Tab/typing, Save activated with Enter"
+              },
+              {
+                "name": "Add: A11y — Tab order follows the visual field order",
+                "status": "PASS",
+                "detail": "5 controls visited in visual order"
+              },
+              {
+                "name": "Add: Save closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Add save: service calls (in order)",
+                "status": "INFO",
+                "detail": "UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:updateField(200) → UIModelingService:getFieldDataSource(200) → UIModelingService:updateField(200) → UIModelingService:confirmFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → module:A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE(200) → UIModelingService:closeFormSession(200) → WebShellService:getPageTab(200) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png(404) → module:browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png(404) → module:browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png(404) → module:browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png(404) → UIModelingService:createDataFormSession(200) → UIModelingService:createDataFormSession(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → module:d7a0cadb-7648-4a19-90e8-ce85b4d5677a(404) → UIModelingService:GetFieldImage(200) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png(404) → WebShellDataListService:GET(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Add save",
+                  "calls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldDataSource",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "attributecategoryid"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "stringvalue"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "confirmFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageTab",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "f9e3a1ae-6ffd-4d13-bcd9-5d9e815e5d62",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "GetFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "picture"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Add: save POST (confirmFormSession) → 200",
+                "status": "PASS",
+                "detail": "formSessionId=424eaba7… request 0 bytes, response 90 bytes"
+              },
+              {
+                "name": "Add save: request body",
+                "status": "INFO",
+                "detail": "(empty)",
+                "data": {
+                  "phase": "Add"
+                }
+              },
+              {
+                "name": "Add save: response body",
+                "status": "INFO",
+                "detail": "{\"formUpdateResult\":{\"modelUpdateResults\":[]},\"id\":\"e0e00143-62f6-46e4-9273-4927ae598836\"}",
+                "data": {
+                  "phase": "Add",
+                  "json": {
+                    "formUpdateResult": {
+                      "modelUpdateResults": []
+                    },
+                    "id": "e0e00143-62f6-46e4-9273-4927ae598836"
+                  }
+                }
+              },
+              {
+                "name": "Add: post-save — section data list refreshed",
+                "status": "PASS",
+                "detail": "WebShellDataListService reload HTTP 200"
+              },
+              {
+                "name": "Add: row with \"CHKTEST umrhn4\" appears; row count = 1",
+                "status": "PASS",
+                "detail": "row: \"PlannedGivingLikelihood CHKTEST umrhn4 10/30/2026 Custom\""
+              },
+              {
+                "name": "Integrity: data-row count back to baseline (only the test row was created/deleted)",
+                "status": "PASS",
+                "detail": "0 rows, no run-token rows left"
+              },
+              {
+                "name": "No new console errors during the lifecycle",
+                "status": "PASS",
+                "detail": "none (2 expected 4xx entries from the rejected-save probes excluded)"
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Page load + baseline 16.6 s · Add: open form + field inventory 5.9 s · Add: empty-save probe 3.3 s · Add: invalid-save probe 10.1 s · Add: re-open clean form 5.1 s · Add: keyboard fill + save + verify row 17.9 s · Integrity + console check 0.3 s · lifecycle total 93.2 s",
+                "data": {
+                  "phases": {
+                    "Page load + baseline": 16601,
+                    "Add: open form + field inventory": 5852,
+                    "Add: empty-save probe": 3324,
+                    "Add: invalid-save probe": 10072,
+                    "Add: re-open clean form": 5062,
+                    "Add: keyboard fill + save + verify row": 17933,
+                    "Integrity + console check": 344
+                  },
+                  "totalMs": 93154
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 93158
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        }
+      }
+    },
+    {
+      "storyId": 4017422,
+      "storyName": "Edit (deep)",
+      "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+      "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+      "componentType": "Action",
+      "componentId": "8e85fb8a-0845-4a67-b1b0-8d34d16f9ee3",
+      "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0",
+      "byUi": {
+        "classic": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017422,
+              "storyName": "Edit (deep)",
+              "componentType": "Action",
+              "componentId": "8e85fb8a-0845-4a67-b1b0-8d34d16f9ee3",
+              "ui": "classic",
+              "record": "Eric A. Adamson",
+              "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0"
+            },
+            "results": [
+              {
+                "name": "Open: service calls (in order)",
+                "status": "INFO",
+                "detail": "WebShellService:getPageDataListSectionAction(200) → UIModelingService:createDataFormSession(200) → htmlform:prospectresearch/modelingandpropensity/modelscoresandratingsdetailviewform.html(200) → htmlform:platform/attribute/attributeeditform2.html(200)",
+                "data": {
+                  "phase": "Open",
+                  "calls": [
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "8e85fb8a-0845-4a67-b1b0-8d34d16f9ee3",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "06a16a9c-832a-4b9a-928e-96d355737cde",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "prospectresearch/modelingandpropensity/modelscoresandratingsdetailviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "platform/attribute/attributeeditform2.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Open: WebShell section-action call carries actionId=8e85fb8a… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 pageRecordId=389b82ec-c3e6-47b3-829e-11358a842137 sectionId=72c19d9c… tabId=1d27a18e…"
+              },
+              {
+                "name": "Open: UIModel createDataFormSession carries dataFormInstanceId=06a16a9c… → 200",
+                "status": "PASS",
+                "detail": "contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+              },
+              {
+                "name": "Open: record ids — action call vs form session",
+                "status": "PASS",
+                "detail": "both use contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137",
+                "data": {
+                  "actionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "sessionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "pageRecord": "389b82ec-c3e6-47b3-829e-11358a842137"
+                }
+              },
+              {
+                "name": "Open: action-metadata response",
+                "status": "INFO",
+                "detail": "289 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "contextRecordId": "389b82ec-c3e6-47b3-829e-11358a842137",
+                    "dataFormInstanceId": "06a16a9c-832a-4b9a-928e-96d355737cde",
+                    "helpKey": "MGWPModelPropensityAttrEdit.html",
+                    "postActionEvent": {
+                      "refreshPage": true
+                    },
+                    "recordId": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession response",
+                "status": "INFO",
+                "detail": "2740 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "formComponent": {
+                      "model": {
+                        "culture": "en-US",
+                        "dialogActions": [
+                          {
+                            "actionType": 0,
+                            "enabled": true,
+                            "visible": true
+                          },
+                          {
+                            "actionType": 2,
+                            "enabled": true,
+                            "visible": true
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "caption": "Header",
+                            "fieldType": 13,
+                            "name": "FORMHEADER",
+                            "value": "Edit a model scores and ratings attribute"
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "HEADERCAPTION",
+                            "value": "Model scores and ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Category",
+                            "fieldType": 13,
+                            "name": "ATTRIBUTECATEGORYDESCRIPTION",
+                            "value": "PlannedGivingLikelihood"
+                          },
+                          {
+                            "fieldType": 6,
+                            "name": "ATTRIBUTECATEGORYID",
+                            "value": "0d17999f-e6cb-4aef-8abd-9e51048ec90f",
+                            "visible": false
+                          },
+                          {
+                            "fieldType": 8,
+                            "name": "DATATYPECODE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "maxLength": 250,
+                            "name": "STRINGVALUE",
+                            "required": true,
+                            "value": "CHKTEST {ts}"
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 8,
+                            "name": "NUMBERVALUE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 10,
+                            "name": "MONEYVALUE",
+                            "value": "$0.00",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 2,
+                            "name": "DATEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "dataSource": [
+                              {
+                                "lbl": "",
+                                "val": ""
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "No",
+                                "val": 0
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "Yes",
+                                "val": 1
+                              }
+                            ],
+                            "enableTypeAhead": true,
+                            "fieldType": 19,
+                            "name": "BOOLEANVALUE",
+                            "value": 0,
+                            "visible": false
+                          },
+                          {
+                            "allowAdd": true,
+                            "allowDelete": true,
+                            "allowUpdate": true,
+                            "caption": "Value",
+                            "fieldType": 20,
+                            "name": "CODETABLEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "allowMonthDayOnFuzzyDate": false,
+                            "caption": "Value",
+                            "fieldType": 5,
+                            "name": "FUZZYDATEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "enableQuickFind": true,
+                            "fieldType": 23,
+                            "name": "CONSTITUENTIDVALUE",
+                            "searchListId": "23c5c603-d7d8-4106-aecc-65392b563887",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 7,
+                            "name": "HOURMINUTEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "name": "MEMOVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Comment",
+                            "fieldType": 13,
+                            "maxLength": 255,
+                            "name": "COMMENT",
+                            "value": ""
+                          },
+                          {
+                            "fieldType": 6,
+                            "name": "CONSTITUENTSEARCHLISTCATALOGID",
+                            "visible": false
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "CODETABLENAME",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Start date",
+                            "fieldType": 2,
+                            "name": "STARTDATE"
+                          },
+                          {
+                            "caption": "End date",
+                            "fieldType": 2,
+                            "name": "ENDDATE"
+                          },
+                          {
+                            "caption": "Currency",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "name": "CURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Transaction currency",
+                            "fieldType": 6,
+                            "name": "TRANSACTIONCURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Base currency",
+                            "fieldType": 6,
+                            "name": "BASECURRENCYID",
+                            "visible": false
+                          }
+                        ],
+                        "helpKey": "MGWPModelPropensityAttrEdit.html",
+                        "mode": 1,
+                        "userInterfaceUrl": "browser/htmlforms/platform/attribute/attributeeditform2.html.639186647743534291_bbcf.ashx"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession request",
+                "status": "INFO",
+                "detail": "4 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": null
+                }
+              },
+              {
+                "name": "Open: no duplicate service calls",
+                "status": "PASS",
+                "detail": "2 distinct service calls (+2 form HTML/module fetches)",
+                "data": {
+                  "dupes": [],
+                  "moduleFetches": 2
+                }
+              },
+              {
+                "name": "Row actions on the created \"PlannedGivingLikelihood\" row include \"Edit\"; it opens \"Edit a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Edit a model scores and ratings attribute\""
+              },
+              {
+                "name": "Custom JS in form HTML",
+                "status": "INFO",
+                "detail": "none — platform/attribute/attributeeditform2.html has no <script> tags",
+                "data": {
+                  "ui": "classic",
+                  "exists": false,
+                  "file": "platform/attribute/attributeeditform2.html",
+                  "files": [],
+                  "inlineBlocks": 0
+                }
+              },
+              {
+                "name": "Form fields (ordered)",
+                "status": "INFO",
+                "detail": "Value〔text〕 → Start date〔date〕 → End date〔date〕 → Comment〔textarea〕",
+                "data": {
+                  "controls": [
+                    {
+                      "label": "Value",
+                      "type": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Start date",
+                      "type": "date",
+                      "required": false
+                    },
+                    {
+                      "label": "End date",
+                      "type": "date",
+                      "required": false
+                    },
+                    {
+                      "label": "Comment",
+                      "type": "textarea",
+                      "required": false
+                    }
+                  ],
+                  "tabs": []
+                }
+              },
+              {
+                "name": "Edit form is pre-filled with the values saved by Add (round-trip)",
+                "status": "PASS",
+                "detail": "Value=\"CHKTEST umpov7\""
+              },
+              {
+                "name": "Edit: keyboard focus path",
+                "status": "INFO",
+                "detail": "Value → Start date → End date → Comment → [Save]",
+                "data": {
+                  "phase": "Edit",
+                  "path": [
+                    "Value",
+                    "Start date",
+                    "End date",
+                    "Comment",
+                    "[Save]"
+                  ]
+                }
+              },
+              {
+                "name": "Edit: A11y — dialog takes focus when it opens",
+                "status": "WARN",
+                "detail": "focus stayed on the page behind the dialog — 3 Tab press(es) needed to reach it",
+                "data": {
+                  "tabsToEnter": 3
+                }
+              },
+              {
+                "name": "Edit: A11y — focus stays inside the dialog while filling",
+                "status": "PASS",
+                "detail": "focus never left the dialog",
+                "data": {
+                  "focusLost": []
+                }
+              },
+              {
+                "name": "Edit: A11y — form completed and saved using only the keyboard",
+                "status": "PASS",
+                "detail": "1 field(s) entered by Tab/typing, Save activated with Enter"
+              },
+              {
+                "name": "Edit: A11y — Tab order follows the visual field order",
+                "status": "PASS",
+                "detail": "4 controls visited in visual order"
+              },
+              {
+                "name": "Edit: Save closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Edit save: service calls (in order)",
+                "status": "INFO",
+                "detail": "UIModelingService:updateField(200) → UIModelingService:confirmFormSession(200) → UIModelingService:closeFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → htmlform:wealthpoint/consolidatedwealthview/wealthsummarytab.html(200) → htmlform:wealthpoint/givingsummarytab.html(200) → htmlform:wealthpoint/affiliationssummarytab.html(200) → UIModelingService:createDataFormSession(200) → WebShellDataListService:GET(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Edit save",
+                  "calls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "stringvalue"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "confirmFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/wealthsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/givingsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/affiliationssummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage0"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage1"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage2"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage3"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Edit: save POST (confirmFormSession) → 200",
+                "status": "PASS",
+                "detail": "formSessionId=2e911c8c… request 4 bytes, response 127 bytes"
+              },
+              {
+                "name": "Edit save: request body",
+                "status": "INFO",
+                "detail": "null",
+                "data": {
+                  "phase": "Edit",
+                  "json": null
+                }
+              },
+              {
+                "name": "Edit save: response body",
+                "status": "INFO",
+                "detail": "{\"formUpdateResult\":{\"modelUpdateResults\":[]},\"id\":\"0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72\"}",
+                "data": {
+                  "phase": "Edit",
+                  "json": {
+                    "formUpdateResult": {
+                      "modelUpdateResults": []
+                    },
+                    "id": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+                  }
+                }
+              },
+              {
+                "name": "Edit: post-save — section data list refreshed",
+                "status": "PASS",
+                "detail": "WebShellDataListService reload HTTP 200"
+              },
+              {
+                "name": "Edit: row with \"CHKTEST umpov7 edited\" appears; row count = 1",
+                "status": "PASS",
+                "detail": "row: \"PlannedGivingLikelihood CHKTEST umpov7 edited 10/30/2026 Custom\""
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Edit: open form + inventory + pre-fill check 4.6 s · Edit: keyboard fill + save + verify row 9.7 s",
+                "data": {
+                  "phases": {
+                    "Edit: open form + inventory + pre-fill check": 4595,
+                    "Edit: keyboard fill + save + verify row": 9736
+                  }
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 79642
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        },
+        "new-ui": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017422,
+              "storyName": "Edit (deep)",
+              "componentType": "Action",
+              "componentId": "8e85fb8a-0845-4a67-b1b0-8d34d16f9ee3",
+              "ui": "new-ui",
+              "record": "Eric A. Adamson",
+              "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0"
+            },
+            "results": [
+              {
+                "name": "Open: service calls (in order)",
+                "status": "INFO",
+                "detail": "WebShellService:getPageDataListSectionAction(200) → UIModelingService:createDataFormSession(200) → module:browser_htmlforms_platform_attribute_attributeeditform2.html(200) → module:browser_htmlforms_platform_attribute_attributeeditform2.html(200) → module:browser_htmlforms_platform_attribute_attributeeditform2.html(200) → module:browser_htmlforms_platform_attribute_attributeeditform2.html(200)",
+                "data": {
+                  "phase": "Open",
+                  "calls": [
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "8e85fb8a-0845-4a67-b1b0-8d34d16f9ee3",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "06a16a9c-832a-4b9a-928e-96d355737cde",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeeditform2.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeeditform2.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeeditform2.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_platform_attribute_attributeeditform2.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Open: WebShell section-action call carries actionId=8e85fb8a… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 pageRecordId=389b82ec-c3e6-47b3-829e-11358a842137 sectionId=72c19d9c… tabId=1d27a18e…"
+              },
+              {
+                "name": "Open: UIModel createDataFormSession carries dataFormInstanceId=06a16a9c… → 200",
+                "status": "PASS",
+                "detail": "contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137 recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+              },
+              {
+                "name": "Open: record ids — action call vs form session",
+                "status": "PASS",
+                "detail": "both use contextRecordId=389b82ec-c3e6-47b3-829e-11358a842137",
+                "data": {
+                  "actionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "sessionContext": "389b82ec-c3e6-47b3-829e-11358a842137",
+                  "pageRecord": "389b82ec-c3e6-47b3-829e-11358a842137"
+                }
+              },
+              {
+                "name": "Open: action-metadata response",
+                "status": "INFO",
+                "detail": "289 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "contextRecordId": "389b82ec-c3e6-47b3-829e-11358a842137",
+                    "dataFormInstanceId": "06a16a9c-832a-4b9a-928e-96d355737cde",
+                    "helpKey": "MGWPModelPropensityAttrEdit.html",
+                    "postActionEvent": {
+                      "refreshPage": true
+                    },
+                    "recordId": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession response",
+                "status": "INFO",
+                "detail": "2740 bytes",
+                "data": {
+                  "phase": "Open",
+                  "json": {
+                    "formComponent": {
+                      "model": {
+                        "culture": "en-US",
+                        "dialogActions": [
+                          {
+                            "actionType": 0,
+                            "enabled": true,
+                            "visible": true
+                          },
+                          {
+                            "actionType": 2,
+                            "enabled": true,
+                            "visible": true
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "caption": "Header",
+                            "fieldType": 13,
+                            "name": "FORMHEADER",
+                            "value": "Edit a model scores and ratings attribute"
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "HEADERCAPTION",
+                            "value": "Model scores and ratings",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Category",
+                            "fieldType": 13,
+                            "name": "ATTRIBUTECATEGORYDESCRIPTION",
+                            "value": "PlannedGivingLikelihood"
+                          },
+                          {
+                            "fieldType": 6,
+                            "name": "ATTRIBUTECATEGORYID",
+                            "value": "0d17999f-e6cb-4aef-8abd-9e51048ec90f",
+                            "visible": false
+                          },
+                          {
+                            "fieldType": 8,
+                            "name": "DATATYPECODE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "maxLength": 250,
+                            "name": "STRINGVALUE",
+                            "required": true,
+                            "value": "CHKTEST {ts}"
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 8,
+                            "name": "NUMBERVALUE",
+                            "value": "0",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 10,
+                            "name": "MONEYVALUE",
+                            "value": "$0.00",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 2,
+                            "name": "DATEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "dataSource": [
+                              {
+                                "lbl": "",
+                                "val": ""
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "No",
+                                "val": 0
+                              },
+                              {
+                                "enabled": true,
+                                "lbl": "Yes",
+                                "val": 1
+                              }
+                            ],
+                            "enableTypeAhead": true,
+                            "fieldType": 19,
+                            "name": "BOOLEANVALUE",
+                            "value": 0,
+                            "visible": false
+                          },
+                          {
+                            "allowAdd": true,
+                            "allowDelete": true,
+                            "allowUpdate": true,
+                            "caption": "Value",
+                            "fieldType": 20,
+                            "name": "CODETABLEVALUE",
+                            "visible": false
+                          },
+                          {
+                            "allowMonthDayOnFuzzyDate": false,
+                            "caption": "Value",
+                            "fieldType": 5,
+                            "name": "FUZZYDATEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "enableQuickFind": true,
+                            "fieldType": 23,
+                            "name": "CONSTITUENTIDVALUE",
+                            "searchListId": "23c5c603-d7d8-4106-aecc-65392b563887",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 7,
+                            "name": "HOURMINUTEVALUE",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Value",
+                            "fieldType": 13,
+                            "name": "MEMOVALUE",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Comment",
+                            "fieldType": 13,
+                            "maxLength": 255,
+                            "name": "COMMENT",
+                            "value": ""
+                          },
+                          {
+                            "fieldType": 6,
+                            "name": "CONSTITUENTSEARCHLISTCATALOGID",
+                            "visible": false
+                          },
+                          {
+                            "fieldType": 13,
+                            "name": "CODETABLENAME",
+                            "value": "",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Start date",
+                            "fieldType": 2,
+                            "name": "STARTDATE"
+                          },
+                          {
+                            "caption": "End date",
+                            "fieldType": 2,
+                            "name": "ENDDATE"
+                          },
+                          {
+                            "caption": "Currency",
+                            "enableTypeAhead": true,
+                            "enableTypeAheadFilter": true,
+                            "fieldType": 21,
+                            "hasLabel": true,
+                            "name": "CURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Transaction currency",
+                            "fieldType": 6,
+                            "name": "TRANSACTIONCURRENCYID",
+                            "visible": false
+                          },
+                          {
+                            "caption": "Base currency",
+                            "fieldType": 6,
+                            "name": "BASECURRENCYID",
+                            "visible": false
+                          }
+                        ],
+                        "helpKey": "MGWPModelPropensityAttrEdit.html",
+                        "mode": 1,
+                        "userInterfaceUrl": "browser/htmlforms/platform/attribute/attributeeditform2.html.639186647743534291_bbcf.ashx"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Open: createDataFormSession request",
+                "status": "INFO",
+                "detail": "empty body",
+                "data": {
+                  "phase": "Open"
+                }
+              },
+              {
+                "name": "Open: no duplicate service calls",
+                "status": "PASS",
+                "detail": "2 distinct service calls (+4 form HTML/module fetches)",
+                "data": {
+                  "dupes": [],
+                  "moduleFetches": 4
+                }
+              },
+              {
+                "name": "Row actions on the created \"PlannedGivingLikelihood\" row include \"Edit\"; it opens \"Edit a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Edit a model scores and ratings attribute\""
+              },
+              {
+                "name": "Custom JS in form HTML",
+                "status": "INFO",
+                "detail": "new UI: form implemented as remote module browser_htmlforms_platform_attribute_attributeeditform2.html — custom-JS scan applies to classic; parity judged in the comparison",
+                "data": {
+                  "ui": "new-ui",
+                  "modules": [
+                    "browser_htmlforms_platform_attribute_attributeeditform2.html"
+                  ]
+                }
+              },
+              {
+                "name": "Form fields (ordered)",
+                "status": "INFO",
+                "detail": "Value*〔text〕 → Start date〔text〕 → End date〔text〕 → Comment〔textarea〕",
+                "data": {
+                  "controls": [
+                    {
+                      "label": "Value",
+                      "type": "text",
+                      "required": true
+                    },
+                    {
+                      "label": "Start date",
+                      "type": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "End date",
+                      "type": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Comment",
+                      "type": "textarea",
+                      "required": false
+                    }
+                  ],
+                  "tabs": []
+                }
+              },
+              {
+                "name": "Edit form is pre-filled with the values saved by Add (round-trip)",
+                "status": "PASS",
+                "detail": "Value=\"CHKTEST umrhn4\""
+              },
+              {
+                "name": "Edit: keyboard focus path",
+                "status": "INFO",
+                "detail": "Value → Start date → [Open calendar for Start date] → End date → [Open calendar for End date] → Comment → Value → Start date → [Open calendar for Start date] → End date → [Open calendar for End date] → Comment → [Save]",
+                "data": {
+                  "phase": "Edit",
+                  "path": [
+                    "Value",
+                    "Start date",
+                    "[Open calendar for Start date]",
+                    "End date",
+                    "[Open calendar for End date]",
+                    "Comment",
+                    "Value",
+                    "Start date",
+                    "[Open calendar for Start date]",
+                    "End date",
+                    "[Open calendar for End date]",
+                    "Comment",
+                    "[Save]"
+                  ]
+                }
+              },
+              {
+                "name": "Edit: A11y — dialog takes focus when it opens",
+                "status": "PASS",
+                "detail": "focus was inside the dialog on open",
+                "data": {
+                  "tabsToEnter": 0
+                }
+              },
+              {
+                "name": "Edit: A11y — focus stays inside the dialog while filling",
+                "status": "PASS",
+                "detail": "focus never left the dialog",
+                "data": {
+                  "focusLost": []
+                }
+              },
+              {
+                "name": "Edit: A11y — form completed and saved using only the keyboard",
+                "status": "PASS",
+                "detail": "1 field(s) entered by Tab/typing, Save activated with Enter"
+              },
+              {
+                "name": "Edit: A11y — Tab order follows the visual field order",
+                "status": "PASS",
+                "detail": "4 controls visited in visual order"
+              },
+              {
+                "name": "Edit: Save closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Edit save: service calls (in order)",
+                "status": "INFO",
+                "detail": "UIModelingService:updateField(200) → UIModelingService:confirmFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → module:A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE(200) → UIModelingService:closeFormSession(200) → WebShellService:getPageTab(200) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png(404) → module:browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png(404) → module:browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png(404) → module:browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png(404) → UIModelingService:createDataFormSession(200) → UIModelingService:createDataFormSession(200) → module:d7a0cadb-7648-4a19-90e8-ce85b4d5677a(404) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → UIModelingService:GetFieldImage(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → WebShellService:evaluateDataFormSectionActions(200) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png(404) → WebShellDataListService:GET(200)",
+                "data": {
+                  "phase": "Edit save",
+                  "calls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "updateField",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "stringvalue"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "confirmFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageTab",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "f9e3a1ae-6ffd-4d13-bcd9-5d9e815e5d62",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "GetFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "picture"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Edit: save POST (confirmFormSession) → 200",
+                "status": "PASS",
+                "detail": "formSessionId=ec4542b8… request 0 bytes, response 127 bytes"
+              },
+              {
+                "name": "Edit save: request body",
+                "status": "INFO",
+                "detail": "(empty)",
+                "data": {
+                  "phase": "Edit"
+                }
+              },
+              {
+                "name": "Edit save: response body",
+                "status": "INFO",
+                "detail": "{\"formUpdateResult\":{\"modelUpdateResults\":[]},\"id\":\"0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836\"}",
+                "data": {
+                  "phase": "Edit",
+                  "json": {
+                    "formUpdateResult": {
+                      "modelUpdateResults": []
+                    },
+                    "id": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+                  }
+                }
+              },
+              {
+                "name": "Edit: post-save — section data list refreshed",
+                "status": "PASS",
+                "detail": "WebShellDataListService reload HTTP 200"
+              },
+              {
+                "name": "Edit: row with \"CHKTEST umrhn4 edited\" appears; row count = 1",
+                "status": "PASS",
+                "detail": "row: \"PlannedGivingLikelihood CHKTEST umrhn4 edited 10/30/2026 Custom\""
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Edit: open form + inventory + pre-fill check 6.9 s · Edit: keyboard fill + save + verify row 18.7 s",
+                "data": {
+                  "phases": {
+                    "Edit: open form + inventory + pre-fill check": 6925,
+                    "Edit: keyboard fill + save + verify row": 18698
+                  }
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 93161
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        }
+      }
+    },
+    {
+      "storyId": 4017423,
+      "storyName": "Delete (deep)",
+      "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+      "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+      "componentType": "Action",
+      "componentId": "6eecafa3-428c-4ddc-804a-93f3ecfe74ec",
+      "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0",
+      "byUi": {
+        "classic": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017423,
+              "storyName": "Delete (deep)",
+              "componentType": "Action",
+              "componentId": "6eecafa3-428c-4ddc-804a-93f3ecfe74ec",
+              "ui": "classic",
+              "record": "Eric A. Adamson",
+              "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0"
+            },
+            "results": [
+              {
+                "name": "Row actions include \"Delete\"; prompt \"Are you sure you want to delete this model scores and ratings attribute?\" appears",
+                "status": "PASS",
+                "detail": "buttons: Yes / No; focused: No"
+              },
+              {
+                "name": "Delete: service calls (in order)",
+                "status": "INFO",
+                "detail": "UIModelingService:createDataFormSession(200) → WebShellService:evaluateDataListSectionActions(200) → htmlform:prospectresearch/modelingandpropensity/modelscoresandratingsdetailviewform.html(200) → WebShellService:getPageDataListSectionAction(200) → WebShellService:recordOperationPerform(200) → UIModelingService:closeFormSession(200) → UIModelingService:closeFormSession(200) → WebShellService:getPage(200) → htmlform:wealthpoint/consolidatedwealthview/wealthsummarytab.html(200) → htmlform:wealthpoint/givingsummarytab.html(200) → htmlform:wealthpoint/affiliationssummarytab.html(200) → UIModelingService:createDataFormSession(200) → WebShellDataListService:GET(200) → htmlform:wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → UIModelingService:getFieldImage(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Delete",
+                  "calls": [
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "f112c1dd-beea-477d-9d40-d849947aa1c9",
+                        "recordid": "00000000-0000-0000-0000-0000000000000d17999f-e6cb-4aef-8abd-9e51048ec90f4c519aaf-709c-4552-9e31-a48e04170f72"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataListSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "prospectresearch/modelingandpropensity/modelscoresandratingsdetailviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "6eecafa3-428c-4ddc-804a-93f3ecfe74ec",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "recordOperationPerform",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "recordoperationid": "01791462-7b5f-4a4c-8c19-d818d129dd3a",
+                        "recordid": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/wealthsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/givingsummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/affiliationssummarytab.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "htmlform",
+                      "action": "wealthpoint/consolidatedwealthview/prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage0"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage1"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage2"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "getFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "socialmediaaccountimage3"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Delete: record operation executed → 200",
+                "status": "PASS",
+                "detail": "recordOperationPerform recordOperationId=01791462-7b5f-4a4c-8c19-d818d129dd3a recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_4c519aaf-709c-4552-9e31-a48e04170f72"
+              },
+              {
+                "name": "Delete: record operation id matches the spec (01791462…)",
+                "status": "PASS",
+                "detail": "recordOperationPerform=01791462-7b5f-4a4c-8c19-d818d129dd3a"
+              },
+              {
+                "name": "Delete: perform request",
+                "status": "INFO",
+                "detail": "4 bytes",
+                "data": {
+                  "phase": "Delete",
+                  "json": null
+                }
+              },
+              {
+                "name": "Delete: perform response",
+                "status": "INFO",
+                "detail": "2 bytes",
+                "data": {
+                  "phase": "Delete",
+                  "json": {}
+                }
+              },
+              {
+                "name": "Delete: \"CHKTEST umpov7 edited\" row is gone",
+                "status": "PASS"
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Delete: prompt + confirm + verify row gone 9.1 s",
+                "data": {
+                  "phases": {
+                    "Delete: prompt + confirm + verify row gone": 9114
+                  }
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 79644
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        },
+        "new-ui": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017423,
+              "storyName": "Delete (deep)",
+              "componentType": "Action",
+              "componentId": "6eecafa3-428c-4ddc-804a-93f3ecfe74ec",
+              "ui": "new-ui",
+              "record": "Eric A. Adamson",
+              "condition": "=(Fields!ATTRIBUTEKEY).Length() > 0"
+            },
+            "results": [
+              {
+                "name": "Row actions include \"Delete\"; prompt \"Are you sure you want to delete this model scores and ratings attribute?\" appears",
+                "status": "PASS",
+                "detail": "buttons: Delete / No; focused: Delete"
+              },
+              {
+                "name": "Delete: service calls (in order)",
+                "status": "INFO",
+                "detail": "WebShellService:evaluateDataListSectionActions(200) → WebShellService:getPageDataListSectionAction(200) → WebShellService:recordOperationPerform(200) → WebShellService:getPage(200) → module:A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE(200) → UIModelingService:closeFormSession(200) → WebShellService:getPageTab(200) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png(404) → module:browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png(404) → module:browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png(404) → module:browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png(404) → module:browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png(404) → module:browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png(404) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png(404) → UIModelingService:createDataFormSession(200) → UIModelingService:createDataFormSession(200) → module:d7a0cadb-7648-4a19-90e8-ce85b4d5677a(404) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → UIModelingService:GetFieldImage(200) → module:browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png(404) → WebShellDataListService:GET(200) → module:browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html(200) → WebShellService:evaluateDataFormSectionActions(200)",
+                "data": {
+                  "phase": "Delete",
+                  "calls": [
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataListSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageDataListSectionAction",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "actionid": "6eecafa3-428c-4ddc-804a-93f3ecfe74ec",
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "recordOperationPerform",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "recordoperationid": "01791462-7b5f-4a4c-8c19-d818d129dd3a",
+                        "recordid": "0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+                      }
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "A6C2FFFB_2DF0_44C9_8238_2AE74443F1DE",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "closeFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "getPageTab",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "f9e3a1ae-6ffd-4d13-bcd9-5d9e815e5d62",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_individual.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_eventmanagement_catalog_--small_fa-events.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_fundraising_catalog_--small_fa-revenue.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_marketing_catalog_--small_fa-mailings.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_interactions.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_survey_catalog_--small_survey-32.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_constituent_catalog_--small_doc-summary.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_dashboard.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_print.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "createDataFormSession",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "dataforminstanceid": "c57f4a42-8757-4f3c-bddf-4d321fb2ec25",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "UIModelingService",
+                      "action": "GetFieldImage",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "fieldid": "picture"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_catalogimages_blackbaud_appfx_browser_imagelibrary_--small_newitem.png",
+                      "method": "GET",
+                      "status": 404,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellDataListService",
+                      "action": "",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "tabid": "1d27a18e-546f-408b-a8d7-8a45312cc5c2",
+                        "sectionid": "72c19d9c-cd3d-46e7-bdb1-4740cb81d937",
+                        "datalistid": "d7a0cadb-7648-4a19-90e8-ce85b4d5677a",
+                        "pagerecordid": "389b82ec-c3e6-47b3-829e-11358a842137",
+                        "recordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    },
+                    {
+                      "service": "remote-module",
+                      "action": "browser_htmlforms_wealthpoint_consolidatedwealthview_prospectsideprofileviewform.html",
+                      "method": "GET",
+                      "status": 200,
+                      "ids": {}
+                    },
+                    {
+                      "service": "WebShellService",
+                      "action": "evaluateDataFormSectionActions",
+                      "method": "POST",
+                      "status": 200,
+                      "ids": {
+                        "pageid": "a6c2fffb-2df0-44c9-8238-2ae74443f1de",
+                        "sectionid": "1a13f813-3f1f-40f2-b677-d15514ff4a35",
+                        "contextrecordid": "389b82ec-c3e6-47b3-829e-11358a842137"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Delete: record operation executed → 200",
+                "status": "PASS",
+                "detail": "recordOperationPerform recordOperationId=01791462-7b5f-4a4c-8c19-d818d129dd3a recordId=0d17999f-e6cb-4aef-8abd-9e51048ec90f_e0e00143-62f6-46e4-9273-4927ae598836"
+              },
+              {
+                "name": "Delete: record operation id matches the spec (01791462…)",
+                "status": "PASS",
+                "detail": "recordOperationPerform=01791462-7b5f-4a4c-8c19-d818d129dd3a"
+              },
+              {
+                "name": "Delete: perform request",
+                "status": "INFO",
+                "detail": "2 bytes",
+                "data": {
+                  "phase": "Delete",
+                  "json": {}
+                }
+              },
+              {
+                "name": "Delete: perform response",
+                "status": "INFO",
+                "detail": "2 bytes",
+                "data": {
+                  "phase": "Delete",
+                  "json": {}
+                }
+              },
+              {
+                "name": "Delete: \"CHKTEST umrhn4 edited\" row is gone",
+                "status": "PASS"
+              },
+              {
+                "name": "Timing (wall clock per phase)",
+                "status": "INFO",
+                "detail": "Delete: prompt + confirm + verify row gone 8.3 s",
+                "data": {
+                  "phases": {
+                    "Delete: prompt + confirm + verify row gone": 8343
+                  }
+                }
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 93163
+          },
+          "record": "Eric A. Adamson",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        }
+      }
+    }
+  ]
+}

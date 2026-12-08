@@ -1,0 +1,75 @@
+{
+  "_comment": [
+    "Verdict policy for readiness-verdict (CONTRACT.md 'verdict.json' rules). Read by src/verify.ts.",
+    "allow: cross-UI DIFF aspects (compare.ts aspect names, e.g. 'Control types (common fields)') that do NOT block a VERIFIED verdict; they are reported as warnings and still appear in the comment. Matched case-insensitively; a trailing * is a prefix wildcard ('Timing — *'). Empty = every DIFF blocks.",
+    "allowIdKeys: ids that may differ between the UIs on '<phase>: <action> ids' rows and request/response payload rows, e.g. 'contextrecordid'. A row is allowed only when EVERY differing key/path is listed here; actionId / dataFormInstanceId etc. still have to match the spec in both UIs (rule 4).",
+    "allowFieldLabelChanges: accepted relabellings — a \"Field set\" DIFF whose classic-only / new-UI-only lists are exactly one of these pairs does not block. Each entry is a decision someone took after looking at both forms; add the form and date in note.",
+    "blockingDiffAspects: 'all' (default) or a list of aspect patterns (same syntax); a DIFF blocks only when it matches this list and is not in allow.",
+    "Decided by Akshat on 2026-11-03: field ORDER, required markers (classic hides them once a value exists), control types (SKY date picker is a text box) and the set of service calls do not matter; the SET of fields must be the same ('Field set' / 'Field count' stay blocking); the contextrecordid difference on the SKY UX Edit action is parked, not accepted (allowIdKeys). Also 2026-11-03: WHERE and HOW validation happens (server vs browser, which fields get flagged, message wording) does not matter as long as the bad save is refused in both UIs; the refused-save checks themselves still FAIL when a bad save is accepted.",
+    "Not configurable: '<phase>: field update payloads' rows must exist and MATCH for add/edit stories (rule 6); classic host must be localhost and skyDevMode true (rule 7); both form-open screenshots must exist (rule 8); FAIL rows, non-PASS outcomes and vacuous PASS rows always block (rules 1-5).",
+    "Verdict precedence when several rules fire: ENV_MISMATCH > FAILED > NOT_VERIFIED. All blockers are listed regardless."
+  ],
+  "allow": [
+    "Field order (common fields)",
+    "Required markers",
+    "Control types (common fields)",
+    "Open: service calls",
+    "Add save: service calls",
+    "Edit save: service calls",
+    "Delete: service calls",
+    "Open: repeated calls",
+    "Add save: repeated calls",
+    "Edit save: repeated calls",
+    "Delete: repeated calls",
+    "Empty save: where validation runs",
+    "Empty save: flagged fields",
+    "Empty save: message wording",
+    "Invalid-value save: where validation runs",
+    "Invalid-value save: flagged fields",
+    "Invalid-value save: message wording",
+    "Section load: service calls",
+    "Section load: repeated calls",
+    "Tab load: service calls",
+    "Tab load: repeated calls",
+    "Invoke: service calls",
+    "Invoke: repeated calls"
+  ],
+  "allowIdKeys": [
+    "contextrecordid"
+  ],
+  "blockingDiffAspects": "all",
+  "allowFieldLabelChanges": [
+    {
+      "classic": [
+        "Amount range"
+      ],
+      "newUi": [
+        "Amount low range",
+        "Amount high range"
+      ],
+      "note": "Philanthropic gift add/edit (feature 3614717) — same inputs under different names; accepted by Akshat Dalmia on 2026-11-05 while verifying story 4017487"
+    }
+  ],
+  "acceptedHiddenActions": [
+    {
+      "story": 4017394,
+      "note": "hidden in both UIs for every local record; accepted by LakshmiSupriya.Yarra on 2026-12-08"
+    },
+    {
+      "story": 4017395,
+      "note": "hidden in both UIs for every local record; accepted by LakshmiSupriya.Yarra on 2026-12-08"
+    },
+    {
+      "story": 4017396,
+      "note": "hidden in both UIs for every local record; accepted by LakshmiSupriya.Yarra on 2026-12-08"
+    },
+    {
+      "story": 4017397,
+      "note": "hidden in both UIs for every local record; accepted by LakshmiSupriya.Yarra on 2026-12-08"
+    },
+    {
+      "story": 4017404,
+      "note": "hidden in both UIs for every local record; accepted by LakshmiSupriya.Yarra on 2026-12-08"
+    }
+  ]
+}

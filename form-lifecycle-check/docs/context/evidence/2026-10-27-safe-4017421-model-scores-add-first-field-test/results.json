@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-10-27T11:20:12.464Z",
+  "startedAt": "2026-10-27T11:19:33.684Z",
+  "stories": [
+    {
+      "storyId": 4017421,
+      "storyName": "Add",
+      "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+      "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+      "componentType": "Action",
+      "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+      "byUi": {
+        "classic": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017421,
+              "storyName": "Add",
+              "componentType": "Action",
+              "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+              "ui": "classic",
+              "record": "Eric A. Adamson (constituent)"
+            },
+            "results": [
+              {
+                "name": "Page \"Wealth and Ratings Page\" loads for record",
+                "status": "PASS",
+                "detail": "title=\"Eric A. Adamson - Wealth and Ratings - Model Scores - Blackbaud CRM\""
+              },
+              {
+                "name": "Tab under test is selected",
+                "status": "PASS",
+                "detail": "tab=\"Model Scores\""
+              },
+              {
+                "name": "Section \"Model scores and ratings\" renders",
+                "status": "PASS",
+                "detail": "heading=\"Model scores and ratings\""
+              },
+              {
+                "name": "Section header shows \"Add\" button",
+                "status": "PASS"
+              },
+              {
+                "name": "\"Add\" opens a form dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Dialog title is \"Add a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Add a model scores and ratings attribute\""
+              },
+              {
+                "name": "Form renders ≥ 1 field(s)",
+                "status": "PASS",
+                "detail": "5 visible controls"
+              },
+              {
+                "name": "Rendered field labels",
+                "status": "INFO",
+                "detail": "Category, Value, Start date, End date, Comment"
+              },
+              {
+                "name": "A11y: focus moves into the dialog on open",
+                "status": "PASS",
+                "detail": "first control focused: \"Category:\""
+              },
+              {
+                "name": "Network: section action actionId=5faff0ee… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction HTTP 200"
+              },
+              {
+                "name": "Network: createDataFormSession dataFormInstanceId=77e2beb6… → 200",
+                "status": "PASS",
+                "detail": "createDataFormSession HTTP 200"
+              },
+              {
+                "name": "A11y: Escape closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Cancel closes the dialog without saving",
+                "status": "N/A",
+                "detail": "already closed via Escape"
+              },
+              {
+                "name": "Page intact after flow (section still rendered)",
+                "status": "PASS"
+              },
+              {
+                "name": "No new console errors during the flow",
+                "status": "PASS",
+                "detail": "none"
+              },
+              {
+                "name": "SAFETY: no data-form save issued",
+                "status": "PASS",
+                "detail": "no save/submit call on any CRM service"
+              },
+              {
+                "name": "SAFETY: no record operation performed",
+                "status": "PASS",
+                "detail": "no perform/execute/delete call on any CRM service"
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 21155
+          },
+          "record": "Eric A. Adamson (constituent)",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        },
+        "new-ui": {
+          "payload": {
+            "meta": {
+              "feature": "wealth-and-ratings-page-model-scores-and-ratings",
+              "featureTitle": "Wealth and Ratings Page — Model scores and ratings actions",
+              "storyId": 4017421,
+              "storyName": "Add",
+              "componentType": "Action",
+              "componentId": "5faff0ee-25af-426d-9367-72872d7438ca",
+              "ui": "new-ui",
+              "record": "Eric A. Adamson (constituent)"
+            },
+            "results": [
+              {
+                "name": "Page \"Wealth and Ratings Page\" loads for record",
+                "status": "PASS",
+                "detail": "title=\"Eric A. Adamson - Wealth and Ratings - Blackbaud CRM\""
+              },
+              {
+                "name": "Tab under test is selected",
+                "status": "PASS",
+                "detail": "tab=\"Model Scores\""
+              },
+              {
+                "name": "Section \"Model scores and ratings\" renders",
+                "status": "PASS",
+                "detail": "heading=\"Model scores and ratings (0)\""
+              },
+              {
+                "name": "Section header shows \"Add\" button",
+                "status": "PASS"
+              },
+              {
+                "name": "\"Add\" opens a form dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Dialog title is \"Add a model scores and ratings attribute\"",
+                "status": "PASS",
+                "detail": "observed \"Add a model scores and ratings attribute\""
+              },
+              {
+                "name": "Form renders ≥ 1 field(s)",
+                "status": "PASS",
+                "detail": "5 visible controls"
+              },
+              {
+                "name": "Rendered field labels",
+                "status": "INFO",
+                "detail": "Category, Value, Start date, End date, Comment"
+              },
+              {
+                "name": "A11y: focus moves into the dialog on open",
+                "status": "PASS",
+                "detail": "div focused: \"Add a model scores and ratings attributeShow help content fo\""
+              },
+              {
+                "name": "Network: section action actionId=5faff0ee… → 200",
+                "status": "PASS",
+                "detail": "getPageDataListSectionAction HTTP 200"
+              },
+              {
+                "name": "Network: createDataFormSession dataFormInstanceId=77e2beb6… → 200",
+                "status": "PASS",
+                "detail": "createDataFormSession HTTP 200"
+              },
+              {
+                "name": "A11y: Escape closes the dialog",
+                "status": "PASS"
+              },
+              {
+                "name": "Cancel closes the dialog without saving",
+                "status": "N/A",
+                "detail": "already closed via Escape"
+              },
+              {
+                "name": "Page intact after flow (section still rendered)",
+                "status": "PASS"
+              },
+              {
+                "name": "No new console errors during the flow",
+                "status": "PASS",
+                "detail": "none"
+              },
+              {
+                "name": "SAFETY: no data-form save issued",
+                "status": "PASS",
+                "detail": "no save/submit call on any CRM service"
+              },
+              {
+                "name": "SAFETY: no record operation performed",
+                "status": "PASS",
+                "detail": "no perform/execute/delete call on any CRM service"
+              }
+            ],
+            "outcome": "PASS",
+            "durationMs": 30093
+          },
+          "record": "Eric A. Adamson (constituent)",
+          "retries": 0,
+          "status": "passed",
+          "outcome": "PASS"
+        }
+      }
+    }
+  ]
+}

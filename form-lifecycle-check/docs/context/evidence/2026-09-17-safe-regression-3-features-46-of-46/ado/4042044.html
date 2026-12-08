@@ -1,0 +1,28 @@
+<div><b>✅ Checklist Testing — Action — Edit email address — OUTCOME: PASS</b></div>
+<div><b>Test Environment:</b> crm5740ux UAT (classic webshell) + app.blackbaud.com new UI · tested 2026-09-17 via crm-checklist-tests (Playwright, ADO 4106182)</div>
+<div><b>Component ID:</b> 3f762089-b139-4630-8469-8c3c7eddd5af</div>
+<div><b>Condition:</b> =Fields!CONTACTTYPECODE = 1 (Email rows only)</div>
+<div><b>Test Records:</b></div><ul><li><b>Classic UI:</b> Relationship: Eric A. Adamson ↔ Anne Adamson (constituent 389b82ec…, 4 addresses / 1 email / 12 phones)</li><li><b>New UI:</b> Relationship: Eric A. Adamson ↔ Anne Adamson (constituent 389b82ec…, 4 addresses / 1 email / 12 phones)</li></ul>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Test Case</th><th>Classic UI</th><th>New UI</th></tr>
+<tr><td>Page &quot;Update contact information&quot; loads for record</td><td>✅ PASS<br/><small>title=&quot;Update contact information - Eric A. Adamson - Blackbaud CRM&quot;</small></td><td>✅ PASS<br/><small>title=&quot;Update contact information - Blackbaud CRM&quot;</small></td></tr>
+<tr><td>Tab under test is selected</td><td>✅ PASS<br/><small>tab=&quot;Eric A. Adamson&quot;</small></td><td>✅ PASS<br/><small>tab=&quot;Eric A. Adamson&quot;</small></td></tr>
+<tr><td>Section &quot;Contact information&quot; renders</td><td>✅ PASS<br/><small>heading=&quot;Contact information&quot;</small></td><td>✅ PASS<br/><small>heading=&quot;Contact information (17)&quot;</small></td></tr>
+<tr><td>Data list has a &quot;Email&quot; row</td><td>✅ PASS<br/><small>17 data rows; using first &quot;Email&quot; row</small></td><td>✅ PASS<br/><small>17 data rows; using first &quot;Email&quot; row</small></td></tr>
+<tr><td>Row actions for &quot;Email&quot; row include &quot;Edit&quot;</td><td>✅ PASS<br/><small>&quot;Edit&quot; available on &quot;Email&quot; row</small></td><td>✅ PASS<br/><small>&quot;Edit&quot; available on &quot;Email&quot; row</small></td></tr>
+<tr><td>&quot;Edit&quot; opens a form dialog</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Dialog title is &quot;Edit email address&quot;</td><td>✅ PASS<br/><small>observed &quot;Edit email address&quot;</small></td><td>✅ PASS<br/><small>observed &quot;Edit email address&quot;</small></td></tr>
+<tr><td>Form renders ≥ 3 field(s)</td><td>✅ PASS<br/><small>10 visible controls</small></td><td>✅ PASS<br/><small>10 visible controls</small></td></tr>
+<tr><td>Expected field labels present (classic ↔ new UI parity subset)</td><td>✅ PASS<br/><small>all present: Type, Email address</small></td><td>✅ PASS<br/><small>all present: Type, Email address</small></td></tr>
+<tr><td>Rendered field labels</td><td>ℹ️ INFO<br/><small>Type, Email address, Start date, End date, Set as primary email address, Do not send email to this address, Reason, This email is confidential, Information source, Comments</small></td><td>ℹ️ INFO<br/><small>Type, Email address, Start date, End date, Set as primary email address, This email is confidential, Do not send email to this address, Reason, Information source, Comments</small></td></tr>
+<tr><td>A11y: focus moves into the dialog on open</td><td>✅ PASS<br/><small>first control focused: &quot;Email address:&quot;</small></td><td>✅ PASS<br/><small>div focused: &quot;Edit email addressShow help content for&quot;</small></td></tr>
+<tr><td>Network: section action actionId=3f762089… → 200</td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td><td>✅ PASS<br/><small>getPageDataListSectionAction HTTP 200</small></td></tr>
+<tr><td>Network: createDataFormSession dataFormInstanceId=14c40226… → 200</td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td><td>✅ PASS<br/><small>createDataFormSession HTTP 200</small></td></tr>
+<tr><td>A11y: Escape closes the dialog</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>Cancel closes the dialog without saving</td><td>🚫 N/A<br/><small>already closed via Escape</small></td><td>🚫 N/A<br/><small>already closed via Escape</small></td></tr>
+<tr><td>Page intact after flow (section still rendered)</td><td>✅ PASS</td><td>✅ PASS</td></tr>
+<tr><td>No new console errors during the flow</td><td>✅ PASS<br/><small>none</small></td><td>✅ PASS<br/><small>none</small></td></tr>
+<tr><td>SAFETY: no data-form save issued</td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td><td>✅ PASS<br/><small>no save/submit call on any CRM service</small></td></tr>
+<tr><td>SAFETY: no record operation performed</td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td><td>✅ PASS<br/><small>no perform/execute/delete call on any CRM service</small></td></tr>
+</table>
+<div><b>Evidence:</b> Playwright HTML report (playwright-report/) with network-call log and checklist attachments per test.</div>

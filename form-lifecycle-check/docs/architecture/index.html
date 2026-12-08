@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CRM Checklist Testing Framework — Architecture</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #e4e7eb; --bg: #f8fafc; --card: #ffffff;
+    --accent: #2b6cb0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #1a202c; color: #fff; padding: 28px 32px 22px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 650; letter-spacing: .2px; }
+  header p { margin: 0; color: #cbd5e0; max-width: 980px; }
+  header code { background: rgba(255,255,255,.12); padding: 1px 6px; border-radius: 4px; color: #fff; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  nav a { text-decoration: none; color: var(--accent); font-weight: 600; font-size: 13.5px; padding: 6px 10px; border: 1px solid #cfe0f5; border-radius: 999px; background: #f3f8fe; }
+  nav a:hover { background: #e3eefc; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 32px 60px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 18px; margin: 0 0 26px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  section.card h2 { margin: 0 0 4px; font-size: 19px; }
+  section.card h2 .num { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 7px; background: var(--accent); color: #fff; font-size: 13px; margin-right: 10px; vertical-align: 2px; }
+  section.card h3 { margin: 22px 0 6px; font-size: 16px; color: var(--accent); }
+  section.card h3:first-of-type { margin-top: 12px; }
+  details summary { cursor: pointer; margin-top: 18px; color: var(--accent); }
+  .lead { color: var(--muted); margin: 0 0 14px; }
+  .toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
+  .toolbar button { font: inherit; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; color: var(--muted); }
+  .toolbar button:hover { border-color: #a0aec0; color: var(--ink); }
+  .diagram { overflow-x: auto; padding: 6px 2px 2px; }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  .diagram .mermaid svg { max-width: 100%; height: auto; }
+  .diagram.actual .mermaid { display: block; }
+  .diagram.actual .mermaid svg { max-width: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
+  .legend .in::before { background: #e8f1fb; } .legend .gen::before { background: #fff1e0; } .legend .cfg::before { background: #e6f7ec; }
+  .legend .run::before { background: #f1e9fb; } .legend .sut::before { background: #f7fafc; border-style: dashed; } .legend .out::before { background: #fff8e1; }
+  .read { margin: 14px 0 0; padding: 12px 14px; background: #f7fafc; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .read b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 650; font-size: 13px; letter-spacing: .2px; }
+  td code, li code, p code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 10px 0 30px; }
+  .ok { color: #2f855a; font-weight: 600; } .warn { color: #b7791f; font-weight: 600; } .bad { color: #c53030; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM Checklist Testing Framework — Architecture</h1>
+  <p>Config-driven Playwright automation that verifies CRM page components (tab → section → action) in <b>both</b> the classic ExtJS webshell and the new SKY UX UI, the way a human tester would — and produces paste-ready evidence per ADO story.
+     Code: <code>form-lifecycle-check/</code> in the <code>crm-testing-framework</code> repo · ADO story <code>4106182</code> · Status 2026-10-26: type-clean, last regression 46/46 PASS (Sep 17).</p>
+</header>
+<nav>
+  <a href="#tour">0 · Start here</a>
+  <a href="#big">1 · Big picture</a>
+  <a href="#safe">2 · Safe mode — one action</a>
+  <a href="#deep">3 · Deep mode — form lifecycle</a>
+  <a href="#compare">4 · Cross-UI comparison</a>
+  <a href="#modes">5 · Safe vs Deep</a>
+  <a href="#code">6 · Code map</a>
+  <a href="#run">7 · Running it</a>
+</nav>
+<main>
+
+<!-- ───────────────────────── 0. GUIDED TOUR ───────────────────────── -->
+<section class="card" id="tour">
+  <h2><span class="num">0</span>Start here — the whole framework in plain words</h2>
+  <p class="lead">Technical, but assuming you have never written a browser test. Read this once, then the diagrams below will make sense.</p>
+
+  <h3>The problem it solves</h3>
+  <p>A CRM record page (say, a Constituent) is built from <b>tabs → sections → actions</b>: "Add address", "Edit phone number", "Delete email address", and so on — hundreds of them. Every one is being made available in the new SKY UX UI, and every one gets an ADO story that says, in effect, <i>"prove this action works in the new UI the same way it does in classic"</i>. A human tester does that by opening both UIs, clicking the action, comparing the dialog, pressing Save with nothing filled in, opening DevTools to compare the service calls, trying it with the keyboard… roughly 20–40 checks per action, twice (once per UI), for hundreds of actions. It is slow, repetitive, easy to get subtly wrong, and the evidence (screenshots pasted into ADO) is inconsistent.</p>
+
+  <h3>The idea in one sentence</h3>
+  <p><b>Write the human tester's checklist once as code, describe each form in a small "map", and let a robot-driven Chrome run the checklist against both UIs and write down the evidence.</b></p>
+
+  <h3>The analogy: a building inspector</h3>
+  <p>Imagine a robot building inspector. To inspect a house it needs three things: a <b>map</b> of the house (which page, which tab, which section, which action), a <b>checklist</b> of what to verify (the same for every house), and a <b>translator</b> for the language the house speaks (classic CRM is built with ExtJS, the new UI with SKY UX — same rooms, completely different door handles). It walks through, ticks every box, photographs everything, and writes a report you can hand to the client. A <b>map-maker</b> draws the maps for it automatically from the architect's blueprints (the Infinity spec XML) and the work order (the ADO story).</p>
+  <table>
+    <tr><th style="width:24%">Analogy</th><th style="width:30%">In the framework</th><th>What it really is</th></tr>
+    <tr><td>Map</td><td><code>FeatureConfig</code> — <code>src/config/features/*.ts</code></td><td>A TypeScript object: page id, test record id, tab, section, list of actions (+ optional lifecycle recipes). Data, not logic.</td></tr>
+    <tr><td>Checklist</td><td><code>tests/*.spec.ts</code></td><td>Playwright tests that read the config and perform the same steps for every form.</td></tr>
+    <tr><td>Translator</td><td><code>src/drivers/classic.ts</code> · <code>newui.ts</code></td><td>Two implementations of one <code>UiDriver</code> interface: "open tab", "find row", "open dialog", "read fields", "cancel".</td></tr>
+    <tr><td>Camera &amp; notebook</td><td><code>src/evidence/*</code> · <code>src/checklist.ts</code></td><td>Network recorder, console recorder, keyboard walker; a scorecard with one line per check.</td></tr>
+    <tr><td>Report writer</td><td><code>src/report/*</code></td><td>Turns scorecards into <code>summary.md</code>, paste-ready ADO HTML, and a classic-vs-new comparison.</td></tr>
+    <tr><td>Map-maker</td><td><code>src/tools/generate-config.ts</code> (+ <code>ado.ts</code>, <code>spec-index.ts</code>)</td><td>Reads the ADO story and the spec catalog, writes the config file.</td></tr>
+    <tr><td>Robot</td><td>Playwright + the installed Google Chrome</td><td>A library that remote-controls a real browser over the DevTools protocol.</td></tr>
+    <tr><td>The one button</td><td><code>Run-FormLifecycle.ps1</code></td><td>PowerShell script that runs the whole chain in order.</td></tr>
+  </table>
+
+  <h3>What actually happens when you press the button</h3>
+  <ol>
+    <li><b>Generate the map.</b> <code>ado.ts</code> calls the ADO REST API with your PAT, downloads the story's HTML description and pulls out the GUIDs of the tab, section and action. <code>spec-index.ts</code> walks the 15,190 spec XML files once (~6 s) and builds an index: GUID → which file, what kind (page / tab / section / action / data form / record operation), where it sits in the hierarchy. <code>generate-config.ts</code> joins the two: it decides which <i>page</i> the stories belong to (scoring candidate pages across the whole batch), works out each action's <i>placement</i> (Add menu / row context menu / section header), its <i>kind</i> (add-form / edit-form / delete-confirm), the <i>expected dialog title</i> (from the form's FormHeader), the <i>form id</i> that must appear in the service call, the <i>prompt text</i> for deletes, and the <i>row type</i> text (read from the data-list SQL) so it can find a matching row. It writes <code>features/&lt;feature&gt;.ts</code> and registers it. Expectations are therefore <b>read from the spec, never invented</b>.</li>
+    <li><b>Sign in once.</b> A tiny Playwright "auth" project opens both apps, uses the remembered <code>@blackbaud.me</code> account to complete SSO, and saves the cookies/local storage to <code>.auth/state.json</code>. Every later test starts already logged in — no credentials in code, no repeated sign-ins.</li>
+    <li><b>Run the checklist, twice.</b> Playwright runs the generic specs as two "projects": <code>classic</code> and <code>new-ui</code>. For every (story × UI) a fresh browser context is created and the <b>fixtures</b> wire up: the <code>driver</code> for that UI, the <code>net</code> recorder (listens to every request/response the page makes and, in safe mode, installs a <code>page.route()</code> that <i>aborts</i> any save/perform call before it leaves the browser), and the <code>con</code> console recorder. The spec then walks the steps on the diagrams below, calling only driver methods — it never touches a CSS selector itself. Each step records <code>PASS / FAIL / WARN / N/A / BLOCKED / INFO</code> <b>plus the value it observed</b> (the dialog title it saw, the field labels, the call ids) into a <code>Checklist</code>, which is attached to the test result as JSON.</li>
+    <li><b>Write the report.</b> A custom Playwright reporter collects every checklist JSON, groups them by story, lines classic up against new UI (<code>compare.ts</code>) and writes <code>summary.md</code>, <code>ado/&lt;story&gt;.html</code> and <code>results.json</code>. Playwright's own HTML report keeps the screenshots, <code>trace.zip</code> (a frame-by-frame recording you can scrub through) and <code>network-calls.txt</code>.</li>
+  </ol>
+
+  <h3>Each part, and why it is built that way</h3>
+  <table>
+    <tr><th style="width:20%">Part</th><th>What it does</th><th style="width:34%">Why this way</th></tr>
+    <tr><td><b>Playwright + real Chrome</b></td><td>Launches Chrome, opens pages, finds elements by role/text, clicks, types, waits for the UI to settle, intercepts network traffic, records traces.</td><td>It is the only mainstream tool that gives DOM control <i>and</i> a full network layer <i>and</i> trace recording in one. Real Chrome (not bundled Chromium) because the corporate network blocks the Chromium download.</td></tr>
+    <tr><td><b>Config (the map)</b></td><td>Everything that differs between forms: page, record, tab, section, actions, expectations, lifecycle sample values.</td><td>Data is cheap to generate, review and diff. If it differs between forms it belongs in config; if it is the same for every form it belongs in a spec. That rule keeps the test code at four files for hundreds of forms.</td></tr>
+    <tr><td><b>Specs (the checklist)</b></td><td>Generic steps: safe <code>tab</code> / <code>section</code> / <code>action</code>, deep <code>form-lifecycle</code>.</td><td>Written once, so a new check (e.g. "default focus must be on the safe button") immediately applies to every form ever tested.</td></tr>
+    <tr><td><b>Drivers (the translators)</b></td><td>All DOM knowledge. Classic: ExtJS classes like <code>.x-window</code>, <code>.x-grid3-row</code>, <code>bbui-*</code>. New UI: ARIA roles — <code>getByRole('dialog')</code>, <code>getByRole('tab')</code>.</td><td>When a UI changes its markup you fix one file, not hundreds of tests. Specs stay UI-agnostic, so the same checklist is literally the one that ran against classic — which is what "parity" means.</td></tr>
+    <tr><td><b>Network recorder</b></td><td>The DevTools Network tab, done by code: captures every <code>.ashx</code> call with action name, status and request/response bodies; classifies them (create / confirm / close form session, record-operation prompt / perform, data-list load).</td><td>Both UIs talk to the <i>same</i> backend services, so this is the one place where classic and new can be compared exactly — ids, payloads, extra or missing calls.</td></tr>
+    <tr><td><b>Write-blocker</b></td><td>In safe mode, <code>page.route()</code> aborts any request that looks like a save/perform/execute before it reaches the server.</td><td>Safety by construction: even if a selector picks the wrong button, nothing can change in the database.</td></tr>
+    <tr><td><b>Keyboard walker</b></td><td>Fills a dialog using only Tab / Shift+Tab / Space / Enter / typing, reading the accessible name of whatever has focus.</td><td>Proves the form is operable without a mouse and that every control has a name a screen reader can announce.</td></tr>
+    <tr><td><b>Checklist (the scorecard)</b></td><td>Records every check with its observed value; any FAIL ⇒ story FAILS; nothing exercised ⇒ BLOCKED.</td><td>There is never a bare "passed". Every tick carries the evidence that justifies it, and a precondition that was not met can never be mistaken for a pass.</td></tr>
+    <tr><td><b>Reporter + compare</b></td><td>Scorecards → human documents; classic vs new lined up per dimension (fields, validation, calls, ids, payloads, a11y).</td><td>The output a tester would have written by hand, generated identically every time; the ADO comment is ready to paste.</td></tr>
+    <tr><td><b>Generator (the map-maker)</b></td><td>ADO story + spec XML → config.</td><td>Hand-writing a map means copying GUIDs — slow and error-prone. The spec catalog is the source of truth for what a form <i>should</i> be, so expectations come from there.</td></tr>
+    <tr><td><b>Runner</b></td><td>PowerShell: generate → sign-in (headed fallback) → run → render → open.</td><td>A tester should type one command, not learn Playwright.</td></tr>
+  </table>
+
+  <h3>Two gears: safe and deep</h3>
+  <p><b>Safe</b> looks but never touches: open every dialog and prompt, inspect, cancel — with the write-blocker armed. It can run against any environment at any time with zero risk, which is why it is the default and why it is cheap enough to run on every batch (46 checks across 3 features in 5 minutes). <b>Deep</b> does what a careful human does on a form that matters: adds a row tagged with a per-run marker, proves the empty and invalid saves are rejected, fills it with the keyboard only, saves, verifies, edits, deletes, and then proves the record is exactly as it was. It only ever touches rows it created a moment earlier.</p>
+
+  <h3>Why this beats the alternatives</h3>
+  <table>
+    <tr><th style="width:28%">Alternative</th><th>Why it falls short here</th></tr>
+    <tr><td>Manual testing</td><td>Hours per batch, rigour drifts from tester to tester, evidence is whatever got pasted. The framework is minutes, identical every time, and evidence is automatic.</td></tr>
+    <tr><td>Recorded scripts (codegen / Selenium IDE)</td><td>One brittle script per form; every DOM change breaks every recording. Here DOM knowledge lives in two drivers and expectations come from the spec.</td></tr>
+    <tr><td>Unit / component tests in the SPA repo</td><td>Test the new UI alone against mocks. The acceptance criterion of a WL story is <i>parity with classic on the real backend</i> — only an end-to-end comparison can show that.</td></tr>
+    <tr><td>API-only tests</td><td>Fields, labels, focus order and keyboard operability are precisely what is being migrated; you have to look at the UI.</td></tr>
+    <tr><td>Hand-written Playwright tests per form</td><td>Hundreds of near-identical files to maintain. Config-driven means four specs serve every form.</td></tr>
+  </table>
+  <p class="read"><b>The five properties that make it work:</b> config-driven (data per form, logic once) · UI-agnostic core (one interface, two drivers) · spec-derived expectations (never invented) · evidence-first (no bare pass) · safety by construction (blocker, marker rows, integrity check).</p>
+
+  <h3>Honest limits</h3>
+  <ul>
+    <li>Drivers hold selectors — when either UI changes its markup, one driver file needs updating.</li>
+    <li>The generator's page/placement heuristics cover the common patterns; an unusual page may need a hint in the config.</li>
+    <li>Deep mode needs sample values per form (the generator writes a skeleton with TODOs).</li>
+    <li>Stored sessions expire; the runner re-signs in, falling back to a visible browser when SSO needs a human.</li>
+    <li>Browser/driver compatibility moves: on 2026-10-26 Chrome 156 began relaunching itself when started from an admin shell, which broke Playwright until <code>--do-not-de-elevate</code> was added to the launch args.</li>
+  </ul>
+
+  <details>
+    <summary><b>Glossary</b></summary>
+    <table>
+      <tr><td><b>Playwright</b></td><td>Microsoft's browser-automation library. Controls Chrome/Edge/Firefox/WebKit via their debugging protocols; includes a test runner, fixtures, reporters and the trace viewer.</td></tr>
+      <tr><td><b>Project</b></td><td>A Playwright run configuration. Here: <code>auth</code> (sign in), <code>classic</code>, <code>new-ui</code> — the last two run the same specs with a different <code>ui</code> option.</td></tr>
+      <tr><td><b>Fixture</b></td><td>Something set up before a test and torn down after it, injected by name: <code>page</code>, <code>driver</code>, <code>net</code>, <code>con</code>.</td></tr>
+      <tr><td><b>Spec</b></td><td>A test file (<code>*.spec.ts</code>). Ours loop over the config and produce one test per story per UI.</td></tr>
+      <tr><td><b>Locator</b></td><td>A description of how to find an element (<code>getByRole('button', { name: 'Save' })</code>); resolves lazily and waits automatically.</td></tr>
+      <tr><td><b>storageState</b></td><td>Saved cookies + local storage; lets tests start already signed in.</td></tr>
+      <tr><td><b>page.route()</b></td><td>Network interception — inspect, modify, fulfil or abort requests before they leave the browser. Used for the write-blocker.</td></tr>
+      <tr><td><b>Trace</b></td><td>A recording of a test: DOM snapshots per action, network, console. Opened with <code>npx playwright show-trace</code> or in the HTML report.</td></tr>
+      <tr><td><b>Spec XML / catalog</b></td><td>Infinity's definitions of pages, tabs, sections, actions, data forms and record operations (local Infinity checkout, pointed to by <code>CRM_SPEC_ROOT</code>). Each has a GUID; ADO stories reference those GUIDs.</td></tr>
+      <tr><td><b>Data form instance id</b></td><td>The GUID of the form definition. Appears in the <code>createDataFormSession</code> call — the proof that the UI opened the <i>right</i> form.</td></tr>
+      <tr><td><b>Record operation / CLR</b></td><td>A server-side action like "delete this address". CLR-backed ones ask the server for the prompt text (<code>recordOperationGetPrompt</code>), then run it (<code>recordOperationPerform</code>).</td></tr>
+      <tr><td><b>WebShellService / UIModelingService</b></td><td>The <code>.ashx</code> backend services both UIs use for page metadata/actions and for form sessions (create → updateField → confirm = save → close).</td></tr>
+    </table>
+  </details>
+</section>
+
+<!-- ───────────────────────── 1. BIG PICTURE ───────────────────────── -->
+<section class="card" id="big">
+  <h2><span class="num">1</span>Big picture — from ADO story to evidence</h2>
+  <p class="lead">Four stages. Only the green <b>FeatureConfig</b> changes between form batches; everything else is generic.</p>
+  <div class="toolbar"><button onclick="toggle(this)">⤢ Actual size</button></div>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TB
+  classDef input fill:#e8f1fb,stroke:#2b6cb0,color:#1a365d
+  classDef gen fill:#fff1e0,stroke:#c05621,color:#7b341e
+  classDef cfg fill:#e6f7ec,stroke:#2f855a,color:#22543d,stroke-width:2.5px
+  classDef run fill:#f1e9fb,stroke:#6b46c1,color:#44337a
+  classDef sut fill:#f7fafc,stroke:#718096,color:#2d3748,stroke-dasharray:5 3
+  classDef out fill:#fff8e1,stroke:#b7791f,color:#744210
+  classDef runner fill:#1a202c,stroke:#1a202c,color:#ffffff,stroke-width:2px
+
+  PS1["⚡ Run-FormLifecycle.ps1 — the one command<br/><small>generate → sign-in → run (both UIs) → render → open</small>"]:::runner
+
+  subgraph IN["1 · INPUTS — per batch of stories"]
+    direction LR
+    ADO["📋 ADO stories<br/><small>WL / Unfinished: tab › section › action GUIDs</small>"]:::input
+    SPEC["📄 Infinity spec XML<br/><small>15,190 specs — pages, tabs, sections,<br/>data forms, record operations</small>"]:::input
+    REC["🧑 Test record GUID<br/><small>a constituent, a payment, …</small>"]:::input
+  end
+
+  subgraph GEN["2 · CONFIG GENERATOR — src/tools"]
+    direction LR
+    G1["ado.ts<br/><small>pull story HTML · extract GUIDs</small>"]:::gen
+    G2["spec-index.ts<br/><small>index catalog (~6 s) · resolve page · tab · section<br/>· form id · prompt text · row type</small>"]:::gen
+    G3["generate-config.ts<br/><small>score page across the batch · build actions<br/>+ lifecycle skeletons · write &amp; register</small>"]:::gen
+  end
+
+  CFG[("🗺️ FeatureConfig — src/config/features/{feature}.ts<br/><small>page + record + tab + section + actions (+ deep lifecycles)<br/>the only thing that differs between form batches</small>")]:::cfg
+
+  subgraph RUN["3 · PLAYWRIGHT RUN — once for classic, once for new UI"]
+    direction TB
+    FIX["fixtures.ts<br/><small>ui · driver · net (recorder + write-blocker) · con</small>"]:::run
+    SPECS["tests/*.spec.ts — generic, config-driven<br/><small>tab · section · action (SAFE) · form-lifecycle (DEEP)</small>"]:::run
+    DRV["drivers/ — one UiDriver interface<br/><small>classic.ts (ExtJS webshell) · newui.ts (SKY UX)</small>"]:::run
+    EVD["evidence/<br/><small>network · console · keyboard walker · normalize</small>"]:::run
+    CHK["checklist.ts<br/><small>PASS · FAIL · WARN · N/A · BLOCKED · INFO — each with the observed value</small>"]:::run
+    FIX --> SPECS
+    SPECS --> DRV
+    SPECS --> EVD
+    SPECS --> CHK
+  end
+
+  subgraph SUT["SYSTEM UNDER TEST"]
+    direction TB
+    CL["🟫 Classic webshell<br/><small>crm5740ux…/webui</small>"]:::sut
+    NU["🟦 New SKY UX UI<br/><small>app.blackbaud.com/infinity/ecrm</small>"]:::sut
+    BE["⚙️ Same backend services for both<br/><small>WebShellService · UIModelingService ·<br/>WebShellDataListService (.ashx)</small>"]:::sut
+    CL --> BE
+    NU --> BE
+  end
+
+  subgraph OUT["4 · REPORTS — src/report"]
+    direction LR
+    REP["results-reporter.ts + compare.ts<br/><small>merge both UIs per story · cross-UI diff</small>"]:::out
+    SUM["summary.md<br/><small>checklist tables + 🟢/🟠 comparison</small>"]:::out
+    ADOH["ado/{story}.html<br/><small>paste-ready ADO comment</small>"]:::out
+    PWR["Playwright HTML report<br/><small>screenshots · trace.zip · network-calls.txt</small>"]:::out
+  end
+
+  ADO --> G1
+  SPEC --> G2
+  G1 --> G3
+  G2 --> G3
+  REC --> G3
+  G3 --> CFG
+  CFG --> SPECS
+  CFG ~~~ FIX
+  DRV --> CL
+  DRV --> NU
+  EVD -. "records every service call + body" .-> BE
+  CHK --> REP
+  REP --> SUM
+  REP --> ADOH
+  CHK --> PWR
+  PS1 -. "orchestrates 2 → 3 → 4" .-> GEN
+</pre>
+  </div>
+  <div class="legend"><span class="in">Inputs</span><span class="gen">Generator</span><span class="cfg">Config (the "map")</span><span class="run">Runner / specs</span><span class="sut">System under test</span><span class="out">Reports</span></div>
+  <p class="read"><b>How to read it:</b> a story says <i>which</i> tab/section/action to test; the spec XML says <i>what</i> it should be (form id, fields, prompt); the generator joins them into a config. The run executes the same generic checklist against each UI through a UI-specific driver, records the service calls both UIs make to the <i>same</i> backend, and the reporter lines the two up per story.</p>
+</section>
+
+<!-- ───────────────────────── 2. SAFE MODE ───────────────────────── -->
+<section class="card" id="safe">
+  <h2><span class="num">2</span>Safe mode — what one action goes through (per UI)</h2>
+  <p class="lead">Cancel-only. Opens every dialog/prompt, inspects it, backs out. A client-side write-blocker aborts any save/perform call, so nothing can change in the database.</p>
+  <div class="toolbar"><button onclick="toggle(this)">⤢ Actual size</button></div>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  classDef step fill:#ffffff,stroke:#4a5568,color:#1f2933
+  classDef chk fill:#e6f7ec,stroke:#2f855a,color:#22543d
+  classDef gate fill:#fff1e0,stroke:#c05621,color:#7b341e
+  classDef safe fill:#fde8e8,stroke:#c53030,color:#742a2a
+  classDef end_ fill:#1a202c,stroke:#1a202c,color:#ffffff
+
+  A["Open record page by URL<br/><small>page id + record id (+ tab id)</small>"]:::step
+  B["Tab &amp; section<br/><small>✔ tab under test is selected<br/>✔ section visible · baseline row count</small>"]:::chk
+  A --> B --> P{"Placement<br/><small>from config</small>"}:::gate
+  P -->|"add-menu"| E1["Section ▸ Add ▾ → item"]:::step
+  P -->|"row"| E2["Row ▸ context menu → item<br/><small>⛔ BLOCKED if no row of that type exists</small>"]:::step
+  P -->|"section-header"| E3["Section header button"]:::step
+  E1 --> K{"Action kind"}:::gate
+  E2 --> K
+  E3 --> K
+  K -->|"add-form / edit-form"| D["Dialog opened<br/><small>✔ title · ✔ ≥ min fields · ✔ expected labels present<br/>✔ createDataFormSession id = spec form id<br/>ℹ rendered labels · ℹ open-phase calls · ℹ console errors</small>"]:::chk
+  K -->|"delete-confirm"| Q["Prompt opened<br/><small>✔ prompt text · ✔ confirm + decline buttons<br/>⚠ a11y: default focus on the decline button<br/>✔ recordOperationGetPrompt id (CLR deletes)</small>"]:::chk
+  D --> C1["Cancel<br/><small>✔ dialog closed · ✔ closeFormSession seen</small>"]:::chk
+  Q --> C2["Decline (No / Cancel)<br/><small>✔ prompt closed · ✔ row count unchanged</small>"]:::chk
+  C1 --> S["Settle &amp; SAFETY<br/><small>🛡 no data-form save issued<br/>🛡 no record operation performed<br/>✔ page intact — section still rendered</small>"]:::safe
+  C2 --> S
+  S --> O(["Checklist for this story × UI → PASS / FAIL / BLOCKED"]):::end_
+</pre>
+  </div>
+  <p class="read"><b>Typical output:</b> 20 checks per action per UI, each with the value it saw (dialog title, field list, call ids). <b>BLOCKED</b> means the precondition wasn't met (e.g. no phone row on the record) — it is never reported as a pass.</p>
+</section>
+
+<!-- ───────────────────────── 3. DEEP MODE ───────────────────────── -->
+<section class="card" id="deep">
+  <h2><span class="num">3</span>Deep mode — the "human tester" lifecycle (per form, per UI)</h2>
+  <p class="lead">Really saves. Works only on rows it creates itself, tagged with a per-run marker (<code>CHKTEST {ts}</code> / <code>8435{digits}</code>), then removes them and proves the record is back to baseline.</p>
+  <div class="toolbar"><button onclick="toggle(this)">⤢ Actual size</button></div>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  classDef step fill:#ffffff,stroke:#4a5568,color:#1f2933
+  classDef chk fill:#e6f7ec,stroke:#2f855a,color:#22543d
+  classDef guard fill:#fde8e8,stroke:#c53030,color:#742a2a
+  classDef cmp fill:#fff8e1,stroke:#b7791f,color:#744210
+
+  subgraph ADD["ADD"]
+    direction TB
+    A1["Open Add form<br/><small>📡 record open-phase calls<br/>(WebShell + UIModel)<br/>🔍 custom-JS scan of classic form HTML<br/>📋 field inventory — labels · order<br/>· required · types</small>"]:::chk
+    A2["Empty save<br/><small>propagation boxes unchecked first<br/>✔ rejected · ✔ errors captured<br/>(which fields, wording)</small>"]:::chk
+    A3["Invalid values save<br/><small>✔ rejected<br/>🧹 auto-cleanup + FAIL if accepted</small>"]:::chk
+    A4["Keyboard-only fill + Save<br/><small>Tab / Space / Enter — no mouse<br/>✔ confirmFormSession 200<br/>📡 POST payload captured</small>"]:::chk
+    A1 --> A2 --> A3 --> A4
+  end
+
+  V["Verify saved<br/><small>✔ a row carrying the<br/>run marker is visible</small>"]:::chk
+
+  subgraph EDIT["EDIT"]
+    direction TB
+    E1["Re-resolve the marker row<br/><small>never trusts a stale handle</small>"]:::step
+    E2["Open Edit<br/><small>✔ form pre-filled with the<br/>values just saved</small>"]:::chk
+    E3["Change + Save<br/><small>✔ row shows the new values<br/>📡 POST payload</small>"]:::chk
+    E1 --> E2 --> E3
+  end
+
+  subgraph DEL["DELETE"]
+    direction TB
+    D1["Marker row still present?<br/><small>CSS presence guard before<br/>the destructive click</small>"]:::guard
+    D2["Confirm prompt<br/><small>✔ recognised prompt text —<br/>accepted only then</small>"]:::chk
+    D3["Accept<br/><small>✔ row gone<br/>✔ mutating call observed</small>"]:::chk
+    D1 --> D2 --> D3
+  end
+
+  INT["INTEGRITY<br/><small>✔ row count = baseline<br/>✔ zero run-token rows left<br/>🧹 best-effort sweep</small>"]:::guard
+  CMP["compare.ts<br/>classic vs new UI<br/><small>fields · validation · call sets<br/>· ids · payloads</small>"]:::cmp
+
+  ADD --> V --> EDIT --> DEL --> INT --> CMP
+</pre>
+  </div>
+  <p class="read"><b>Why it is safe to run against UAT:</b> every write targets a marker row the run created a moment earlier; rows are re-resolved before each step; the only "Yes" ever clicked is on the delete prompt of its own row; "Copy address to household / spouse / members" style options are unchecked before every save; and the integrity step fails the run if anything is left behind.</p>
+</section>
+
+<!-- ───────────────────────── 4. COMPARISON ───────────────────────── -->
+<section class="card" id="compare">
+  <h2><span class="num">4</span>Cross-UI comparison — what gets lined up</h2>
+  <p class="lead">Both UIs talk to the same <code>.ashx</code> services, so the recorder can compare them call-for-call. <code>compare.ts</code> reads both checklists for a story and emits 🟢 same / 🟠 differs rows.</p>
+  <table>
+    <tr><th style="width:22%">Dimension</th><th>Classic ↔ New UI check</th><th style="width:30%">Example finding (Sep 7 run)</th></tr>
+    <tr><td>Field parity</td><td>count · set · order · required markers · control types · tab order</td><td>Classic address has extra "Omit this address from validation"</td></tr>
+    <tr><td>Validation</td><td>flagged fields · wording · where errors appear (server 400 vs client-side)</td><td>Classic reports first error only; new UI lists all</td></tr>
+    <tr><td>Service calls</td><td>call sets per phase (open · empty save · save · edit · delete) · extra / missing calls</td><td>New UI fetches the form remote module 4× per open</td></tr>
+    <tr><td>Identifiers</td><td><code>dataFormInstanceId</code> · <code>recordId</code> / <code>contextRecordId</code> · record-operation id</td><td><code>contextRecordId</code>: constituent in classic, relationship in new UI</td></tr>
+    <tr><td>Payloads</td><td>normalised request / response bodies; per-UI row ids and run token masked out</td><td>Address saved with no street — both UIs</td></tr>
+    <tr><td>Accessibility</td><td>keyboard-only completion · dialog roles · default focus on destructive prompts</td><td>New UI delete prompt focuses <b>Delete</b> by default</td></tr>
+    <tr><td>Custom JS</td><td>classic form HTML scanned for <code>&lt;script&gt;</code> tags (bottom of the HTML response)</td><td>None in the 6 contact-information forms</td></tr>
+  </table>
+</section>
+
+<!-- ───────────────────────── 5. MODES ───────────────────────── -->
+<section class="card" id="modes">
+  <h2><span class="num">5</span>Safe vs Deep</h2>
+  <table>
+    <tr><th style="width:22%"></th><th>SAFE (default)</th><th>DEEP (<code>-Mode deep</code>)</th></tr>
+    <tr><td>Specs</td><td><code>tab · section · action</code></td><td><code>form-lifecycle</code></td></tr>
+    <tr><td>Writes to the DB</td><td class="ok">Never — write-blocker aborts save/perform calls</td><td class="warn">Only marker rows it creates, then deletes</td></tr>
+    <tr><td>Covers</td><td>Open → inspect → cancel for every action in the batch</td><td>Add → verify → edit → delete, validation, keyboard-only, payload compare</td></tr>
+    <tr><td>Needs in config</td><td>actions only (generator fills them)</td><td>+ <code>lifecycles</code> with sample values (generator writes skeletons with TODOs)</td></tr>
+    <tr><td>Parallelism</td><td>3 workers, 1 retry</td><td>1 worker, 0 retries, 10-min timeout</td></tr>
+    <tr><td>Last result</td><td class="ok">46 / 46 PASS — 3 features, 5.0 min (Sep 17)</td><td class="warn">4 / 6 lifecycles PASS — the 2 FAILs are product findings (Sep 7)</td></tr>
+  </table>
+</section>
+
+<!-- ───────────────────────── 6. CODE MAP ───────────────────────── -->
+<section class="card" id="code">
+  <h2><span class="num">6</span>Code map — where each kind of knowledge lives</h2>
+  <table>
+    <tr><th style="width:18%">Layer</th><th style="width:30%">Files</th><th>Owns</th><th style="width:20%">Changes when…</th></tr>
+    <tr><td>Entry point</td><td><code>Run-FormLifecycle.ps1</code></td><td>generate → sign-in (headed fallback) → run → render → summary → open</td><td>a new switch is needed</td></tr>
+    <tr><td>Config</td><td><code>src/config/types.ts · registry.ts · features/*.ts</code></td><td>schema (<code>FeatureConfig</code>, <code>ActionConfig</code>, <code>LifecycleConfig</code>), registration, env selection (<code>FEATURE</code>/<code>STORY</code>/<code>LIFECYCLE</code>/<code>DEEP</code>), run token</td><td>a new form batch is tested</td></tr>
+    <tr><td>Generator</td><td><code>src/tools/ado.ts · spec-index.ts · generate-config.ts</code></td><td>ADO REST, spec catalog index, page scoring, action/lifecycle derivation</td><td>a new action pattern appears in specs</td></tr>
+    <tr><td>Drivers</td><td><code>src/drivers/driver.ts · classic.ts · newui.ts · sign-in.ts</code></td><td><b>all</b> DOM knowledge — tabs, sections, rows, menus, dialogs, prompts, fields</td><td>either UI changes its markup</td></tr>
+    <tr><td>Evidence</td><td><code>src/evidence/network.ts · console.ts · keyboard.ts · normalize.ts · checks.ts</code></td><td>call recording + matchers, write-blocker, console delta, keyboard walker, payload normalisation</td><td>a new service/verb must be recognised</td></tr>
+    <tr><td>Specs</td><td><code>tests/tab · section · action · form-lifecycle.spec.ts</code></td><td>the generic checklist steps (what a tester does, in order)</td><td>a new check is wanted for every form</td></tr>
+    <tr><td>Checklist</td><td><code>src/checklist.ts</code></td><td>statuses, outcome rules (any FAIL ⇒ FAIL; not exercised ⇒ BLOCKED), attachment</td><td>rarely</td></tr>
+    <tr><td>Reports</td><td><code>src/report/results-reporter.ts · compare.ts · rerender.ts</code></td><td><code>summary.md</code>, <code>results.json</code>, <code>ado/&lt;story&gt;.html</code>, cross-UI diff, re-render without re-running</td><td>output format changes</td></tr>
+    <tr><td>Harness</td><td><code>playwright.config.ts · src/fixtures.ts · src/env.ts · src/auth/auth.setup.ts</code></td><td>projects (auth → classic, new-ui), Chrome channel, output suffixes, URLs, SSO + stored session</td><td>environment changes</td></tr>
+  </table>
+</section>
+
+<!-- ───────────────────────── 7. RUNNING IT ───────────────────────── -->
+<section class="card" id="run">
+  <h2><span class="num">7</span>Running it</h2>
+  <div class="two">
+    <div>
+      <p><b>New batch of stories (generate + safe run, both UIs):</b></p>
+      <pre><code>.\Run-FormLifecycle.ps1 -Stories 4042040,4042041 `
+    -Record &lt;record-guid&gt; -RecordLabel "Eric Adamson" -Open</code></pre>
+      <p><b>Re-run existing configs (regression):</b></p>
+      <pre><code>.\Run-FormLifecycle.ps1 -Feature contact-information,lockbox -Mode safe</code></pre>
+      <p><b>Deep lifecycle for one form:</b></p>
+      <pre><code>.\Run-FormLifecycle.ps1 -Feature contact-information -Mode deep -Lifecycle email</code></pre>
+    </div>
+    <div>
+      <p><b>Outputs</b> (suffix = <code>-OutSuffix</code>, default = mode):</p>
+      <ul>
+        <li><code>results-&lt;x&gt;/summary.md</code> — per-story checklist tables for both UIs + comparison</li>
+        <li><code>results-&lt;x&gt;/ado/&lt;story&gt;.html</code> — ready to paste into the ADO story</li>
+        <li><code>results-&lt;x&gt;/results.json</code> — machine-readable; <code>npm run rerender -- results-&lt;x&gt;</code></li>
+        <li><code>playwright-report-&lt;x&gt;/</code> — HTML report; <code>test-results-&lt;x&gt;/</code> — traces, screenshots, <code>network-calls.txt</code></li>
+      </ul>
+      <p><b>Prerequisites:</b> Chrome installed (Playwright uses <code>channel: 'chrome'</code>), <code>$env:ADO_PAT</code> for the generator, spec catalog via <code>CRM_SPEC_ROOT</code> (local Infinity checkout), a remembered <code>@blackbaud.me</code> account for SSO (stored session in <code>.auth/state.json</code>, refreshed automatically).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>2026-10-26 · source of truth for details: <code>form-lifecycle-check/README.md</code> · regenerate PNG/SVG exports with <code>node docs/architecture/export-diagrams.js</code></footer>
+
+<script src="mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'loose',
+    theme: 'base',
+    themeVariables: {
+      fontFamily: '"Segoe UI", system-ui, sans-serif',
+      fontSize: '14px',
+      primaryColor: '#ffffff',
+      primaryTextColor: '#1f2933',
+      primaryBorderColor: '#4a5568',
+      lineColor: '#4a5568',
+      clusterBkg: '#f8fafc',
+      clusterBorder: '#cbd5e0',
+      edgeLabelBackground: '#ffffff'
+    },
+    flowchart: { htmlLabels: true, curve: 'basis', nodeSpacing: 34, rankSpacing: 46, padding: 10 }
+  });
+  function setActual(box, actual) {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    // Mermaid emits width="100%" + max-width, so "actual size" must pin the SVG to its viewBox size.
+    const vb = svg.viewBox.baseVal;
+    if (actual) {
+      svg.setAttribute('width', vb.width);
+      svg.setAttribute('height', vb.height);
+      svg.style.cssText = `max-width:none;width:${vb.width}px;height:${vb.height}px;display:block`;
+    } else {
+      svg.setAttribute('width', '100%');
+      svg.removeAttribute('height');
+      svg.style.cssText = `max-width:${vb.width}px`;
+    }
+    box.classList.toggle('actual', actual);
+    const btn = box.closest('section').querySelector('.toolbar button');
+    if (btn) btn.textContent = actual ? '⤡ Fit to width' : '⤢ Actual size';
+  }
+  function toggle(btn) {
+    const box = btn.closest('section').querySelector('.diagram');
+    setActual(box, !box.classList.contains('actual'));
+  }
+  // Narrow panels: a diagram squeezed below ~70% of its natural width is unreadable — show it at
+  // actual size with horizontal scroll instead. Wide windows keep fit-to-width.
+  function autoSize() {
+    document.querySelectorAll('.diagram').forEach((box) => {
+      const svg = box.querySelector('svg');
+      if (!svg) return;
+      const natural = svg.viewBox.baseVal.width || 0;
+      if (!natural) return;
+      setActual(box, box.clientWidth / natural < 0.7);
+    });
+  }
+  mermaid.run({ querySelector: '.mermaid' }).then(autoSize);
+  addEventListener('resize', autoSize);
+</script>
+</body>
+</html>
