@@ -317,3 +317,22 @@ CRM_* / AUTH_HEADED_TIMEOUT_MS / PW_CHANNEL environment restored on every exit p
   `-NoPost` restores the old behavior (per-story -DryRun, comment.html rendered, nothing uploaded).
 - The close-out of 2026-12-02 is unchanged in substance: story comments are now posted by the runs
   themselves; Deferred tags and the feature status comment still follow after the run.
+
+### The legacy gate evaluates the Visible= expression (2026-12-13)
+
+- A legacy flag in a `Visible=` no longer defers on mere containment. The expression (the component's own
+  and every ancestor's) is parsed (VB syntax: `And`/`AndAlso`, `Or`/`OrElse`, `Not`, parentheses,
+  comparisons) and evaluated in the SKY UX context: each configured legacy flag has a fixed value there
+  (a positive flag such as `Page.Fields!ISOLDPAGE` is false; a `Not X` flag such as
+  `Not Globals.IsWebShell` fixes `X` to true) and every other term is unknown (it depends on the record).
+  Only a scope whose expression can NEVER be true in SKY UX makes the story legacy-only (exit 6).
+- Consequences: `Page.Fields!ISOLDPAGE Or <non-legacy condition>` is NOT deferred — the other branch can
+  still show the component, so the story is verified normally (a resolve warning notes the legacy flag);
+  `Page.Fields!ISOLDPAGE OR (Not Globals.IsWebshell)` IS deferred — both branches are legacy (the rule was
+  decided on story 4017053). An expression the parser does not understand falls back to the containment
+  rule, saying so in the reason.
+- Every legacy hit carries a `reason` — why the condition fails in SKY UX — which lands in resolve.json's
+  `kindReason`, in `manifest.legacy.matches`, and in the defer comment ("Why the condition fails in
+  SKY UX: …"). The implementation is shared: `evaluateVisibleInSkyUx` / `legacyVisibility` in
+  form-lifecycle-check's spec-index.ts, used by resolve.ts and by the evidence poster's `-LegacyCheck`
+  (src/legacy-check.ts).

@@ -233,46 +233,32 @@ switch ($PSCmdlet.ParameterSetName) {
   }
 
   'LegacyCheck' {
-    # Classify the component's own Visible= expression and every ancestor's (section, tab, nested
-    # tab) against config.json → legacy.conditions. A NEGATED flag ("Not Page.Fields!ISOLDPAGE")
-    # means "new page only" and is NOT legacy — only the positive form matches, unless the
-    # configured condition itself starts with "Not " (e.g. "Not Globals.IsWebShell").
-    $cfg = Get-Content (Join-Path $PSScriptRoot 'config.json') -Raw | ConvertFrom-Json
-    $conditions = @($cfg.legacy.conditions)
-    if (-not $conditions) { Fail 'config.json has no legacy.conditions — copy the legacy section from config.template.json' }
+    # Evaluate the component's own Visible= expression and every ancestor's (section, tab, nested tab)
+    # in the SKY UX context (src/legacy-check.ts, shared with readiness-verdict's resolver): each flag of
+    # config.json → legacy.conditions has a fixed SKY UX value (a positive flag such as Page.Fields!ISOLDPAGE
+    # is false; a "Not X" flag such as "Not Globals.IsWebShell" fixes X to true) and every other term is
+    # unknown. Only an expression that can NEVER be true in SKY UX is legacy-only — "ISOLDPAGE Or <non-legacy>"
+    # is not deferred, because the other branch can still show the component. Each match carries the reason.
+    if (-not (Test-Path (Join-Path $PSScriptRoot 'config.json'))) { Fail 'no config.json — copy config.template.json' }
     $manifestPath = Join-Path $RunFolder 'manifest.json'
     if (-not (Test-Path $manifestPath)) { Fail "no manifest.json in $RunFolder — run Phase 1 (-Story) first" }
-    [xml]$page = Get-Content $PageFile -Raw
-    $id = $ElementId.ToUpperInvariant()
-    $el = @($page.SelectNodes("//*[translate(@ID,'abcdef','ABCDEF')='$id']"))
-    if ($el.Count -ne 1) { Fail "element $ElementId found $($el.Count) times in $PageFile (expected exactly 1)" }
-
-    $scopes = @()
-    for ($n = $el[0]; $n -and $n.NodeType -eq 'Element'; $n = $n.ParentNode) {
-      $expr = $n.GetAttribute('Visible')
-      if ($expr) {
-        $cap = $n.GetAttribute('Caption'); if ($cap -like '=*') { $cap = '(dynamic caption)' }
-        $label = "$($n.LocalName)$(if ($cap) { " '$cap'" }) ($($n.GetAttribute('ID')))"
-        $scopes += [pscustomobject]@{ scope = $label; expression = $expr }
-      }
-    }
-    $legacyHits = @()
-    foreach ($s in $scopes) {
-      $norm = ($s.expression -replace '\s+', ' ')
-      foreach ($c in $conditions) {
-        $core = [regex]::Escape(($c -replace '\s+', ' ').Trim()) -replace '\\ ', '\s+'
-        $rx = if ($c -match '^\s*Not\s') { "(?i)$core" } else { "(?i)(?<!\bNot\s+\(?\s*)$core(?![\w!])" }
-        if ($norm -match $rx) { $legacyHits += [pscustomobject]@{ scope = $s.scope; expression = $s.expression; condition = $c } }
-      }
-    }
-    $legacy = [ordered]@{ checkedAt = (Get-Date).ToUniversalTime().ToString('o'); pageFile = $PageFile; elementId = $ElementId; legacyOnly = [bool]$legacyHits.Count; visibleConditions = $scopes; matches = $legacyHits }
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $tsx src/legacy-check.ts -- --page-file $PageFile --element-id $ElementId --config (Join-Path $PSScriptRoot 'config.json') 2>&1
+    $checkExit = $LASTEXITCODE; $ErrorActionPreference = $prevEap
+    if ($checkExit -ne 0) { Fail "legacy check failed: $($out -join "`n")" }
+    $result = ($out | Where-Object { "$_" -like '{*' } | Select-Object -Last 1) | ConvertFrom-Json
+    $scopes = @($result.visibleConditions)
+    $legacyHits = @($result.matches)
+    $legacy = [ordered]@{ checkedAt = (Get-Date).ToUniversalTime().ToString('o'); pageFile = $PageFile; elementId = $ElementId; legacyOnly = [bool]$result.legacyOnly; visibleConditions = $scopes; matches = $legacyHits; notes = @($result.notes) }
     $m = Get-Content $manifestPath -Raw | ConvertFrom-Json
     $m | Add-Member legacy $legacy -Force
     $m | ConvertTo-Json -Depth 8 | Set-Content $manifestPath -Encoding utf8
     Step "Legacy visibility check for $ElementId"
     if ($scopes) { $scopes | ForEach-Object { Write-Host "  Visible on $($_.scope): $($_.expression)" } } else { Write-Host '  no Visible= condition on the component or its ancestors' }
+    $result.notes | ForEach-Object { Write-Host "  ! $_" -ForegroundColor DarkYellow }
     if ($legacyHits) {
       $legacyHits | ForEach-Object { Write-Host "  ✗ legacy: '$($_.condition)' in $($_.scope)" -ForegroundColor Yellow }
+      ($legacyHits | ForEach-Object { $_.reason } | Where-Object { $_ } | Select-Object -Unique) | ForEach-Object { Write-Host "    why it fails: $_" -ForegroundColor Yellow }
       Write-Host "LEGACY=deferred — run: .\Run-EvidencePoster.ps1 -Defer -RunFolder <RUN_FOLDER> -DeferStory $($m.story)" -ForegroundColor Yellow
     } else {
       Write-Host 'LEGACY=none — continue with Phase 2' -ForegroundColor Green
@@ -289,8 +275,11 @@ switch ($PSCmdlet.ParameterSetName) {
     $api = "$($cfg.ado.orgUrl.TrimEnd('/'))/$($cfg.ado.project)/_apis/wit/workitems/$DeferStory"
     $esc = { param($s) [System.Net.WebUtility]::HtmlEncode([string]$s) }
     $rows = ($manifest.legacy.matches | ForEach-Object { "<tr><td>$(& $esc $_.scope)</td><td><code>$(& $esc $_.expression)</code></td><td><code>$(& $esc $_.condition)</code></td></tr>" }) -join ''
+    $reasons = @($manifest.legacy.matches | ForEach-Object { $_.reason } | Where-Object { $_ } | Select-Object -Unique)
+    $why = if ($reasons) { ($reasons | ForEach-Object { "<p><b>Why the condition fails in SKY UX:</b> $(& $esc $_).</p>" }) -join '' } else { '' }
     $comment = "<p>We are not supporting this because of this condition and added the <b>$(& $esc $tag)</b> tag.</p>" +
       "<table><tr><th>Applies to</th><th>Visible condition</th><th>Legacy flag</th></tr>$rows</table>" +
+      $why +
       "<p><i>Spec GUID: $($manifest.guid) · component is visible only in the legacy UI, so no classic ↔ SKY UX verification was run.</i></p>"
 
     $current = (Invoke-RestMethod -Headers $h "$($api)?fields=System.Tags&api-version=7.1").fields.'System.Tags'

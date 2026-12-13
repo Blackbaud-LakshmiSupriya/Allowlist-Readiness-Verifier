@@ -564,11 +564,12 @@ async function main(): Promise<number> {
         const pageFile = specRoot && pageNode ? path.join(specRoot, pageNode.specFile) : undefined;
         if (pageNode && pageFile && fs.existsSync(pageFile)) {
           const legacy = legacyVisibility(pageFile, story.guid, legacyConditions(warnings));
+          if (legacy?.notes.length) warnings.push(...legacy.notes);
           if (legacy?.hits.length) {
             const hit = legacy.hits[0];
             result.page = { id: lc(pageNode.pageId)!, caption: pageNode.pageCaption, specFile: pageNode.specFile };
             result.kind = 'legacy-only';
-            result.kindReason = `legacy-only: '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"`;
+            result.kindReason = `legacy-only: '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"${hit.reason ? ` — ${hit.reason}` : ''}`;
           }
         }
       } else {
@@ -673,15 +674,17 @@ async function main(): Promise<number> {
             warnings.push(`${was} without ${missing.join(' / ')} sibling(s) — verified read-only (component-parity-check); nothing is written`);
           }
         }
-        // Legacy-only gate (same rule as the readiness evidence poster): a component that is visible only on the
-        // old page / outside the webshell has nothing to compare in SKY UX — it is deferred, not verified.
+        // Legacy-only gate (same rule as the readiness evidence poster): a component whose Visible= (or an
+        // ancestor's) can never be true in SKY UX — the expression is evaluated, not just matched (2026-12-13) —
+        // has nothing to compare there: it is deferred, not verified.
         if (diskFile && story.guid) {
           const conditions = legacyConditions(warnings);
           const legacy = legacyVisibility(diskFile, story.guid, conditions);
+          if (legacy?.notes.length) warnings.push(...legacy.notes);
           if (legacy?.hits.length) {
             const hit = legacy.hits[0];
             result.kind = 'legacy-only';
-            result.kindReason = `legacy-only: '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"`;
+            result.kindReason = `legacy-only: '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"${hit.reason ? ` — ${hit.reason}` : ''}`;
           } else if (result.kind === 'tab') {
             // A sub-tab whose sections are all legacy-only shows nothing (the platform even drops the nested strip
             // when one sub-tab is left): deferred like its content, by the same team rule.
@@ -689,7 +692,7 @@ async function main(): Promise<number> {
             if (sub) {
               const hit = sub.hits[0];
               result.kind = 'legacy-only';
-              result.kindReason = `legacy-only: every section of this sub-tab (${sub.sections}) is legacy — '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"`;
+              result.kindReason = `legacy-only: every section of this sub-tab (${sub.sections}) is legacy — '${hit.condition}' in the Visible= of ${hit.scope} — "${hit.expression}"${hit.reason ? ` — ${hit.reason}` : ''}`;
             }
           }
         }

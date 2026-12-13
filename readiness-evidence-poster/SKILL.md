@@ -101,16 +101,26 @@ captured or tested:
 ```
 
 It reads the component's `Visible=` expression and every ancestor's (section,
-tab, nested tab) and matches them against `config.json` → `legacy.conditions`:
+tab, nested tab) and **evaluates each expression in the SKY UX context**
+(2026-12-13, `src/legacy-check.ts`, shared with readiness-verdict's resolver)
+against `config.json` → `legacy.conditions`:
 `Page.Fields!ISOLDPAGE`, `Not Globals.IsWebShell`,
 `Products.ProductIsInstalled(InstalledProducts.FriendsAskingFriends)`,
 `Products.ProductIsInstalled(InstalledProducts.FriendsAskingFriendsNationalEvents)`,
 `Page.Fields!ISFAFREGISTRANT`, `Page.Fields!ISGIFTTHROUGHFAFEVENT`,
 `Page.Fields!ISPAYMENTTHROUGHFAFEVENT`, `Page.Fields!ISTEAMFUNDRAISINGEVENT`, `Not Page.Fields!ENTERPRISE_FLAG`,
-`Page.Fields!LINKEDTORE7`, `Page.Fields!RE7WEBCONFIGURED` (any one condition is enough).
-A flag preceded by `Not` (e.g. `=Not Page.Fields!ISOLDPAGE andAlso
-Globals.isWebshell`) means "new page only" and does **not** match. The result
-goes to `manifest.legacy`.
+`Page.Fields!LINKEDTORE7`, `Page.Fields!RE7WEBCONFIGURED`.
+Each configured flag has a fixed SKY UX value (a positive flag is false; a
+`Not X` flag fixes `X` to true); every other term is unknown. A component is
+legacy-only **only when the whole expression can never be true in SKY UX** —
+`Page.Fields!ISOLDPAGE Or <non-legacy condition>` is *not* deferred (the other
+branch can still show it; a note says so), while
+`Page.Fields!ISOLDPAGE OR (Not Globals.IsWebshell)` *is* (both branches are
+legacy). A flag preceded by `Not` (e.g. `=Not Page.Fields!ISOLDPAGE andAlso
+Globals.isWebshell`) means "new page only" and does **not** defer. An
+expression the parser does not understand falls back to the old containment
+rule. The result — including the *why it fails* reason per match — goes to
+`manifest.legacy`.
 
 - `LEGACY=none` → continue with Phase 2.
 - `LEGACY=deferred` → **end the run here** — run this right away, no go needed
@@ -118,7 +128,7 @@ goes to `manifest.legacy`.
   ```powershell
   .\Run-EvidencePoster.ps1 -Defer -RunFolder <RUN_FOLDER> -DeferStory <id>   # -DryRun to preview
   ```
-  adds the `legacy.tag` (`Deferred`) to the story, posts the comment *"We are not supporting this because of this condition and added the Deferred tag."* with a table of the matching condition(s), and deletes the run
+  adds the `legacy.tag` (`Deferred`) to the story, posts the comment *"We are not supporting this because of this condition and added the Deferred tag."* with a table of the matching condition(s) and the *why the condition fails in SKY UX* reason, and deletes the run
   folder. Phases 2–5 are skipped.
 
 ### Phase 2 — Ensure test data (test-data-forge)

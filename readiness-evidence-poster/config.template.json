@@ -52,7 +52,7 @@
   },
 
   "legacy": {
-    "$comment": "Phase 1 legacy-only check. If the component's Visible= expression (or any ancestor section/tab's) contains one of these flags, the story gets the tag below plus a comment ('We are not supporting this because of this condition ...') and the run ends — no Phases 2-5. A flag preceded by 'Not' (e.g. 'Not Page.Fields!ISOLDPAGE') means 'new page only' and does NOT match, unless the condition itself starts with 'Not'.",
+    "$comment": "Phase 1 legacy-only check. The component's Visible= expression (and every ancestor section/tab's) is EVALUATED in the SKY UX context (2026-12-13, src/legacy-check.ts — shared with readiness-verdict's resolver): each flag below has a fixed SKY UX value (a positive flag such as Page.Fields!ISOLDPAGE is false; a 'Not X' flag such as 'Not Globals.IsWebShell' fixes X to true) and every other term is unknown. Only when the whole expression can NEVER be true in SKY UX is the story legacy-only: it gets the tag below plus a comment that quotes the condition AND why it fails, and the run ends — no Phases 2-5. An expression that merely contains a flag but can still be true through another Or branch (e.g. 'Page.Fields!ISOLDPAGE Or <non-legacy>') is NOT deferred; a flag preceded by 'Not' (e.g. 'Not Page.Fields!ISOLDPAGE') means 'new page only' and does not defer either. An expression the parser does not understand falls back to the old containment rule.",
     "tag": "Deferred",
     "conditions": [
       "Page.Fields!ISOLDPAGE",

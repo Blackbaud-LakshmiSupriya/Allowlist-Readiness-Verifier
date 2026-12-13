@@ -124,16 +124,245 @@ export interface LegacyHit {
   scope: string;
   expression: string;
   condition: string;
+  /** Why the expression fails in SKY UX (the whole expression evaluates to false there). */
+  reason?: string;
+}
+
+// ── Visible= expression evaluation (the legacy gate, 2026-12-13) ─────────────
+// A legacy flag in a Visible= no longer defers on mere containment: the expression is parsed (VB syntax —
+// And/AndAlso, Or/OrElse, Not, parentheses, comparisons) and evaluated in the SKY UX context, where each
+// configured legacy flag has a fixed value (a positive flag such as Page.Fields!ISOLDPAGE is false; a
+// "Not X" flag such as "Not Globals.IsWebShell" fixes the inner term X to true) and every other term is
+// unknown (it depends on the record). Only an expression that evaluates to FALSE — it can never be true in
+// SKY UX, whatever the record — is legacy-only. "ISOLDPAGE Or <non-legacy>" therefore is NOT deferred (the
+// other branch can still show it); "ISOLDPAGE Or (Not Globals.IsWebShell)" IS (both branches are legacy).
+
+type Tri = boolean | undefined; // undefined = unknown (depends on the record / runtime data)
+
+type VisibleNode =
+  | { kind: 'or' | 'and'; parts: VisibleNode[] }
+  | { kind: 'not'; inner: VisibleNode }
+  | { kind: 'atom'; text: string }
+  | { kind: 'lit'; value: boolean }
+  | { kind: 'unknown' };
+
+const normalizeTerm = (s: string) => s.replace(/\s+/g, '').toLowerCase();
+
+function tokenizeVisible(src: string): string[] | undefined {
+  const tokens: string[] = [];
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (/\s/.test(ch)) { i += 1; continue; }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== ch) j += 1;
+      if (j >= src.length) return undefined;
+      tokens.push(src.slice(i, j + 1));
+      i = j + 1;
+      continue;
+    }
+    if (/[A-Za-z_]/.test(ch)) {
+      let j = i;
+      while (j < src.length && /\w/.test(src[j])) j += 1;
+      tokens.push(src.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (/\d/.test(ch)) {
+      let j = i;
+      while (j < src.length && /[\d.]/.test(src[j])) j += 1;
+      tokens.push(src.slice(i, j));
+      i = j;
+      continue;
+    }
+    if ((ch === '<' && (src[i + 1] === '>' || src[i + 1] === '=')) || (ch === '>' && src[i + 1] === '=')) {
+      tokens.push(src.slice(i, i + 2));
+      i += 2;
+      continue;
+    }
+    if ('().!,=<>&+-*/'.includes(ch)) { tokens.push(ch); i += 1; continue; }
+    return undefined; // a character the tokenizer does not know — the caller falls back to containment
+  }
+  return tokens;
+}
+
+/** Operators whose result is data-dependent: any comparison / arithmetic chain evaluates to unknown. */
+const DATA_OPS = new Set(['=', '<>', '<', '>', '<=', '>=', 'is', 'like', '+', '-', '*', '/', '&']);
+
+function parseVisibleExpression(expression: string): VisibleNode | undefined {
+  const tokens = tokenizeVisible(expression.replace(/^\s*=/, ''));
+  if (!tokens) return undefined;
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const kw = (t: string | undefined, w: string) => t !== undefined && t.toLowerCase() === w;
+
+  const parseOr = (): VisibleNode | undefined => {
+    const first = parseAnd();
+    if (!first) return undefined;
+    const parts = [first];
+    while (kw(peek(), 'or') || kw(peek(), 'orelse')) {
+      pos += 1;
+      const next = parseAnd();
+      if (!next) return undefined;
+      parts.push(next);
+    }
+    return parts.length === 1 ? first : { kind: 'or', parts };
+  };
+  const parseAnd = (): VisibleNode | undefined => {
+    const first = parseNot();
+    if (!first) return undefined;
+    const parts = [first];
+    while (kw(peek(), 'and') || kw(peek(), 'andalso')) {
+      pos += 1;
+      const next = parseNot();
+      if (!next) return undefined;
+      parts.push(next);
+    }
+    return parts.length === 1 ? first : { kind: 'and', parts };
+  };
+  const parseNot = (): VisibleNode | undefined => {
+    if (kw(peek(), 'not')) {
+      pos += 1;
+      const inner = parseNot();
+      return inner && { kind: 'not', inner };
+    }
+    return parseCmp();
+  };
+  const parseCmp = (): VisibleNode | undefined => {
+    const first = parsePrimary();
+    if (!first) return undefined;
+    let sawOp = false;
+    while (peek() !== undefined && DATA_OPS.has(peek()!.toLowerCase())) {
+      pos += 1;
+      sawOp = true;
+      if (!parsePrimary()) return undefined;
+    }
+    return sawOp ? { kind: 'unknown' } : first;
+  };
+  const parsePrimary = (): VisibleNode | undefined => {
+    const t = peek();
+    if (t === undefined) return undefined;
+    if (t === '(') {
+      pos += 1;
+      const inner = parseOr();
+      if (!inner || peek() !== ')') return undefined;
+      pos += 1;
+      return inner;
+    }
+    if (kw(t, 'true')) { pos += 1; return { kind: 'lit', value: true }; }
+    if (kw(t, 'false')) { pos += 1; return { kind: 'lit', value: false }; }
+    if (/^["'\d]/.test(t)) { pos += 1; return { kind: 'unknown' }; } // a bare literal — data, not a flag
+    if (/^[A-Za-z_]/.test(t)) {
+      let text = tokens[pos];
+      pos += 1;
+      while (peek() === '.' || peek() === '!') {
+        const sep = tokens[pos];
+        const id = tokens[pos + 1];
+        if (id === undefined || !/^[A-Za-z_]/.test(id)) return undefined;
+        text += sep + id;
+        pos += 2;
+      }
+      if (peek() === '(') {
+        // A call such as Products.ProductIsInstalled(InstalledProducts.FriendsAskingFriends): the balanced
+        // argument list is kept as part of the atom's text so it can match a configured condition.
+        let depth = 0;
+        do {
+          const tok = tokens[pos];
+          if (tok === undefined) return undefined;
+          if (tok === '(') depth += 1;
+          if (tok === ')') depth -= 1;
+          text += tok;
+          pos += 1;
+        } while (depth > 0);
+      }
+      return { kind: 'atom', text };
+    }
+    return undefined;
+  };
+
+  const root = parseOr();
+  return root && pos === tokens.length ? root : undefined;
+}
+
+interface LegacyAssumption { atom: string; value: boolean; condition: string }
+
+function evaluateVisibleNode(node: VisibleNode, falseAtoms: Map<string, string>, trueAtoms: Map<string, string>, used: LegacyAssumption[]): Tri {
+  switch (node.kind) {
+    case 'lit':
+      return node.value;
+    case 'unknown':
+      return undefined;
+    case 'atom': {
+      const n = normalizeTerm(node.text);
+      const asFalse = falseAtoms.get(n);
+      if (asFalse !== undefined) { used.push({ atom: node.text, value: false, condition: asFalse }); return false; }
+      const asTrue = trueAtoms.get(n);
+      if (asTrue !== undefined) { used.push({ atom: node.text, value: true, condition: asTrue }); return true; }
+      return undefined;
+    }
+    case 'not': {
+      const v = evaluateVisibleNode(node.inner, falseAtoms, trueAtoms, used);
+      return v === undefined ? undefined : !v;
+    }
+    case 'and':
+    case 'or': {
+      // Every part is evaluated (no short-circuit) so the reason can name all the legacy terms involved.
+      const values = node.parts.map((p) => evaluateVisibleNode(p, falseAtoms, trueAtoms, used));
+      if (node.kind === 'and') return values.includes(false) ? false : values.includes(undefined) ? undefined : true;
+      return values.includes(true) ? true : values.includes(undefined) ? undefined : false;
+    }
+  }
+}
+
+/**
+ * Evaluates one Visible= expression in the SKY UX context. `value` is true / false / undefined (unknown);
+ * `legacy` lists the configured conditions whose terms appear in the expression (with the atom and its fixed
+ * SKY UX value); `reason` is set when the expression evaluates to false — the human sentence saying why.
+ * `value: undefined` with `parsed: false` means the expression could not be parsed.
+ */
+export function evaluateVisibleInSkyUx(expression: string, conditions: string[]): { parsed: boolean; value: Tri; legacy: LegacyAssumption[]; reason?: string } {
+  const falseAtoms = new Map<string, string>();
+  const trueAtoms = new Map<string, string>();
+  for (const c of conditions) {
+    const m = /^\s*Not\s+(.*)$/i.exec(c);
+    if (m) trueAtoms.set(normalizeTerm(m[1]), c);
+    else falseAtoms.set(normalizeTerm(c), c);
+  }
+  const root = parseVisibleExpression(expression);
+  if (!root) return { parsed: false, value: undefined, legacy: [] };
+  const used: LegacyAssumption[] = [];
+  const value = evaluateVisibleNode(root, falseAtoms, trueAtoms, used);
+  const legacy = used.filter((a, i) => used.findIndex((b) => b.condition === a.condition) === i);
+  let reason: string | undefined;
+  if (value === false) {
+    const facts = legacy.map((a) => `${a.atom} is always ${a.value} in SKY UX`);
+    reason = facts.length
+      ? `${facts.join(' and ')}, so the condition always evaluates to false — the component can never be visible in SKY UX, whatever the record`
+      : 'the condition always evaluates to false';
+  }
+  return { parsed: true, value, legacy, reason };
+}
+
+/** How many elements of the page spec carry this ID (the evidence poster expects exactly one). */
+export function countElementsById(pageFile: string, elementId: string): number {
+  const doc = new DOMParser({ onError: () => undefined }).parseFromString(fs.readFileSync(pageFile, 'utf8'), 'text/xml');
+  return (Array.from(doc.getElementsByTagName('*')) as El[]).filter((e) => (e.getAttribute('ID') ?? '').toLowerCase() === elementId.toLowerCase()).length;
 }
 
 /**
  * Legacy-only check, the same rule the readiness evidence poster applies (Run-EvidencePoster -LegacyCheck): the
- * element's own Visible= and every ancestor's (section, summary section, tab, page action group) are matched
- * against the configured legacy flags. A NEGATED flag ("Not Page.Fields!ISOLDPAGE") means "new page only" and
- * is NOT legacy — only the positive form matches, unless the condition itself starts with "Not ".
- * Returns the hits (empty = not legacy) and every Visible= scope seen; undefined when the element is not in the file.
+ * element's own Visible= and every ancestor's (section, summary section, tab, page action group) are EVALUATED
+ * in the SKY UX context against the configured legacy flags (see evaluateVisibleInSkyUx). A scope whose
+ * expression evaluates to false can never be visible in SKY UX → legacy-only, with the reason on each hit.
+ * An expression that merely CONTAINS a legacy flag but can still be true (e.g. "ISOLDPAGE Or <non-legacy>")
+ * is NOT a hit — a note says so. An expression the parser does not understand falls back to the old
+ * containment rule (a NEGATED flag such as "Not Page.Fields!ISOLDPAGE" means "new page only" and does not
+ * match, unless the condition itself starts with "Not ").
+ * Returns the hits (empty = not legacy), every Visible= scope seen, and the notes; undefined when the element
+ * is not in the file.
  */
-export function legacyVisibility(pageFile: string, elementId: string, conditions: string[]): { hits: LegacyHit[]; scopes: { scope: string; expression: string }[] } | undefined {
+export function legacyVisibility(pageFile: string, elementId: string, conditions: string[]): { hits: LegacyHit[]; scopes: { scope: string; expression: string }[]; notes: string[] } | undefined {
   const doc = new DOMParser({ onError: () => undefined }).parseFromString(fs.readFileSync(pageFile, 'utf8'), 'text/xml');
   const all = Array.from(doc.getElementsByTagName('*')) as El[];
   const el = all.find((e) => (e.getAttribute('ID') ?? '').toLowerCase() === elementId.toLowerCase());
@@ -147,15 +376,29 @@ export function legacyVisibility(pageFile: string, elementId: string, conditions
     scopes.push({ scope: `${n.localName}${cap ? ` '${cap}'` : ''} (${n.getAttribute('ID') ?? ''})`, expression: expr });
   }
   const hits: LegacyHit[] = [];
+  const notes: string[] = [];
   for (const s of scopes) {
+    const evaluated = evaluateVisibleInSkyUx(s.expression, conditions);
+    if (evaluated.parsed) {
+      if (evaluated.value === false && evaluated.legacy.length) {
+        // Deferred only when a legacy flag made it false: a constant-false Visible= is not a legacy matter.
+        for (const a of evaluated.legacy) hits.push({ scope: s.scope, expression: s.expression, condition: a.condition, reason: evaluated.reason });
+      } else if (evaluated.value === undefined && evaluated.legacy.length) {
+        notes.push(
+          `Visible= of ${s.scope} ("${s.expression}") carries ${evaluated.legacy.map((a) => `'${a.condition}'`).join(', ')} but can still be true in SKY UX through its other condition(s) — not treated as legacy-only`,
+        );
+      }
+      continue;
+    }
+    // Fallback (unparseable expression): the old containment rule.
     const norm = s.expression.replace(/\s+/g, ' ');
     for (const c of conditions) {
       const core = c.replace(/\s+/g, ' ').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
       const rx = /^\s*Not\s/i.test(c) ? new RegExp(core, 'i') : new RegExp(`(?<!\\bNot\\s+\\(?\\s*)${core}(?![\\w!])`, 'i');
-      if (rx.test(norm)) hits.push({ scope: s.scope, expression: s.expression, condition: c });
+      if (rx.test(norm)) hits.push({ scope: s.scope, expression: s.expression, condition: c, reason: `the expression could not be parsed, so the containment rule applies: it carries the legacy flag '${c}'` });
     }
   }
-  return { hits, scopes };
+  return { hits, scopes, notes };
 }
 
 /**
