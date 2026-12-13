@@ -86,7 +86,7 @@ function fromChecklistAction(f: FeatureConfig, a: ActionConfig): ActionTestConfi
     page: f.page,
     records: f.records,
     tab: f.tab,
-    section: { id: f.section.id, caption: f.section.caption, kind: f.section.kind },
+    section: { id: f.section.id, caption: f.section.caption, ...(f.section.captionMatch ? { captionMatch: f.section.captionMatch } : {}), kind: f.section.kind },
     placement,
     action: {
       id: a.id,
