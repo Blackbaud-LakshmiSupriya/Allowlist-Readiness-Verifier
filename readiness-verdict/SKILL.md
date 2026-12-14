@@ -198,18 +198,34 @@ record** → this is missing test data the pre-run check (section 2) did not cat
   (the comment's readers are the story's developer and testers, not the agent; person's instruction 2026-12-08).
 - `-Accept` is the person's decision, never yours.
 - Data is created only through test-data-forge (its gates, its audit log); never with ad-hoc SQL.
-- Accessibility beyond the lifecycle's keyboard-only save comes from the **WCAG Accessibility Agent**
-  (bundled with this repository in `wcag-accessibility-agent\` — nothing to install separately, its
-  script dependencies npm-install on first use):
-  `.\Run-Accessibility.ps1 -Story <id>` after a verify run picks the auditor for the story's kind
-  (tab / grid / view / form) from `resolve.json` and writes DRAFT findings to `runs\<id>\a11y\report-draft.md`.
-  Keyboard-only by default (`-Narrator` adds the per-step UI Automation readings). The draft is
-  pre-classified, not a verdict: a person (or you, on their ask) verifies each finding; it
-  never changes the readiness verdict.
-- When the draft exists, `-Post` splits its findings (2026-11-18): findings in shared SKY UX building
-  blocks (modal shell, lookup/autocomplete, grid row menu — the APP_LEVEL patterns in `src/post.ts`)
-  human-friendly attachment `accessibility-findings-application-level-<id>.html` linked from the
-  comment; everything else is SPEC-level and lands directly in the checklist row.
+- Accessibility has two checks that differ in scope and in how they start:
+  1. **Keyboard-only save** — part of every run, SKY UX only. The form lifecycle (add, edit, delete) saves
+     using only the keyboard and checks focus and tab order. Classic is filled with the pointer and records
+     one INFO row saying the accessibility checks were skipped; the verifier's keyboard rule (rule 3)
+     applies to the new UI only. This check can affect the verdict.
+  2. **WCAG 2.2 AA audit** — the **WCAG Accessibility Agent** (bundled in `wcag-accessibility-agent\`,
+     nothing to install separately, its script dependencies npm-install on first use). It is **not started
+     by `Verify-Readiness.ps1` or `Verify-Feature.ps1`**: run
+     `.\Run-Accessibility.ps1 -Story <id>` yourself after a verify run has written `resolve.json`.
+     Playwright auditors run against the story's SKY UX URL; the auditor follows the component kind:
+
+     | Kind | Auditor |
+     |---|---|
+     | tab | `audit-tabs.js` |
+     | section (list builder or data list) | `audit-grid.js` |
+     | section (data form) | `audit-view.js` |
+     | action that opens a form | `audit-form.js` |
+
+     Keyboard-only by default (about 1.5–2 minutes); `-Narrator` adds a UI Automation (Narrator) reading
+     for each keyboard step. The output `runs\<id>\a11y\report-draft.md` is a pre-classified DRAFT, not a
+     verdict: a person (or you, on their ask) verifies each finding; it never changes the readiness verdict.
+- The draft only reaches ADO if it exists when the comment is built, so run the audit **before** `-Post`
+  (or `-DryRun` to preview); without it the comment has no WCAG findings. `-Post` splits the findings
+  (2026-11-18): findings in shared SKY UX building blocks (modal shell, lookup/autocomplete, grid row
+  menu — the APP_LEVEL patterns in `src/post.ts`) are APPLICATION-level and go into the attachment
+  `accessibility-findings-application-level-<id>.html` linked from the comment; everything else is
+  SPEC-level and lands word-for-word in the Accessibility checklist row as a WARN marked
+  "draft — needs human verification".
 - Local CRM only (`local-crm.json`); the script refuses any other classic host.
 - `verify-policy.json` holds the team's decisions on which differences block; changing it is a team decision.
 - Say "ready to be allowlisted", never "allowlisted".
