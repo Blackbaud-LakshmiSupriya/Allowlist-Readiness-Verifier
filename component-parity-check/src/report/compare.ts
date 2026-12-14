@@ -323,6 +323,22 @@ function compareAction(c: Map<string, CheckResult>, n: Map<string, CheckResult>)
   if (enabled) {
     rows.push({ aspect: 'Action enabled', status: enabled[0].enabled === enabled[1].enabled ? 'MATCH' : 'DIFF', detail: `classic ${enabled[0].enabled} · new UI ${enabled[1].enabled}` });
   }
+  const icon = pick<{ icon: string | null }>(ACTION_EV.icon);
+  if (icon) {
+    const [ci, ni] = [icon[0].icon, icon[1].icon];
+    // SKY UX falls back to a generic diamond / rhombus glyph when the action brings no icon of its own:
+    // both meaningful → MATCH; classic meaningful but SKY UX generic / missing → DIFF (a warning through
+    // verify-policy.json, never blocking — person's decision 2026-12-14, gap #2 follow-up).
+    const genericNewUi = !ni || /diamond|rhombus/i.test(ni);
+    rows.push({
+      aspect: 'Action icon',
+      status: ci && genericNewUi ? 'DIFF' : 'MATCH',
+      detail:
+        ci && genericNewUi
+          ? `classic renders "${ci}" but new UI renders ${ni ? `the generic placeholder "${ni}"` : 'no icon'} — give the action its own SKY UX icon`
+          : `classic ${ci ?? 'none'} · new UI ${ni ?? 'none'}`,
+    });
+  }
   const outcome = pick<{ kind: string; title?: string; pageId?: string }>(ACTION_EV.outcome);
   if (outcome) {
     const [a, b] = outcome;

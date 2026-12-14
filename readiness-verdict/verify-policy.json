@@ -6,6 +6,7 @@
     "allowFieldLabelChanges: accepted relabellings — a \"Field set\" DIFF whose classic-only / new-UI-only lists are exactly one of these pairs does not block. Each entry is a decision someone took after looking at both forms; add the form and date in note.",
     "blockingDiffAspects: 'all' (default) or a list of aspect patterns (same syntax); a DIFF blocks only when it matches this list and is not in allow.",
     "Decided by Akshat on 2026-11-03: field ORDER, required markers (classic hides them once a value exists), control types (SKY date picker is a text box) and the set of service calls do not matter; the SET of fields must be the same ('Field set' / 'Field count' stay blocking); the contextrecordid difference on the SKY UX Edit action is parked, not accepted (allowIdKeys). Also 2026-11-03: WHERE and HOW validation happens (server vs browser, which fields get flagged, message wording) does not matter as long as the bad save is refused in both UIs; the refused-save checks themselves still FAIL when a bad save is accepted.",
+    "Decided by LakshmiSupriya.Yarra on 2026-12-14 (gap #2 follow-up): 'Action icon' — classic rendering a meaningful icon while SKY UX shows the generic diamond / rhombus placeholder (or none) is a DIFF that WARNS, never blocks; both icons meaningful = MATCH (compare.ts compareAction).",
     "Not configurable: '<phase>: field update payloads' rows must exist and MATCH for add/edit stories (rule 6); classic host must be localhost and skyDevMode true (rule 7); both form-open screenshots must exist (rule 8); FAIL rows, non-PASS outcomes and vacuous PASS rows always block (rules 1-5).",
     "Verdict precedence when several rules fire: ENV_MISMATCH > FAILED > NOT_VERIFIED. All blockers are listed regardless."
   ],
@@ -32,7 +33,8 @@
     "Tab load: service calls",
     "Tab load: repeated calls",
     "Invoke: service calls",
-    "Invoke: repeated calls"
+    "Invoke: repeated calls",
+    "Action icon"
   ],
   "allowIdKeys": [
     "contextrecordid"

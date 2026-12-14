@@ -38,6 +38,25 @@ export function compareUis(classic: ChecklistPayload | undefined, newUi: Checkli
   const c = index(classic.results);
   const n = index(newUi.results);
 
+  // ── action icon ─────────────────────────────────────────────────────────
+  // Recorded by component-parity-check's action parity ('Action icon' INFO rows). SKY UX falls back to a
+  // generic diamond / rhombus glyph when the action brings no icon of its own: both meaningful → MATCH;
+  // classic meaningful but SKY UX generic / missing → DIFF, allowed by verify-policy.json so it WARNS and
+  // never blocks (person's decision 2026-12-14, gap #2 follow-up).
+  const cIcon = c.get('Action icon')?.data as { icon: string | null } | undefined;
+  const nIcon = n.get('Action icon')?.data as { icon: string | null } | undefined;
+  if (cIcon && nIcon) {
+    const genericNewUi = !nIcon.icon || /diamond|rhombus/i.test(nIcon.icon);
+    rows.push({
+      aspect: 'Action icon',
+      status: cIcon.icon && genericNewUi ? 'DIFF' : 'MATCH',
+      detail:
+        cIcon.icon && genericNewUi
+          ? `classic renders "${cIcon.icon}" but new UI renders ${nIcon.icon ? `the generic placeholder "${nIcon.icon}"` : 'no icon'} — give the action its own SKY UX icon`
+          : `classic ${cIcon.icon ?? 'none'} · new UI ${nIcon.icon ?? 'none'}`,
+    });
+  }
+
   // ── fields ──────────────────────────────────────────────────────────────
   const cf = c.get('Form fields (ordered)')?.data as FieldsData | undefined;
   const nf = n.get('Form fields (ordered)')?.data as FieldsData | undefined;
