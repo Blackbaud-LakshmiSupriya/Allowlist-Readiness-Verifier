@@ -29,6 +29,8 @@ export const SECTION_EVIDENCE = {
 export const ACTION_EVIDENCE = {
   siblings: 'Actions alongside (same toolbar / menu)',
   enabled: 'Action enabled',
+  /** The icon rendered next to the caption (tool gap #2): classic ExtJS image file vs SKY UX icon name. */
+  icon: 'Action icon',
   outcome: 'Action outcome',
   prompt: 'Confirmation prompt',
   defaults: 'Form default values',

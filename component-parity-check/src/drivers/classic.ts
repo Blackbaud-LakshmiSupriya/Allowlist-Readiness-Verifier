@@ -408,6 +408,29 @@ export class ClassicDriver implements UiDriver {
     );
   }
 
+  /** ExtJS renders action icons as an <img> or a background-image on the button / menu item: report the file name. */
+  actionIcon(control: Locator): Promise<string | null> {
+    return control
+      .evaluate((el) => {
+        const root = (el.closest('button, a, .x-menu-item, .x-btn, td') ?? el) as HTMLElement;
+        const fileOf = (u: string): string | null => /([^/\\)'"?]+\.(?:png|gif|svg|jpe?g))/i.exec(u)?.[1] ?? null;
+        const img = root.querySelector('img');
+        if (img?.src) {
+          const f = fileOf(img.src);
+          if (f) return f;
+        }
+        for (const node of [root, ...Array.from(root.querySelectorAll<HTMLElement>('*')).slice(0, 25)]) {
+          const bg = getComputedStyle(node).backgroundImage;
+          if (bg && bg !== 'none') {
+            const f = fileOf(bg);
+            if (f) return f;
+          }
+        }
+        return null;
+      })
+      .catch(() => null);
+  }
+
   currentPageId(): string | undefined {
     return this.page.url().match(/pageId=([0-9a-f-]{36})/i)?.[1]?.toLowerCase();
   }

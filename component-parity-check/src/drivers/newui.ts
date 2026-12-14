@@ -408,6 +408,30 @@ export class NewUiDriver implements UiDriver {
     });
   }
 
+  /** SKY UX renders action icons as <sky-icon> (icon name), an svg symbol or a Font Awesome class: report the name. */
+  actionIcon(control: Locator): Promise<string | null> {
+    return control
+      .evaluate((el) => {
+        const root = (el.closest('button, a, [role="menuitem"]') ?? el) as HTMLElement;
+        const skyIcon = root.querySelector('sky-icon');
+        const name = skyIcon?.getAttribute('iconname') ?? skyIcon?.getAttribute('icon');
+        if (name) return `sky-icon ${name}`;
+        const use = root.querySelector('svg use');
+        const href = use?.getAttribute('href') ?? use?.getAttribute('xlink:href');
+        const sym = href ? /#(.+)$/.exec(href)?.[1] : undefined;
+        if (sym) return `svg ${sym}`;
+        const fa = Array.from(root.querySelectorAll('[class*="fa-"]'))
+          .flatMap((n) => Array.from(n.classList))
+          .find((c) => c.startsWith('fa-') && c !== 'fa');
+        if (fa) return fa;
+        const img = root.querySelector('img');
+        const src = img?.getAttribute('src');
+        if (src) return /([^/\\)'"?]+\.(?:png|gif|svg|jpe?g))/i.exec(src)?.[1] ?? 'img';
+        return null;
+      })
+      .catch(() => null);
+  }
+
   currentPageId(): string | undefined {
     return this.page.url().match(/\/pages\/([0-9a-f-]{36})/i)?.[1]?.toLowerCase();
   }

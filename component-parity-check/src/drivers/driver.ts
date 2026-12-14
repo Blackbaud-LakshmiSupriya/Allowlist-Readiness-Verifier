@@ -171,6 +171,8 @@ export interface UiDriver {
   anyAction(caption: Caption): Locator;
   /** False when the control is rendered disabled / greyed out. */
   isEnabled(control: Locator): Promise<boolean>;
+  /** The icon rendered on/next to the control (classic: the ExtJS image file name; SKY UX: the icon name), null when none (tool gap #2). */
+  actionIcon(control: Locator): Promise<string | null>;
   /** Page id in the current URL, if any (detects ShowPage / BrowseQueryResults navigation). */
   currentPageId(): string | undefined;
 

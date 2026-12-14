@@ -209,6 +209,21 @@ class ActionParityRun {
       return;
     }
 
+    // ── evidence: the rendered icon ───────────────────────────────────────
+    // Recorded per UI (classic: the ExtJS image file; SKY UX: the icon name) so a missing or different
+    // glyph is visible in the evidence (tool gap #2, story 4017096, 2026-12-14). The representations
+    // legitimately differ between the UIs, so this is evidence, not a blocking comparison — promoting it
+    // to a compared aspect is a verify-policy (team) decision.
+    await cl.check(
+      `${EV.icon} recorded`,
+      async () => {
+        const icon = await this.driver.actionIcon(control!);
+        cl.info(EV.icon, icon ?? 'none', { icon: icon ?? null });
+        return icon ?? 'none';
+      },
+      { soft: true },
+    );
+
     // ── C2 enabled ────────────────────────────────────────────────────────
     const enabled = await this.driver.isEnabled(control);
     cl.info(EV.enabled, String(enabled), { enabled });
