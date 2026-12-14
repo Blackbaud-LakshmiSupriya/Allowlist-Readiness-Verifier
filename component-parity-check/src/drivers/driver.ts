@@ -173,6 +173,8 @@ export interface UiDriver {
   isEnabled(control: Locator): Promise<boolean>;
   /** The icon rendered on/next to the control (classic: the ExtJS image file name; SKY UX: the icon name), null when none (tool gap #2). */
   actionIcon(control: Locator): Promise<string | null>;
+  /** Best-effort wait until the current page has finished rendering (load masks / wait spinners gone) — used before evidence snips of a landed page. */
+  waitForPageSettled(timeoutMs?: number): Promise<void>;
   /** Page id in the current URL, if any (detects ShowPage / BrowseQueryResults navigation). */
   currentPageId(): string | undefined;
 

@@ -435,6 +435,22 @@ export class ClassicDriver implements UiDriver {
     return this.page.url().match(/pageId=([0-9a-f-]{36})/i)?.[1]?.toLowerCase();
   }
 
+  /** Best-effort: the landed page is rendered when the title moved off "Loading", no ExtJS load mask is up and no "Loading…" text shows. */
+  async waitForPageSettled(timeoutMs = 20_000): Promise<void> {
+    const mask = this.page.locator('.ext-el-mask, .x-mask-loading, .x-masked').filter({ visible: true }).first();
+    const loadingText = this.page.getByText(/^\s*Loading(\.\.\.|…)?\s*$/).first();
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const busy =
+        /^Loading/.test(await this.page.title().catch(() => '')) ||
+        (await mask.isVisible().catch(() => false)) ||
+        (await loadingText.isVisible().catch(() => false));
+      if (!busy) break;
+      await this.page.waitForTimeout(250);
+    }
+    await this.page.waitForTimeout(500); // one paint after the last mask clears
+  }
+
   async renderedSections(): Promise<RenderedSection[]> {
     return this.page.evaluate(() => {
       const isVisible = (el: Element): boolean => {

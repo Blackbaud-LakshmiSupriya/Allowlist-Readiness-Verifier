@@ -536,7 +536,9 @@ class ActionParityRun {
         {
           // Evidence of the navigation itself: for a ShowPage action the behaviour IS the landing — save the
           // landed page as <story>-<ui>-action-target.png next to the pre-invoke action shot, so a reviewer
-          // sees WHERE each UI landed (tool gap #1, story 4017096, 2026-12-14). Taken for pass and fail alike.
+          // sees WHERE each UI landed (tool gap #1, story 4017096, 2026-12-14). Taken for pass and fail alike,
+          // after the landed page finished rendering (wait spinners / load masks gone — person's ask 2026-12-14).
+          await this.driver.waitForPageSettled().catch(() => undefined);
           const targetPng = await this.driver.page.screenshot({ fullPage: true }).catch(() => undefined);
           const targetShot = saveEvidenceScreenshot(cfg.action.storyId, this.driver.kind, 'action-target', targetPng);
           if (targetShot) cl.info('Screenshot: action target', targetShot, { what: 'action-target', file: targetShot });

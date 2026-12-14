@@ -436,6 +436,17 @@ export class NewUiDriver implements UiDriver {
     return this.page.url().match(/\/pages\/([0-9a-f-]{36})/i)?.[1]?.toLowerCase();
   }
 
+  /** Best-effort: the landed page is rendered when no SKY wait spinner / wait mask is visible any more. */
+  async waitForPageSettled(timeoutMs = 20_000): Promise<void> {
+    await this.page.waitForLoadState('networkidle', { timeout: Math.min(timeoutMs, 10_000) }).catch(() => undefined);
+    const spinner = this.page.locator('sky-wait, .sky-wait, .sky-wait-mask').filter({ visible: true }).first();
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline && (await spinner.isVisible().catch(() => false))) {
+      await this.page.waitForTimeout(250);
+    }
+    await this.page.waitForTimeout(500); // one paint after the last spinner clears
+  }
+
   async renderedSections(): Promise<RenderedSection[]> {
     return this.page.evaluate(() => {
       const isVisible = (el: Element): boolean => {
