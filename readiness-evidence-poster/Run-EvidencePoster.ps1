@@ -319,18 +319,15 @@ switch ($PSCmdlet.ParameterSetName) {
       "<p><i>No classic ↔ SKY UX verification was run. Remove the tag and re-run the allowlist agent if this changes.</i></p>"
 
     Step "Marking story $NotTestedStory as not tested (skip tag: $($manifest.skip.tags -join ', '))"
-    $existing = (Invoke-RestMethod -Headers $h "$($api)/comments?api-version=7.1-preview.4").comments | Where-Object { $_.text -like '*Not going to test this story because it is tagged*' -or $_.text -like '*We are not supporting this because of this condition*' }
+    # Every run ADDS its comment — existing comments are never considered or deleted (person's instruction
+    # 2026-12-14, extending the 2026-12-08 rule of the verdict pipeline to this path).
     if ($DryRun) {
       Write-Host '--- DRY RUN (nothing posted) ---'
-      if ($existing) { Write-Host "(a 'not going to test' comment already exists: $($existing[0].id) — a real run would skip posting)" }
       Write-Host "comment:`n$comment"
       return
     }
-    if ($existing) { Write-Host "already commented ($($existing[0].id)) — not posting again" }
-    else {
-      $c = Invoke-RestMethod -Method Post -Headers $h -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject @{ text = $comment }))) "$($api)/comments?api-version=7.1-preview.4"
-      Write-Host "comment posted: $($c.url)"
-    }
+    $c = Invoke-RestMethod -Method Post -Headers $h -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject @{ text = $comment }))) "$($api)/comments?api-version=7.1-preview.4"
+    Write-Host "comment posted: $($c.url)"
     Remove-Item -Recurse -Force $RunFolder
     Write-Host 'temp run folder deleted — run ends here (story not tested)'
   }

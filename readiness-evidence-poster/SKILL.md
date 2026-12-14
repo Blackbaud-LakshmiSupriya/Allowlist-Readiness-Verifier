@@ -46,9 +46,10 @@ Post the reason and clean up:
 ```
 
 It comments *"Not going to test this story because it is tagged …"* with a
-table of tag · work item · title (it does not post twice if that comment
-already exists), then deletes the run folder. No Phases 1–5, no index check,
-no data, no browser.
+table of tag · work item · title — every run ADDS its comment; existing
+comments are never considered or deleted (person's instruction 2026-12-14,
+same rule as the verdict pipeline's post step) — then deletes the run folder.
+No Phases 1–5, no index check, no data, no browser.
 
 ### Phase 1 — Resolve the story → spec (test-data-forge only)
 
