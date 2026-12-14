@@ -35,7 +35,9 @@ cd readiness-verdict
 ```
 
 One ✓ / ✗ / ! line per step, each ✗ with the exact command to fix it: Node 24 (nvm), the two runners installed,
-Google Chrome, the Infinity MCP index, `ADO_PAT`, `local-crm.json` and its three live probes (local classic CRM,
+Google Chrome, the Infinity MCP index — which must hold BOTH spec repos, the Infinity checkout and the Products
+(platform catalog) checkout (person's requirement 2026-12-14; a story whose spec lives in an unindexed repo exits 4) —
+`ADO_PAT`, `local-crm.json` and its three live probes (local classic CRM,
 `ng serve` of the SKY host SPA, the local BFF), `records.json`, `featureFilter.bypass` in the SPA, the sources, and
 the test-data-forge config. **Run every fix it prints yourself, then run setup again, until it says "Ready".** That
 includes starting the two local services when they are down: `ng serve` and the BFF `inf-uxbff-svc` are

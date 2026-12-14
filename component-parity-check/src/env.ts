@@ -34,7 +34,8 @@ export function isLocalClassic(): boolean {
 }
 
 export function classicRecordUrl(pageId: string, recordId: string, tabId?: string): string {
-  const hash = `#pageType=p&pageId=${pageId}&recordId=${recordId}${tabId ? `&tabId=${tabId}` : ''}`;
+  // An empty recordId is a page that opens without a record (no ContextRecordType, e.g. an admin page).
+  const hash = `#pageType=p&pageId=${pageId}${recordId ? `&recordId=${recordId}` : ''}${tabId ? `&tabId=${tabId}` : ''}`;
   return `${env.classicBaseUrl}/webui/webshellpage.aspx?databaseName=${env.classicDatabaseName}${hash}`;
 }
 
@@ -44,7 +45,8 @@ export function classicHomeUrl(): string {
 
 export function newUiRecordUrl(pageId: string, recordId: string, tabId?: string): string {
   const tab = tabId ? `&${pageId}-active-tab=${tabId}` : '';
-  return `${env.newUiBaseUrl}/pages/${pageId}/records/${recordId}?envid=${env.envId}&svcid=${env.svcId}${tab}`;
+  // An empty recordId is a page that opens without a record (no ContextRecordType, e.g. an admin page).
+  return `${env.newUiBaseUrl}/pages/${pageId}${recordId ? `/records/${recordId}` : ''}?envid=${env.envId}&svcid=${env.svcId}${tab}`;
 }
 
 export function classicFunctionalAreaUrl(faId: string): string {

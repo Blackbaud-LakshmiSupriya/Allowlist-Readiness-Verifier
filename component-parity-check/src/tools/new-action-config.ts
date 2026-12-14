@@ -177,7 +177,8 @@ function main(): void {
   const negative = guidArg(argv, 'negative');
   if (!guid) fail('--guid <action guid> is required');
   if (!Number.isFinite(story) || story <= 0) fail('--story <ADO story id> is required');
-  if (!record) fail('--record <test record guid> is required (the page context record)');
+  const recordless = argv.includes('--recordless');
+  if (!record && !recordless) fail('--record <test record guid> is required (the page context record), or --recordless for a page that opens without a record (no ContextRecordType)');
   const force = argv.includes('--force');
 
   const existing = existingConfig(ACTIONS_DIR, story);
@@ -229,7 +230,7 @@ function main(): void {
     `  specFile: '${esc(path.basename(f.file))}',`,
     `  page: { id: '${f.page.id}', name: '${esc(f.page.name)}' },`,
     `  records: {`,
-    `    positive: { id: '${record}', label: '${esc(arg(argv, 'record-label') ?? record!)}' },`,
+    `    positive: { id: '${record ?? ''}', label: '${esc(arg(argv, 'record-label') ?? record ?? 'no record (the page opens without one)')}' },`,
     ...(negative ? [`    negative: { id: '${negative}', label: '${esc(arg(argv, 'negative-label') ?? negative)}' },`] : []),
     `  },`,
     ...(f.parentTab ? [`  parentTab: { id: '${f.parentTab.id}', caption: '${esc(String(f.parentTab.caption))}' },${isExpr(String(f.parentTab.caption)) ? todo('the parent tab caption') : ''}`] : []),

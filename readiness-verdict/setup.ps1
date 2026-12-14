@@ -275,10 +275,33 @@ $indexDirs = @()
 if ($env:INFINITY_INDEX_DIR) { $indexDirs += $env:INFINITY_INDEX_DIR }
 $indexDirs += @((Join-Path $env:USERPROFILE '.infinity-crm-index'), (Join-Path $env:USERPROFILE '.skyux-crm-index'))
 $indexDb = $indexDirs | ForEach-Object { Join-Path $_ 'crm-config.db' } | Where-Object { Test-Path $_ } | Select-Object -First 1
-$specRoot = if ($env:CRM_SPEC_ROOT) { $env:CRM_SPEC_ROOT } else { 'C:\Projects\Infinity\DEV\MAIN' }
+$specRoot = if ($env:CRM_SPEC_ROOT) { ($env:CRM_SPEC_ROOT -split ';')[0].Trim() } else { 'C:\Projects\Infinity\DEV\MAIN' }
 if ($indexDb) {
   $dbItem = Get-Item $indexDb
   Ok 'MCP index' "$indexDb ($(Format-Size $dbItem.Length), written $($dbItem.LastWriteTime.ToString('yyyy-MM-dd HH:mm')))"
+  # Both spec repos must be indexed (person's requirement 2026-12-14): the Infinity checkout AND the Products
+  # (platform catalog) checkout — stories whose specs live in Products (e.g. Attribute Categories) exit 4 otherwise.
+  if ($mcpDir) {
+    $repoListJs = Join-Path $env:TEMP 'setup-index-repos.js'
+    @(
+      "const Database = require(String.raw``$(Join-Path $mcpDir 'node_modules\better-sqlite3')``);"
+      "const db = new Database(String.raw``$indexDb``, { readonly: true });"
+      "try { console.log(JSON.stringify(db.prepare('SELECT repo_id, repo_path, last_indexed FROM repos').all())); } catch { console.log('[]'); }"
+    ) | Set-Content $repoListJs -Encoding utf8
+    $repoJson = Invoke-Native node @($repoListJs) 2>$null
+    Remove-Item $repoListJs -Force -ErrorAction SilentlyContinue
+    $repos = @()
+    try { $repos = @("$repoJson" | ConvertFrom-Json) } catch { }
+    foreach ($r in $repos) {
+      if (Test-Path $r.repo_path) { Ok "  repo $($r.repo_id)" "$($r.repo_path) (last indexed $(([datetime]$r.last_indexed).ToString('yyyy-MM-dd')))" }
+      else { Note "  repo $($r.repo_id)" "indexed from $($r.repo_path), but that path no longer exists — resolve.ts cannot read its spec files from disk" "restore the checkout at $($r.repo_path), or re-index it from its new location" }
+    }
+    foreach ($required in @('infinity', 'products')) {
+      if (-not ($repos | Where-Object { $_.repo_id -ieq $required })) {
+        Bad "  repo $required" "the index has no '$required' repo — stories whose specs live there resolve to exit 4 (GUID not in the index)" "index it once: ask the agent to run the infinity-mcp-server 'index_knowledge_base' tool with repoId '$required' and repoPath '<the $required checkout, e.g. C:\BBCRM\$(if ($required -eq 'infinity') { 'Infinity' } else { 'Products' })>' (background=true)"
+      }
+    }
+  }
 } else {
   $src = if ($mcpSource) { $mcpSource } else { 'C:\Projects\infinity-mcp-server' }
   $buildFirst = ''
@@ -287,8 +310,8 @@ if ($indexDb) {
   $indexCmd = "${buildFirst}pwsh -NoProfile -File $src\scripts\run-indexing.ps1 -RepoPath '$specRoot' -Clean"
   Bad 'MCP index' "crm-config.db not found in INFINITY_INDEX_DIR, %USERPROFILE%\.infinity-crm-index or .skyux-crm-index — build it once from the Infinity checkout (the first full index of DEV\MAIN takes a long time — the database ends up around 1 GB; run it and get a coffee). It writes %USERPROFILE%\.infinity-crm-index\crm-config.db; run-indexing.ps1 needs PowerShell 7 (pwsh) and Node 24" $indexCmd
 }
-if (Test-Path $specRoot) { Ok 'Infinity specs' "$specRoot (resolve.ts reads page specs from it; form-lifecycle-check's generator needs it)" }
-else { Note 'Infinity specs' "no Infinity checkout at $specRoot — resolve.ts falls back to the index, but generating a form-lifecycle-check config for a new story needs the spec XML" 'get the Infinity DEV\MAIN checkout, or set CRM_SPEC_ROOT to where it is' }
+if (Test-Path $specRoot) { Ok 'Infinity specs' "$specRoot (resolve.ts prefers each indexed repo's own path and falls back to this; the generators walk every root of the ';'-separated CRM_SPEC_ROOT list)" }
+else { Note 'Infinity specs' "no Infinity checkout at $specRoot — resolve.ts falls back to the index's repo paths, but generating a form-lifecycle-check config for a new story needs the spec XML" "get the Infinity DEV\MAIN checkout, or set CRM_SPEC_ROOT to where it is (';'-separated when several spec repos exist, e.g. Infinity;Products)" }
 if (-not (Get-Command pwsh -ErrorAction SilentlyContinue)) { Note 'PowerShell 7' 'pwsh is not on PATH — only needed for the MCP scripts (run-indexing.ps1, install-mcp-server.ps1)' 'winget install Microsoft.PowerShell' }
 
 # 4. ADO_PAT ───────────────────────────────────────────────────────────────

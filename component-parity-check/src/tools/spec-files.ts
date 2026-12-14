@@ -9,7 +9,7 @@ import { DOMParser } from '@xmldom/xmldom';
 
 import type { SectionKind, TabSectionSpec } from '../config/types';
 
-const SPEC_ROOTS = [process.env.CRM_SPEC_ROOT, 'C:\\Projects\\Infinity\\DEV\\MAIN', 'C:\\BBCRM\\Infinity'].filter(Boolean) as string[];
+const SPEC_ROOTS = [...(process.env.CRM_SPEC_ROOT?.split(';') ?? []), 'C:\\Projects\\Infinity\\DEV\\MAIN', 'C:\\BBCRM\\Infinity'].map((r) => r.trim()).filter(Boolean);
 // Revision copies (…ServiceRevisions.Specs53\21700.Foo.Page.xml) repeat the same GUIDs with older content.
 const SKIP_DIRS = /^(bin|obj|node_modules|\.git|Deploy|TestResults)$|ServiceRevisions/i;
 const REVISION_COPY = /^\d+\./;
@@ -68,8 +68,10 @@ export function findInPageSpecs<T>(
 }
 
 function scanPageSpecs(guid: string, visit: (doc: Document, file: string) => void): { files: number } {
-  const root = SPEC_ROOTS.find((r) => fs.existsSync(r));
-  if (!root) fail(`no Infinity checkout found — set CRM_SPEC_ROOT (tried ${SPEC_ROOTS.join(', ')})`);
+  // CRM_SPEC_ROOT may hold several checkouts separated by ';' (e.g. Infinity;Products, 2026-12-14): every
+  // existing root is walked — the same element GUID never lives in two repos, so hits stay unambiguous.
+  const roots = [...new Map(SPEC_ROOTS.filter((r) => fs.existsSync(r)).map((r) => [path.resolve(r).toLowerCase(), path.resolve(r)])).values()];
+  if (!roots.length) fail(`no spec checkout found — set CRM_SPEC_ROOT (a ';'-separated list is supported; tried ${SPEC_ROOTS.join(', ')})`);
   const hits: string[] = [];
   const walk = (dir: string): void => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -81,7 +83,7 @@ function scanPageSpecs(guid: string, visit: (doc: Document, file: string) => voi
       }
     }
   };
-  walk(root!);
+  for (const root of roots) walk(root);
   for (const file of hits) {
     const doc = new DOMParser({ onError: () => undefined }).parseFromString(fs.readFileSync(file, 'utf8'), 'text/xml');
     visit(doc as unknown as Document, file);

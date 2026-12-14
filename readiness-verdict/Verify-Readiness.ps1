@@ -307,8 +307,8 @@ Write-Host "  kind: $kind ($($resolved.kindReason)) · page: $($resolved.page.ca
 foreach ($w in @($resolved.warnings)) { if ($w) { Warn $w } }
 if ($kind -eq 'unsupported') { Fail "story $Story is unsupported: $($resolved.kindReason)" 4 }
 if ($kind -notin @('add', 'edit', 'delete', 'action', 'section', 'tab')) { Fail "resolve.json has an unknown kind '$kind'" 4 }
-if (-not $resolved.record -or -not $resolved.record.id) { Fail "add an entry for page $($resolved.page.id) ($($resolved.page.caption)) to records.json" 3 }
-Write-Host "  record: $($resolved.record.label) ($($resolved.record.id))"
+if (-not $resolved.record) { Fail "add an entry for page $($resolved.page.id) ($($resolved.page.caption)) to records.json" 3 }
+if (-not $resolved.record.id) { Write-Host "  record: none — the page opens without a record (no ContextRecordType)" } else { Write-Host "  record: $($resolved.record.label) ($($resolved.record.id))" }
 
 # 2b. -ResolveOnly: the pre-run data check stops here (SKILL.md §2). Legacy-only already exited 6 above;
 # what is left is the component GUID and the record the run would use. The caller (the agent) now checks the
@@ -422,8 +422,9 @@ if ($kind -in @('add', 'edit', 'delete')) {
   }
   if (-not $configFile) {
     Step "No parity config references story $Story — generating the $kind config from the page spec (record: $($resolved.record.label))"
-    $genArgs = @((Join-Path $parity "src\tools\new-$kind-config.ts"), '--guid', [string]$resolved.guid, '--story', "$Story", '--record', [string]$resolved.record.id)
-    if ($resolved.record.label) { $genArgs += @('--record-label', [string]$resolved.record.label) }
+    $genArgs = @((Join-Path $parity "src\tools\new-$kind-config.ts"), '--guid', [string]$resolved.guid, '--story', "$Story")
+    if ($resolved.record.id) { $genArgs += @('--record', [string]$resolved.record.id) } else { $genArgs += '--recordless' }
+    if ($resolved.record.label -and $resolved.record.id) { $genArgs += @('--record-label', [string]$resolved.record.label) }
     # The same GUID can live on several pages; resolve.json names the one the story is about.
     if ($resolved.page.id) { $genArgs += @('--page', [string]$resolved.page.id) }
     Push-Location $parity

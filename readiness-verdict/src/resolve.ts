@@ -247,7 +247,7 @@ function recordOperationPrompt(index: McpIndex, specRoot: string, recordOpId: st
   const spec = index.specById(recordOpId);
   if (!spec) return { why: `record operation ${lc(recordOpId)} is not in the index` };
   if (spec.specType !== 'RecordOperationSpec') return { why: `${lc(recordOpId)} is a ${spec.specType ?? 'spec'}, not a RecordOperationSpec` };
-  const file = path.join(specRoot, spec.filePath);
+  const file = path.join(index.repoPath(spec.repoId) ?? specRoot, spec.filePath);
   if (!fs.existsSync(file)) return { why: `${spec.filePath} is not in the checkout` };
   const prompt = readRecordOperationPrompt({ file, specType: spec.specType });
   return prompt ? { prompt } : { why: `${path.basename(spec.filePath)} has no StandardPrompt` };
@@ -536,7 +536,12 @@ async function main(): Promise<number> {
   try {
     result.index = { dir: index.dir, lastIndexed: null, repoId: null };
     const specRoot = fs.existsSync(SPEC_ROOT) ? SPEC_ROOT : undefined;
-    if (!specRoot) warnings.push(`Infinity checkout not found at ${SPEC_ROOT} (CRM_SPEC_ROOT) — kinds and section details come from the index only`);
+    // Spec files are relative to the repo they were indexed from: prefer that repo's own checkout (the index's
+    // repos table carries each source path, 2026-12-14 — e.g. infinity + products), fall back to CRM_SPEC_ROOT.
+    const rootFor = (repoId: string | null | undefined): string | undefined => index.repoPath(repoId) ?? specRoot;
+    if (!specRoot && index.repoRoots().size === 0) {
+      warnings.push(`no spec checkout found: ${SPEC_ROOT} (CRM_SPEC_ROOT) is missing and the index names no existing repo path — kinds and section details come from the index only`);
+    }
 
     if (!story.guid) {
       result.kindReason = 'the story description has no component ID (GUID)';
@@ -561,7 +566,8 @@ async function main(): Promise<number> {
         // "deferred" rather than "unsupported" when its Visible= (or an ancestor's) carries a legacy flag.
         // The same GUID can sit on several pages: take the one the story is about (same scoring as below).
         const pageNode = nodes.length ? choosePlacement(nodes, story, warnings, placementHints) : undefined;
-        const pageFile = specRoot && pageNode ? path.join(specRoot, pageNode.specFile) : undefined;
+        const pageRoot = pageNode ? rootFor(pageNode.repoId) : undefined;
+        const pageFile = pageNode && pageRoot ? path.join(pageRoot, pageNode.specFile) : undefined;
         if (pageNode && pageFile && fs.existsSync(pageFile)) {
           const legacy = legacyVisibility(pageFile, story.guid, legacyConditions(warnings));
           if (legacy?.notes.length) warnings.push(...legacy.notes);
@@ -579,8 +585,9 @@ async function main(): Promise<number> {
         result.index = { dir: index.dir, lastIndexed: node.lastIndexed, repoId: node.repoId };
         result.page = { id: pageId, caption: pageSpec?.name ?? node.pageCaption, specFile: node.specFile };
 
-        const pageFile = specRoot ? path.join(specRoot, node.specFile) : undefined;
-        if (specRoot && pageFile && !fs.existsSync(pageFile)) warnings.push(`${node.specFile} is not in the checkout — kind decided from the index`);
+        const nodeRoot = rootFor(node.repoId);
+        const pageFile = nodeRoot ? path.join(nodeRoot, node.specFile) : undefined;
+        if (nodeRoot && pageFile && !fs.existsSync(pageFile)) warnings.push(`${node.specFile} is not in the checkout — kind decided from the index`);
         const diskFile = pageFile && fs.existsSync(pageFile) ? pageFile : undefined;
         const ctxTitle = titleContext(story.title);
 
@@ -598,7 +605,7 @@ async function main(): Promise<number> {
           const sectionCaptionStory = kindHint === 'section' ? (story.caption ?? story.name) : ctxTitle.section;
           let classification: Classification | undefined;
           if (kindHint === 'action') {
-            classification = classifyAction(index, story, story.guid, node, diskFile, specRoot, warnings);
+            classification = classifyAction(index, story, story.guid, node, diskFile, nodeRoot, warnings);
             result.kind = classification.kind;
             result.kindReason = classification.reason;
             if (result.kind === 'delete') {
@@ -650,10 +657,15 @@ async function main(): Promise<number> {
           records[pageId] ??
           (contextType ? (records[`type:${contextType.toLowerCase()}`] ?? null) : null) ??
           (contextType ? autoPickRecord(contextType, pageId, result.page.caption, recordsFile, warnings) : null);
-        if (!contextType && !result.record) warnings.push(`page ${pageId} declares no ContextRecordType — a record cannot be picked automatically`);
+        if (!contextType && !result.record) {
+          // An admin page (no ContextRecordType) opens WITHOUT a record: nothing to ask a person for (2026-12-14,
+          // story 4207598 Attribute Categories). The empty id flows through the URLs and the parity generators.
+          result.record = { id: '', label: 'no record — the page declares no ContextRecordType (opens without a record)' };
+          warnings.push(`page ${pageId} declares no ContextRecordType — it opens without a record`);
+        }
         result.urls = buildUrls(loadLocalCrm(warnings), pageId, result.record?.id ?? null, result.tab?.id ?? null);
 
-        result.siblings = await resolveSiblings(index, story, result, { pageId, sectionId: result.section?.id ?? null, specFile: node.specFile }, diskFile, specRoot, warnings);
+        result.siblings = await resolveSiblings(index, story, result, { pageId, sectionId: result.section?.id ?? null, specFile: node.specFile }, diskFile, nodeRoot, warnings);
         // The lifecycle engine creates its own CHKTEST row with the section's Add and edits / deletes THAT row.
         // Without an Add in the same section (record-level edit forms such as "Edit prospect manager", or a
         // history list whose rows the product writes) there is nothing safe to write, so the story is verified

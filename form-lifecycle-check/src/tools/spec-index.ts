@@ -9,7 +9,7 @@ import path from 'node:path';
 
 import { DOMParser } from '@xmldom/xmldom';
 
-export const SPEC_ROOT = process.env.CRM_SPEC_ROOT ?? 'C:\\Projects\\Infinity\\DEV\\MAIN';
+export const SPEC_ROOT = (process.env.CRM_SPEC_ROOT ?? 'C:\\Projects\\Infinity\\DEV\\MAIN').split(';')[0].trim();
 
 export interface SpecHead {
   file: string;

@@ -52,7 +52,8 @@ function main(): void {
   const negative = guidArg(argv, 'negative');
   if (!guid) fail('--guid <tab guid> is required');
   if (!Number.isFinite(story) || story <= 0) fail('--story <ADO story id> is required');
-  if (!record) fail('--record <test record guid> is required (a record for which the tab is shown)');
+  const recordless = argv.includes('--recordless');
+  if (!record && !recordless) fail('--record <test record guid> is required (a record for which the tab is shown), or --recordless for a page that opens without a record (no ContextRecordType)');
   const force = argv.includes('--force');
 
   const existing = existingConfig(TABS_DIR, story);
@@ -107,7 +108,7 @@ function main(): void {
     `  specFile: '${esc(path.basename(found!.file))}',`,
     `  page: { id: '${page.id}', name: '${esc(page.name)}' },`,
     `  records: {`,
-    `    positive: { id: '${record}', label: '${esc(arg(argv, 'record-label') ?? record!)}' },`,
+    `    positive: { id: '${record ?? ''}', label: '${esc(arg(argv, 'record-label') ?? record ?? 'no record (the page opens without one)')}' },`,
     ...(negative ? [`    negative: { id: '${negative}', label: '${esc(arg(argv, 'negative-label') ?? negative)}' },`] : []),
     `  },`,
     ...(parent ? [`  parentTab: { id: '${parent.id}', caption: '${esc(parent.caption)}' },${isExpr(parent.caption) ? todoNote('the parent tab caption') : ''}`] : []),

@@ -38,7 +38,8 @@ function main(): void {
   const record = guidArg(argv, 'record');
   if (!guid) fail('--guid <section guid> is required');
   if (!Number.isFinite(story) || story <= 0) fail('--story <ADO story id> is required');
-  if (!record) fail('--record <test record guid> is required (the page context record)');
+  const recordless = argv.includes('--recordless');
+  if (!record && !recordless) fail('--record <test record guid> is required (the page context record), or --recordless for a page that opens without a record (no ContextRecordType)');
   const recordLabel = arg(argv, 'record-label');
   const force = argv.includes('--force');
 
@@ -113,7 +114,7 @@ function main(): void {
     `  title: '${esc(`${page.name} — ${section.caption}`)}',`,
     `  specFile: '${esc(path.basename(found!.file))}',`,
     `  page: { id: '${page.id}', name: '${esc(page.name)}' },`,
-    `  records: { positive: { id: '${record}', label: '${esc(recordLabel ?? record!)}' } },`,
+    `  records: { positive: { id: '${record ?? ''}', label: '${esc(recordLabel ?? record ?? 'no record (the page opens without one)')}' } },`,
     ...(found!.parentTab ? [`  parentTab: { id: '${found!.parentTab.id}', caption: '${esc(found!.parentTab.caption)}' }, // the section sits on a sub-tab`] : []),
     dynamicTab
       ? `  tab: { id: '${tab!.id}', index: ${tab!.index} }, // caption is an expression (${esc(tab!.caption)}) — located by position`

@@ -305,6 +305,31 @@ export class McpIndex {
     return row ? toSpec(row) : undefined;
   }
 
+  private repoRootsCache?: Map<string, string>;
+
+  /** repo_id → source checkout path from the index's repos table — existing directories only (2026-12-14: the
+   *  index may hold several repos, e.g. infinity + products; spec files are relative to their own repo). */
+  repoRoots(): Map<string, string> {
+    if (!this.repoRootsCache) {
+      const map = new Map<string, string>();
+      try {
+        for (const r of this.db.prepare('SELECT repo_id, repo_path FROM repos').all() as Raw[]) {
+          const p = str(r.repo_path);
+          if (p && fs.existsSync(p)) map.set(must(r.repo_id, 'repo_id').toLowerCase(), p);
+        }
+      } catch {
+        // an older index has no repos table — callers fall back to CRM_SPEC_ROOT
+      }
+      this.repoRootsCache = map;
+    }
+    return this.repoRootsCache;
+  }
+
+  /** The source checkout of one indexed repo, when that path exists on this machine. */
+  repoPath(repoId: string | null | undefined): string | undefined {
+    return repoId ? this.repoRoots().get(repoId.toLowerCase()) : undefined;
+  }
+
   /** What a page section renders: its DataList or DataForm child (action descendants excluded). */
   sectionComponent(sectionId: string, specFile: string, repoId: string): SectionComponent | undefined {
     const row = this.db
