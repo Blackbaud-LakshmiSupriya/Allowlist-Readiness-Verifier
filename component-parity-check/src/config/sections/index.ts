@@ -2,7 +2,7 @@ import { loadGenerated } from '../load-generated';
 import type { FeatureConfig } from '../types';
 
 /**
- * Section configs owned by this runner. src/tools/new-section-config.ts writes them to the git-ignored
+ * Section configs owned by this runner. src/tools/generate-section-config.ts writes them to the git-ignored
  * ./generated/ folder (loaded automatically); hand-written shared ones go here and are listed below. Only
  * `section.storyId` matters for selection; `actions` stays empty (section parity never invokes them).
  *

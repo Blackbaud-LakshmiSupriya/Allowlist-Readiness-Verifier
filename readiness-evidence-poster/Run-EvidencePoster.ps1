@@ -185,7 +185,7 @@ switch ($PSCmdlet.ParameterSetName) {
       if (-not $manifest.record.id) { Fail 'manifest has no test record — record the test-data-forge record (Phase 2) in manifest.record first' }
       if (-not (Test-Path (Join-Path $parityRunner 'node_modules\.bin\tsx.cmd'))) { Push-Location $parityRunner; npm install | Out-Host; Pop-Location }
       Step "Generating the $kind config for story $($manifest.story) from the page spec"
-      $genArgs = @("src/tools/new-$kind-config.ts", '--guid', $manifest.guid, '--story', $manifest.story, '--record', $manifest.record.id, '--record-label', "$($manifest.record.label)")
+      $genArgs = @("src/tools/generate-$kind-config.ts", '--guid', $manifest.guid, '--story', $manifest.story, '--record', $manifest.record.id, '--record-label', "$($manifest.record.label)")
       # The same GUID can live on several pages; the nav plan (Phase 2) knows which page this story is about.
       $navPlan = Join-Path $RunFolder 'nav-plan.json'
       if (Test-Path $navPlan) {

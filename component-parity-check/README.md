@@ -30,7 +30,7 @@ released are rendered.
 Generate the config from the page spec — all four section types:
 
 ```powershell
-npx tsx src/tools/new-section-config.ts --guid <section guid> --story <ADO story> --record <test record guid> --record-label "Robert Hernandez"
+npx tsx src/tools/generate-section-config.ts --guid <section guid> --story <ADO story> --record <test record guid> --record-label "Robert Hernandez"
 ```
 
 It finds the owning `*.Page.xml` under `CRM_SPEC_ROOT` (else `C:\Projects\Infinity\DEV\MAIN`, else
@@ -73,7 +73,7 @@ Generate the config from the page spec (the tab's caption, `Visible=`, its secti
 and `Visible=`, its sub-tabs, and its parent tab when it is a sub-tab):
 
 ```powershell
-npx tsx src/tools/new-tab-config.ts --guid <tab guid> --story <ADO story> --record <record where the tab shows> `
+npx tsx src/tools/generate-tab-config.ts --guid <tab guid> --story <ADO story> --record <record where the tab shows> `
   [--negative <record where its Visible= is false> --negative-label "…"]
 ```
 
@@ -104,7 +104,7 @@ declined. Action stories already configured in form-lifecycle-check (its form / 
 up read-only too. Generate a config from the page spec:
 
 ```powershell
-npx tsx src/tools/new-action-config.ts --guid <action guid> --story <ADO story> --record <record> [--page <page guid>] `
+npx tsx src/tools/generate-action-config.ts --guid <action guid> --story <ADO story> --record <record> [--page <page guid>] `
   [--negative <record where its Visible= is false>]
 ```
 

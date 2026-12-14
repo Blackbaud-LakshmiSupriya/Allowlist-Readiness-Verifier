@@ -422,7 +422,7 @@ if ($kind -in @('add', 'edit', 'delete')) {
   }
   if (-not $configFile) {
     Step "No parity config references story $Story — generating the $kind config from the page spec (record: $($resolved.record.label))"
-    $genArgs = @((Join-Path $parity "src\tools\new-$kind-config.ts"), '--guid', [string]$resolved.guid, '--story', "$Story")
+    $genArgs = @((Join-Path $parity "src\tools\generate-$kind-config.ts"), '--guid', [string]$resolved.guid, '--story', "$Story")
     if ($resolved.record.id) { $genArgs += @('--record', [string]$resolved.record.id) } else { $genArgs += '--recordless' }
     if ($resolved.record.label -and $resolved.record.id) { $genArgs += @('--record-label', [string]$resolved.record.label) }
     # The same GUID can live on several pages; resolve.json names the one the story is about.
