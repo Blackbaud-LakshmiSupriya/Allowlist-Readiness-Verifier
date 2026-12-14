@@ -366,7 +366,15 @@ export class NewUiDriver implements UiDriver {
 
   async pageAction(groupCaption: string | undefined, caption: Caption): Promise<Locator> {
     if (groupCaption) {
-      await this.#pageActionGroupButton(groupCaption).click();
+      // SKY UX flattens a page action group that holds a SINGLE action into a plain header button (no
+      // sky-dropdown; classic keeps the group menu in both cases) — fall back to the ungrouped locator
+      // when the group's dropdown is not there (tool gap #3, story 4017107, 2026-12-14).
+      await this.page.locator('sky-page-header-actions').first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
+      const group = this.#pageActionGroupButton(groupCaption);
+      if (!(await group.isVisible().catch(() => false))) {
+        return this.page.locator('sky-page-header-actions').getByRole('button').filter({ hasText: exact(caption) }).first();
+      }
+      await group.click();
       await expect(this.#openMenu(), `page action group "${groupCaption}" opens`).toBeVisible({ timeout: 10_000 });
       return this.#openMenu().getByRole('button').filter({ hasText: exact(caption) }).first();
     }
@@ -375,7 +383,10 @@ export class NewUiDriver implements UiDriver {
 
   async pageActionCaptions(groupCaption: string | undefined): Promise<string[]> {
     if (!groupCaption) return [];
-    await this.#pageActionGroupButton(groupCaption).click();
+    // Same flattening as pageAction(): a single-action group has no dropdown, so there is no menu to list.
+    const group = this.#pageActionGroupButton(groupCaption);
+    if (!(await group.isVisible().catch(() => false))) return [];
+    await group.click();
     await expect(this.#openMenu(), `page action group "${groupCaption}" opens`).toBeVisible({ timeout: 10_000 });
     const items = (await this.#menuItemTexts()).map(normLabel).filter(Boolean);
     await this.closeMenus();
