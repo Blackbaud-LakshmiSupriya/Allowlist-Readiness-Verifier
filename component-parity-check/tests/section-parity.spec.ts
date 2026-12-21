@@ -436,6 +436,7 @@ class SectionParityRun {
             await this.driver.page.waitForTimeout(2_000);
             const restored = (await driver.gridSnapshot(this.#root).catch(() => ({ rows: [] as string[][] }))).rows.length;
             if (filtered > 0) throw new Error(`a no-match filter value still shows ${filtered} of ${before} row(s)`);
+            if (restored < before) throw new Error(`clearing the filter restored ${restored} of ${before} row(s)`);
             return `filtered ${before} → 0 row(s); ${restored} row(s) after clearing`;
           },
           { soft: true },

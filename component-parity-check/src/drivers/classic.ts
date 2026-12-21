@@ -315,10 +315,15 @@ export class ClassicDriver implements UiDriver {
     const clear = section.getByRole('button', { name: /clear all filters/i }).filter({ visible: true }).first();
     if (await clear.count()) {
       await clear.click();
-    } else {
-      const field = this.filterTextField(section);
-      await field.fill('');
-      await field.press('Enter');
+    }
+
+    const search = this.sectionSearchBox(section);
+    if (await search.count()) {
+      const value = await search.inputValue().catch(() => '');
+      if (value) {
+        await search.fill('');
+        await search.press('Enter');
+      }
     }
   }
 
