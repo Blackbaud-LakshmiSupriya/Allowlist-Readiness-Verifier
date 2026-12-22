@@ -60,6 +60,8 @@ Contact details, record IDs, screenshots, authentication files and machine-local
 
 ## Publishing
 
-GitHub reports this repository is public, despite the project's private/internal designation.
-Publishing is paused: no affirmative permission to change repository visibility was received.
-The fix remains on the local `gap/4017056` branch; no push or pull request was made.
+Publishing was initially paused because GitHub reports this repository is public despite the project's
+private/internal designation. The owner subsequently explicitly confirmed these changes are approved
+for public release and requested publication followed by restoration of the branch rules.
+The tested fix is merged into local `main`. Publication uses a normal fast-forward push; any temporary
+admin-enforcement bypass must be restored immediately afterward and checked against the protection backup.
