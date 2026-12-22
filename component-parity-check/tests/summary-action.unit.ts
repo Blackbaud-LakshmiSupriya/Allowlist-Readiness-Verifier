@@ -95,13 +95,15 @@ test('ambiguous summary actions fail rather than returning the first matching ca
 
 for (const [ui, Driver, maskClass] of [
   ['classic', ClassicDriver, 'ext-el-mask'],
+  ['classic widget progress', ClassicDriver, 'bbui-mask-msg bbui-mask-msg-waitonly'],
+  ['classic transparent widget overlay', ClassicDriver, 'blockUI blockOverlay'],
   ['SKY UX', NewUiDriver, 'sky-wait-mask'],
 ] as const) {
   test(`${ui} refuses a navigation target whose loading mask never clears`, async () => {
     const page = await browser.newPage();
     try {
-      await page.setContent(`<div class="${maskClass}">Still working</div>`);
-      await assert.rejects(new Driver(page).waitForPageSettled(300), /did not finish loading/);
+      await page.setContent(`<div class="${maskClass}" style="opacity:0.01">Still working</div>`);
+      await assert.rejects(new Driver(page).waitForPageSettled(1200), /did not finish loading/);
     } finally {
       await page.close();
     }
@@ -147,6 +149,26 @@ test('classic waits for visible loading text even when a cached hidden copy come
     await new ClassicDriver(page).waitForPageSettled(3000);
     assert.equal(await page.locator('#loading').isVisible(), false);
     assert.equal(await page.locator('#target').textContent(), 'Loaded target');
+  } finally {
+    await page.close();
+  }
+});
+
+test('classic verifies a redirected nested tab without activating a different tab', async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(500);
+  try {
+    await page.setContent(`
+      <div class="bbui-pages-tabpanel">
+        <ul class="x-tab-strip"><li class="x-tab-strip-active"><span class="x-tab-strip-text">Revenue</span></li></ul>
+        <ul class="x-tab-strip"><li id="nested" class="x-tab-strip-active"><span class="x-tab-strip-text">Revenue summary</span></li></ul>
+      </div>
+    `);
+    const driver = new ClassicDriver(page);
+    const tab = { id: 'nested', caption: 'Revenue summary' };
+    assert.equal(await driver.isTabSelected(tab), true);
+    await page.locator('#nested').evaluate((el) => el.classList.remove('x-tab-strip-active'));
+    assert.equal(await driver.isTabSelected(tab), false);
   } finally {
     await page.close();
   }

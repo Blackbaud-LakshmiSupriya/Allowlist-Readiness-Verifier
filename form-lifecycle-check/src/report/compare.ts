@@ -168,12 +168,13 @@ export function compareUis(classic: ChecklistPayload | undefined, newUi: Checkli
       });
     }
     // Identity params on the common calls — pair instances by what they operate on (form / action /
-    // record-operation id) so an extra classic view-form session is never compared against the new UI's
+    // record-operation id, or page/tab) so an extra classic view-form session is never compared against the new UI's
     // edit-form session. Per-field calls (updateField / getFieldDataSource) are compared as field SETS.
     // Section-level calls (list-builder loads, evaluate*SectionActions) pair by query view / section, because a
     // save refreshes every section of the tab and the two UIs do so in a different order.
     const identity = (s: CallSummary): string =>
-      s.ids['dataforminstanceid'] ?? s.ids['actionid'] ?? s.ids['recordoperationid'] ?? s.ids['datalistid'] ?? s.ids['queryviewid'] ?? s.ids['sectionid'] ?? '';
+      s.ids['dataforminstanceid'] ?? s.ids['actionid'] ?? s.ids['recordoperationid'] ?? s.ids['datalistid'] ?? s.ids['queryviewid'] ?? s.ids['sectionid'] ??
+      (s.ids['pageid'] ? `${s.ids['pageid']}:${s.ids['tabid'] ?? ''}` : '');
     for (const k of cKeys.filter((x) => nKeys.includes(x))) {
       const cs = cc.filter((x) => key(x) === k);
       const ns = nc.filter((x) => key(x) === k);

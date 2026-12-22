@@ -46,3 +46,32 @@ and compare the loaded target evidence in both UIs. No database rows were create
 The owner explicitly approved publishing the generic fix and regression tests in a pull request
 to the public repository, then resuming the feature. CRM screenshots, record data, authentication files
 and machine-local configuration remain local and untracked.
+
+## Follow-up: widget loading and declared redirects
+
+The resumed feature exposed two additional verifier gaps. Small Classic widgets can display a progress
+bar without a Loading label, preceded by a transparent blocking overlay. Also, a target page can
+explicitly declare a webshell PageRedirect; both UIs may finish on that declared page and nested tab.
+
+- Classic now waits for the widget's loading mask and blocking overlay as well as the existing masks.
+- Navigation finishes before reading the destination or recording its invocation calls.
+- A different destination is accepted only when the catalog declares it, the route tab matches and
+  that destination tab is visibly selected. Unknown visibility and ID-mapped redirects fail explicitly.
+- Classic can verify an already-selected nested tab without activating a different tab.
+- Both the component report and the canonical lifecycle comparator used by readiness pair navigation
+  requests by page/tab. The source and redirect requests are not incorrectly compared to the first
+  request in the other UI. Real page, tab and record-context differences remain failures.
+
+The owner approved extending this pull request and resuming the feature; no policy was changed.
+Four widget-loading regressions and the redirect-request pairing regression failed before their fixes.
+Afterward, **23 focused tests passed**, including both report comparators, and `npx tsc --noEmit` passed
+in both touched runner packages. The focused command is:
+
+```powershell
+node --import tsx --test tests\summary-action.unit.ts tests\navigation.unit.ts tests\action-comment.unit.ts
+```
+
+A fresh read-only run for story 4017091 passed both UI tests with no failed checks. All five unique fresh
+screenshots were inspected: the offered action is identified and both destination screenshots show
+the loaded Revenue Summary tab, without loading masks or widget progress bars. Manual graphical
+findings remain separate from this tool fix and are recorded through the supported findings file.
