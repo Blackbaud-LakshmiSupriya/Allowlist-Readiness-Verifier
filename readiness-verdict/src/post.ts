@@ -484,31 +484,37 @@ ${docRows}
   // component's rule needs; the note carries the reason and the manual creation steps (forge Phase 5).
   const dataNotePath = path.join(path.dirname(path.resolve(verdictPath)), 'data-note.html');
   const dataNote = fs.existsSync(dataNotePath) ? fs.readFileSync(dataNotePath, 'utf8').trim() : '';
+  const graphicalBlockers = (verdict.blockers ?? []).filter((blocker) =>
+    manualFindings.some((finding) => finding.graphical && blocker.startsWith(`graphical parity difference — ${finding.area}:`)),
+  );
+  const otherBlockers = (verdict.blockers ?? []).filter((blocker) => !graphicalBlockers.includes(blocker));
   const render = (images: Partial<Record<UiKind, string>>, a11yHref?: string, targets: Partial<Record<UiKind, string>> = {}, offers: Partial<Record<UiKind, string>> = {}): string =>
-    (verdict.verdict === 'VERIFIED'
-      ? ''
-      : verdict.verdict === 'REVIEW'
-        ? `<p style="background:#fff3cd;padding:8px"><b>⚠️ Verdict: REVIEW — not yet decided; a person must look before this story is ready to be allowlisted.</b> Review items, quoted from the verdict:</p>` +
-        `<ul>${(verdict.reviews ?? []).map((r) => `<li>${escHtml(humanize(`${r.aspect} — ${(r as { detail?: string }).detail ?? r.text}`))}</li>`).join('')}</ul>`
-        : `<p style="background:#f8d7da;padding:8px"><b>⛔ Verdict: ${verdict.verdict} — NOT ready to be allowlisted.</b> Blockers, quoted from the verdict:</p>` +
-        `<ul>${(verdict.blockers ?? []).map((b) => `<li>${escHtml(humanize(b))}</li>`).join('')}</ul>`) +
-    // Optional runs\<id>\data-note.html written by the test-data-forge flow when the LOCAL data could NOT
-    // be created: why it is not creatable and the manual steps a person would follow (forge Phase 5).
-    (dataNote ? `<p style="background:#e7f1ff;padding:8px"><b>🧰 Test data — why it could not be created locally, and the manual steps</b> (from the test-data-forge run):</p>${dataNote}` : '') +
-    renderComment(manifest, images.classic ?? '', images['new-ui'] ?? '') +
     (offers.classic || offers['new-ui']
       ? `<h4>Action before invocation (hover / menu revealed when needed)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +
         `<td>${offers.classic ? `<img src="${offers.classic}" alt="classic action before invocation" width="480" />` : 'Not captured'}</td>` +
         `<td>${offers['new-ui'] ? `<img src="${offers['new-ui']}" alt="skyux action before invocation" width="480" />` : 'Not captured'}</td></tr></table>`
       : '') +
+    (verdict.verdict === 'VERIFIED'
+      ? ''
+      : verdict.verdict === 'REVIEW'
+        ? `<p style="background:#fff3cd;padding:8px"><b>⚠️ Verdict: REVIEW — not yet decided; a person must look before this story is ready to be allowlisted.</b> Review items, quoted from the verdict:</p>` +
+        `<ul>${(verdict.reviews ?? []).map((r) => `<li>${escHtml(humanize(`${r.aspect} — ${(r as { detail?: string }).detail ?? r.text}`))}</li>`).join('')}</ul>`
+        : `<p style="background:#f8d7da;padding:8px"><b>⛔ Verdict: ${verdict.verdict} — NOT ready to be allowlisted.</b> Blockers:</p>` +
+        `<ul>${otherBlockers.map((b) => `<li>${escHtml(humanize(b))}</li>`).join('')}` +
+        (graphicalBlockers.length ? `<li>${graphicalBlockers.length} graphical parity blocker(s) — detailed once in Parity findings below.</li>` : '') +
+        `</ul>`) +
+    // Optional runs\<id>\data-note.html written by the test-data-forge flow when the LOCAL data could NOT
+    // be created: why it is not creatable and the manual steps a person would follow (forge Phase 5).
+    (dataNote ? `<p style="background:#e7f1ff;padding:8px"><b>🧰 Test data — why it could not be created locally, and the manual steps</b> (from the test-data-forge run):</p>${dataNote}` : '') +
+    (a11yHref
+      ? `<p>♿ <b>Accessibility (draft):</b> ${appLevel.length} application-level finding(s) from shared SKY UX components — human-friendly summary: <a href="${a11yHref}">accessibility-findings-application-level-${story}.html</a>. They are not caused by this story's spec and reproduce on every converted page using the same components.</p>`
+      : '') +
+    renderComment(manifest, images.classic ?? '', images['new-ui'] ?? '', true) +
     // For a ShowPage action the behaviour IS the navigation: show the landed page per UI (tool gap #1).
     (targets.classic || targets['new-ui']
       ? `<h4>Where the action landed (navigation target)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +
         `<td>${targets.classic ? `<img src="${targets.classic}" alt="classic target" width="480" />` : '—'}</td>` +
         `<td>${targets['new-ui'] ? `<img src="${targets['new-ui']}" alt="skyux target" width="480" />` : '—'}</td></tr></table>`
-      : '') +
-    (a11yHref
-      ? `<p>♿ <b>Accessibility (draft):</b> ${appLevel.length} application-level finding(s) from shared SKY UX components — human-friendly summary: <a href="${a11yHref}">accessibility-findings-application-level-${story}.html</a>. They are not caused by this story's spec and reproduce on every converted page using the same components.</p>`
       : '') +
     `<p><small><i>This comment was generated and posted by the allowlist-readiness verification agent.</i></small></p>`;
 

@@ -28,6 +28,11 @@ CLI) or a person runs the script and relays its files.
 | `component-parity-check/` | Read-only parity for sections, tabs and every other action (Lakshmi Supriya). Writes are blocked at the network layer. |
 | `readiness-evidence-poster/` | Builds the SKY UX dev-mode URL; its own allowlisting flow is separate. |
 
+Evidence comments put the before-invocation action snips first (when recorded), followed by the verdict,
+summary, navigation, test results and one parity-findings table. The component / open-form snips are at the
+end. Graphical blockers detailed in the findings table are counted in the verdict banner rather than
+repeated there; other blockers remain quoted in full.
+
 ## 2. Setup on a new machine
 
 Prerequisites outside this repo: a local classic CRM site in IIS with its database, the SKY UX host SPA

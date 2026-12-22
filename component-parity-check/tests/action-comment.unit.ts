@@ -5,7 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-test('comment retains form snips plus the current run offer snips, and ignores stale offers', () => {
+import { renderComment } from '../../readiness-evidence-poster/src/templates';
+
+test('comment puts offers first, form snips last, and graphical findings in one detailed table', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'action-comment-'));
   try {
     const screenshots = Object.fromEntries(['classic', 'new-ui'].map((ui) => {
@@ -27,7 +29,14 @@ test('comment retains form snips plus the current run offer snips, and ignores s
     }]));
     const resultsPath = path.join(dir, 'results.json');
     const verdictPath = path.join(dir, 'verdict.json');
-    fs.writeFileSync(verdictPath, JSON.stringify({ storyId: 42, kind: 'action', verdict: 'VERIFIED', screenshots }));
+    const finding = { area: 'Country marker', classic: 'The classic marker is absent.', skyux: 'The SKY UX marker is present.', severity: 'minor', graphical: true };
+    const graphicalBlocker = `graphical parity difference — ${finding.area}: classic: ${finding.classic} · SKY UX: ${finding.skyux} (visual parity policy)`;
+    const unmatchedBlocker = 'graphical parity difference — Another area: no matching detailed finding';
+    fs.writeFileSync(verdictPath, JSON.stringify({
+      storyId: 42, kind: 'action', verdict: 'FAILED', screenshots,
+      blockers: [graphicalBlocker, unmatchedBlocker, 'A server request failed'],
+    }));
+    fs.writeFileSync(path.join(dir, 'findings.json'), JSON.stringify([finding]));
     fs.writeFileSync(path.join(dir, 'resolve.json'), JSON.stringify({ kind: 'action', form: { id: 'form', formHeader: 'Edit fixture' } }));
     const render = (): ReturnType<typeof spawnSync> => {
       fs.writeFileSync(resultsPath, JSON.stringify({
@@ -44,6 +53,16 @@ test('comment retains form snips plus the current run offer snips, and ignores s
     let html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
     for (const file of [...Object.values(screenshots), ...Object.values(offers)]) assert.ok(html.includes(path.basename(file)));
     assert.match(html, /Action before invocation/);
+    const imageNames = [...html.matchAll(/<img src="([^"]+)"/g)].map((match) => path.basename(match[1]));
+    assert.deepEqual(imageNames, [...Object.values(offers), ...Object.values(screenshots)].map((file) => path.basename(file)));
+    assert.ok(html.indexOf('<h4>Action before invocation') < html.indexOf('Verdict: FAILED'));
+    assert.ok(html.indexOf('<h4>Classic vs SKY UX') > html.indexOf('<h4>Parity findings'));
+    assert.equal(html.split(finding.classic).length - 1, 1);
+    assert.equal(html.split(finding.skyux).length - 1, 1);
+    assert.equal(html.split('<h4>Parity findings').length - 1, 1);
+    assert.match(html, /1 graphical parity blocker\(s\)/);
+    assert.ok(html.includes(unmatchedBlocker));
+    assert.ok(html.includes('A server request failed'));
 
     fs.unlinkSync(offers.classic);
     const missing = render();
@@ -55,8 +74,24 @@ test('comment retains form snips plus the current run offer snips, and ignores s
     assert.equal(legacy.status, 0, String(legacy.stderr));
     html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
     assert.doesNotMatch(html, /action-offer|Action before invocation/);
+    assert.equal([...html.matchAll(/<img src=/g)].length, 2);
+    assert.ok(html.indexOf('<h4>Classic vs SKY UX') > html.indexOf('<h4>Parity findings'));
   } finally {
     for (const file of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, file));
     fs.rmdirSync(dir);
+  }
+});
+
+test('shared templates retain inline snips by default and support moving them after findings', () => {
+  for (const specType of ['action', 'form', 'section', 'tab'] as const) {
+    const manifest = {
+      specType, name: 'Fixture', record: null, navClassic: ['Open fixture'], navSkyux: ['Open fixture'],
+      findings: [{ area: 'Fixture difference', classic: 'Classic value', skyux: 'SKY UX value' }],
+    };
+    const inline = renderComment(manifest, 'classic.png', 'skyux.png');
+    assert.ok(inline.indexOf('<h4>Classic vs SKY UX') < inline.indexOf('<h4>How to get there'), specType);
+    const atEnd = renderComment(manifest, 'classic.png', 'skyux.png', true);
+    assert.ok(atEnd.indexOf('<h4>Classic vs SKY UX') > atEnd.indexOf('<h4>Parity findings'), specType);
+    assert.equal([...atEnd.matchAll(/<img src=/g)].length, 2);
   }
 });

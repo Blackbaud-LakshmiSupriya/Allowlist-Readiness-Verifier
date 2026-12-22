@@ -319,7 +319,7 @@ const resultsBlock = (m: Manifest) => {
   );
 };
 
-type Template = (m: Manifest, classicUrl: string, skyuxUrl: string) => string;
+type Template = (m: Manifest, classicUrl: string, skyuxUrl: string, snipsAtEnd?: boolean) => string;
 
 /** Visual / behavioural parity differences spotted by comparing the snips — not automated checks. */
 const findingsBlock = (m: Manifest) => {
@@ -330,7 +330,7 @@ const findingsBlock = (m: Manifest) => {
   return (
     `<h4>Parity findings (classic vs SKY UX) — ${m.findings.length}</h4>` +
     `<table><tr><th>Severity</th><th>Area</th><th>Classic</th><th>SKY UX</th></tr>${rows}</table>` +
-    `<p><i>Observed by comparing the snips above; not covered by the automated checks.</i></p>`
+    `<p><i>Classic and SKY UX differences, from screenshot review and automated comparison where available.</i></p>`
   );
 };
 
@@ -341,7 +341,8 @@ const findingsBlock = (m: Manifest) => {
  *   Part 3 — generic navigation workflow for both UIs (no ids), plus test-data setup steps when Phase 2 created data
  * Followed by: form table of contents (forms), test results, parity findings.
  */
-const threeParts = (m: Manifest, kind: string, c: string, s: string) => header(m, kind) + part1(m) + part2(c, s) + part3(m);
+const threeParts = (m: Manifest, kind: string, c: string, s: string, snipsAtEnd = false) =>
+  header(m, kind) + part1(m) + (snipsAtEnd ? '' : part2(c, s)) + part3(m);
 
 const formToc = (m: Manifest) => {
   const rows = (m.toc ?? []).flatMap((t) => t.fields.map((f) => `<tr><td>${esc(t.tab)}</td><td>${esc(t.section)}</td><td>${esc(f.caption)}</td></tr>`)).join('');
@@ -349,15 +350,15 @@ const formToc = (m: Manifest) => {
   return `<h4>Form table of contents</h4><table><tr><th>Tab</th><th>Section</th><th>Field</th></tr>${rows}</table>`;
 };
 
-const form: Template = (m, c, s) => threeParts(m, 'Form', c, s) + formToc(m) + resultsBlock(m);
-const action: Template = (m, c, s) => threeParts(m, 'Action', c, s) + resultsBlock(m);
-const section: Template = (m, c, s) => threeParts(m, 'Section', c, s) + resultsBlock(m);
-const tab: Template = (m, c, s) => threeParts(m, 'Tab', c, s) + resultsBlock(m);
+const form: Template = (m, c, s, end) => threeParts(m, 'Form', c, s, end) + formToc(m) + resultsBlock(m);
+const action: Template = (m, c, s, end) => threeParts(m, 'Action', c, s, end) + resultsBlock(m);
+const section: Template = (m, c, s, end) => threeParts(m, 'Section', c, s, end) + resultsBlock(m);
+const tab: Template = (m, c, s, end) => threeParts(m, 'Tab', c, s, end) + resultsBlock(m);
 
 export const templates: Record<SpecType, Template> = { action, form, section, tab };
 
-export function renderComment(m: Manifest, classicUrl: string, skyuxUrl: string): string {
-  return templates[m.specType](m, classicUrl, skyuxUrl) + findingsBlock(m);
+export function renderComment(m: Manifest, classicUrl: string, skyuxUrl: string, snipsAtEnd = false): string {
+  return templates[m.specType](m, classicUrl, skyuxUrl, snipsAtEnd) + findingsBlock(m) + (snipsAtEnd ? part2(classicUrl, skyuxUrl) : '');
 }
 
 export interface BlockedInfo {
