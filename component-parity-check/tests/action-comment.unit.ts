@@ -7,7 +7,7 @@ import { test } from 'node:test';
 
 import { renderComment } from '../../readiness-evidence-poster/src/templates';
 
-test('comment puts offers first, form snips last, and graphical findings in one detailed table', () => {
+test('comment puts action snips under Classic vs SKY UX, forms under After click, and findings in one table', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'action-comment-'));
   try {
     const screenshots = Object.fromEntries(['classic', 'new-ui'].map((ui) => {
@@ -52,11 +52,14 @@ test('comment puts offers first, form snips last, and graphical findings in one 
     assert.equal(first.status, 0, String(first.stderr));
     let html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
     for (const file of [...Object.values(screenshots), ...Object.values(offers)]) assert.ok(html.includes(path.basename(file)));
-    assert.match(html, /Action before invocation/);
+    assert.doesNotMatch(html, /Action before invocation/);
     const imageNames = [...html.matchAll(/<img src="([^"]+)"/g)].map((match) => path.basename(match[1]));
     assert.deepEqual(imageNames, [...Object.values(offers), ...Object.values(screenshots)].map((file) => path.basename(file)));
-    assert.ok(html.indexOf('<h4>Action before invocation') < html.indexOf('Verdict: FAILED'));
-    assert.ok(html.indexOf('<h4>Classic vs SKY UX') > html.indexOf('<h4>Parity findings'));
+    assert.ok(html.indexOf('<h4>Classic vs SKY UX') > html.indexOf('<h4>Summary'));
+    assert.ok(html.indexOf('<h4>Classic vs SKY UX') < html.indexOf('<h4>How to get there'));
+    assert.ok(html.indexOf('<h4>After click') > html.indexOf('<h4>Parity findings'));
+    assert.ok(html.indexOf(path.basename(offers['new-ui'])) < html.indexOf('<h4>How to get there'));
+    assert.ok(html.indexOf(path.basename(screenshots.classic)) > html.indexOf('<h4>After click'));
     assert.equal(html.split(finding.classic).length - 1, 1);
     assert.equal(html.split(finding.skyux).length - 1, 1);
     assert.equal(html.split('<h4>Parity findings').length - 1, 1);
@@ -69,11 +72,19 @@ test('comment puts offers first, form snips last, and graphical findings in one 
     assert.equal(missing.status, 1);
     assert.match(String(missing.stderr), /recorded action-offer screenshot not found/);
 
+    byUi.classic.payload.results = [];
+    const partial = render();
+    assert.equal(partial.status, 0, String(partial.stderr));
+    html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
+    assert.match(html, /Not captured/);
+    assert.doesNotMatch(html, /src=""/);
+    assert.equal([...html.matchAll(/<img src=/g)].length, 3);
+
     for (const ui of Object.keys(byUi)) byUi[ui].payload.results = [];
     const legacy = render();
     assert.equal(legacy.status, 0, String(legacy.stderr));
     html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
-    assert.doesNotMatch(html, /action-offer|Action before invocation/);
+    assert.doesNotMatch(html, /action-offer|Action before invocation|After click/);
     assert.equal([...html.matchAll(/<img src=/g)].length, 2);
     assert.ok(html.indexOf('<h4>Classic vs SKY UX') > html.indexOf('<h4>Parity findings'));
   } finally {

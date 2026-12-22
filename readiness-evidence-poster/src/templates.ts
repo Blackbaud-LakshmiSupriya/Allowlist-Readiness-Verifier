@@ -48,10 +48,10 @@ const steps = (nav: string[]) =>
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const snips = (classicUrl: string, skyuxUrl: string) =>
+export const renderSnips = (classicUrl: string, skyuxUrl: string) =>
   `<table><tr><th>Classic webshell</th><th>SKY UX</th></tr>` +
-  `<tr><td><img src="${classicUrl}" alt="classic" width="480" /></td>` +
-  `<td><img src="${skyuxUrl}" alt="skyux" width="480" /></td></tr></table>`;
+  `<tr><td>${classicUrl ? `<img src="${classicUrl}" alt="classic" width="480" />` : 'Not captured'}</td>` +
+  `<td>${skyuxUrl ? `<img src="${skyuxUrl}" alt="skyux" width="480" />` : 'Not captured'}</td></tr></table>`;
 
 const header = (m: Manifest, kindLabel: string) =>
   `<h3>${kindLabel} evidence — ${esc(m.name)}</h3>`;
@@ -134,7 +134,7 @@ const part1 = (m: Manifest) => {
 };
 
 /** PART 2 — classic and SKY UX snips side by side. */
-const part2 = (classicUrl: string, skyuxUrl: string) => `<h4>Classic vs SKY UX</h4>${snips(classicUrl, skyuxUrl)}`;
+const part2 = (classicUrl: string, skyuxUrl: string) => `<h4>Classic vs SKY UX</h4>${renderSnips(classicUrl, skyuxUrl)}`;
 
 /** PART 3 — generic navigation workflow for both UIs, plus how the test data was created (if it was). */
 const part3 = (m: Manifest) => {

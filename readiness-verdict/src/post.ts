@@ -25,7 +25,7 @@ import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-import { renderComment, type Manifest } from '../../readiness-evidence-poster/src/templates';
+import { renderComment, renderSnips, type Manifest } from '../../readiness-evidence-poster/src/templates';
 import type { CheckResult } from '../../form-lifecycle-check/src/checklist';
 import type { UiKind } from '../../form-lifecycle-check/src/config/types';
 import { compareUis } from '../../form-lifecycle-check/src/report/compare';
@@ -488,12 +488,8 @@ ${docRows}
     manualFindings.some((finding) => finding.graphical && blocker.startsWith(`graphical parity difference — ${finding.area}:`)),
   );
   const otherBlockers = (verdict.blockers ?? []).filter((blocker) => !graphicalBlockers.includes(blocker));
+  const hasOfferShots = !!(offerShots.classic || offerShots['new-ui']);
   const render = (images: Partial<Record<UiKind, string>>, a11yHref?: string, targets: Partial<Record<UiKind, string>> = {}, offers: Partial<Record<UiKind, string>> = {}): string =>
-    (offers.classic || offers['new-ui']
-      ? `<h4>Action before invocation (hover / menu revealed when needed)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +
-        `<td>${offers.classic ? `<img src="${offers.classic}" alt="classic action before invocation" width="480" />` : 'Not captured'}</td>` +
-        `<td>${offers['new-ui'] ? `<img src="${offers['new-ui']}" alt="skyux action before invocation" width="480" />` : 'Not captured'}</td></tr></table>`
-      : '') +
     (verdict.verdict === 'VERIFIED'
       ? ''
       : verdict.verdict === 'REVIEW'
@@ -509,7 +505,13 @@ ${docRows}
     (a11yHref
       ? `<p>♿ <b>Accessibility (draft):</b> ${appLevel.length} application-level finding(s) from shared SKY UX components — human-friendly summary: <a href="${a11yHref}">accessibility-findings-application-level-${story}.html</a>. They are not caused by this story's spec and reproduce on every converted page using the same components.</p>`
       : '') +
-    renderComment(manifest, images.classic ?? '', images['new-ui'] ?? '', true) +
+    renderComment(
+      manifest,
+      (hasOfferShots ? offers.classic : images.classic) ?? '',
+      (hasOfferShots ? offers['new-ui'] : images['new-ui']) ?? '',
+      !hasOfferShots,
+    ) +
+    (hasOfferShots ? `<h4>After click</h4>${renderSnips(images.classic ?? '', images['new-ui'] ?? '')}` : '') +
     // For a ShowPage action the behaviour IS the navigation: show the landed page per UI (tool gap #1).
     (targets.classic || targets['new-ui']
       ? `<h4>Where the action landed (navigation target)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +

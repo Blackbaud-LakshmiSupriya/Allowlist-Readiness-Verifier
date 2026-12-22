@@ -53,7 +53,8 @@ has three parts, then the run results:
 Full design: [docs/architecture.md](docs/architecture.md)
 
 The shared `renderComment` also accepts `snipsAtEnd` as its optional fourth argument. Readiness Verdict
-uses it to put component / open-form snips after the findings, with before-invocation action snips first.
+uses the inline **Classic vs SKY UX** section for action snips and the shared `renderSnips` helper for an
+**After click** pair at the end. Without action snips, it moves component snips after the findings.
 The standalone poster retains the three-part order above.
 
 ## Layout
