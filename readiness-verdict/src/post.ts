@@ -14,9 +14,9 @@
  *   --force-preview  (dry-run only) render even when the verdict is not postable, behind a PREVIEW banner
  * Refuses with exit 1 and no network when the verdict belongs to another story, is not postable
  * (VERIFIED posts as evidence; FAILED / NOT_VERIFIED post with a blockers banner; REVIEW posts with a
- * review banner — person's go of 2026-11-18/19; only ENV_MISMATCH never posts), or an
+ * review banner — person's go of 2026-11-18/19; only ENV_MISMATCH never posts), lacks manual screenshot review, or an
  * input the comment depends on (screenshots, run token, results hash) is missing or inconsistent.
- * Every run posts (2026-12-08, person's instruction): existing comments on the story are never read,
+ * Every final run posts (2026-12-08, person's instruction): existing comments on the story are never read,
  * compared against or deleted — this file only checks and ADDS a comment. runs\<id>\posted.json records
  * the latest post (run identity, attachments); it never gates (2026-11-16: the footer-token comment
  * search stays removed — the comment carries no footer).
@@ -295,9 +295,13 @@ async function main(): Promise<void> {
   const verdictPath = arg('verdict') ?? path.join(ROOT, 'runs', String(story), 'verdict.json');
   const verdict = readJson<Verdict>(verdictPath, 'verdict.json');
   if (verdict.storyId !== story) refuse(`verdict.json is for story ${verdict.storyId}, not ${story}`);
+  const manualReviewBlocker = (verdict.blockers ?? []).find((blocker) => blocker.startsWith('manual screenshot parity review '));
+  if (!DRY_RUN && manualReviewBlocker) {
+    refuse('manual screenshot review is missing or invalid; inspect both screenshots, record findings, and re-run src/verify.ts before posting');
+  }
   const resultsPath = arg('results') ?? verdict.resultsFile;
   if (!resultsPath) refuse(`${verdictPath} has no resultsFile — pass --results <results.json>`);
-  // Every settled or parked verdict posts (person's go, 2026-11-18/19): VERIFIED as evidence, FAILED /
+  // Every final reviewed verdict posts (person's go, 2026-11-18/19): VERIFIED as evidence, FAILED /
   // NOT_VERIFIED with a blockers banner, REVIEW with a review banner ("a person must decide"). Only
   // ENV_MISMATCH never posts — its results come from the wrong environment and prove nothing.
   const postable = verdict.verdict === 'VERIFIED' || verdict.verdict === 'FAILED' || verdict.verdict === 'NOT_VERIFIED' || verdict.verdict === 'REVIEW';

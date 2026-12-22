@@ -21,7 +21,7 @@ export interface Manifest {
   /** Sections/tabs: parent page / tab context. */
   parentContext?: string;
   /** Manual classic ↔ SKY UX parity observations the automated checklist does not cover. */
-  findings?: { area: string; classic: string; skyux: string; severity?: 'info' | 'minor' | 'major' }[];
+  findings?: { area: string; classic: string; skyux: string; severity?: 'info' | 'minor' | 'major'; graphical?: boolean }[];
   /** Phases deliberately skipped this run, with the reason shown on the story. */
   skippedPhases?: { phase: number; reason: string }[];
   /** Tag gate: the story or its parent carries a config.json → skip.tags tag, so it is not tested. */

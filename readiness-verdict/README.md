@@ -2,7 +2,8 @@
 
 The entry point of the Allowlist Readiness Verifier. One command takes an Azure DevOps story id and answers,
 with evidence, whether the converted SKY UX component behaves like the classic one on the developer's LOCAL CRM,
-so the story is **ready to be allowlisted**; it then posts that evidence to the story at the end of every run, whatever the verdict (default since 2026-12-08; standing gos 2026-11-17/18/19 — only ENV_MISMATCH never posts). It never
+so the story is **ready to be allowlisted**. A fresh run does not post its preliminary verdict: both screenshots
+must first be reviewed, then the final verdict is posted through the evidence pipeline. It never
 allowlists anything. No step of the verdict is written by an AI: an agent (Claude Code, Copilot Chat, Copilot
 CLI) or a person runs the script and relays its files.
 
@@ -10,9 +11,9 @@ CLI) or a person runs the script and relays its files.
 
 | Path | Role |
 |---|---|
-| `readiness-verdict/Verify-Readiness.ps1` | The entry point. `-Story <id>` plus `-ResolveOnly` (the pre-run data check: legacy gate + component GUID + record, no browsers), `-DryRun` (preview only), `-NoPost` (skip the comment), `-Accept`, `-Post` (re-post later; posting is the default), `-Headed`, `-SkipAuth`. |
+| `readiness-verdict/Verify-Readiness.ps1` | The entry point. `-Story <id>` plus `-ResolveOnly` (the pre-run data check: legacy gate + component GUID + record, no browsers), `-DryRun` (preview only), `-NoPost` (never post during this invocation), `-Accept`, `-Post` (cannot bypass screenshot review), `-Headed`, `-SkipAuth`. |
 | `readiness-verdict/setup.ps1` | New-machine bootstrap: checks every prerequisite, applies the safe fixes, prints the exact command for anything left. `-Check` reports only. |
-| `readiness-verdict/Verify-Feature.ps1` | Every testing story of a feature (or epic), one after another, through `Verify-Readiness.ps1`; prints the table — every artefact stays story-wise under `runs\<story>\`. Stories are listed from ADO by `src/feature-stories.ts`. Each story's comment is posted by its own run (default since 2026-12-08); `-NoPost` renders previews instead. `-ResolveOnly` runs the same pass as a pre-run check (legacy gate + data check per story, no browsers, logs to `runs\<story>\resolve.log`). |
+| `readiness-verdict/Verify-Feature.ps1` | Every testing story of a feature (or epic), one after another, through `Verify-Readiness.ps1`; prints the table — every artefact stays story-wise under `runs\<story>\`. Stories are listed from ADO by `src/feature-stories.ts`. Fresh runs wait for manual screenshot review before final comments are posted; `-NoPost` also renders previews. `-ResolveOnly` runs the same pass as a pre-run check (legacy gate + data check per story, no browsers, logs to `runs\<story>\resolve.log`). |
 | `readiness-verdict/SKILL.md` | The `allowlist-readiness` skill: how an agent drives the scripts and what each exit code means. The one skill file for every harness; `.github/` (Copilot), `.claude/skills/` (Claude Code) and `AGENTS.md` only point at it. |
 | `.github/copilot-instructions.md`, `.github/prompts/allowlist-readiness.prompt.md` | The same instructions for GitHub Copilot in VS Code (Chat agent mode, the side panel) and Copilot CLI. |
 | `readiness-verdict/src/resolve.ts` | Story → ids. Reads the story from ADO, finds its component GUID in Gopi's Infinity MCP index, decides the kind, picks the page, tab, section, form / record operation, the sibling add / edit / delete stories, the test record and both URLs. Writes `runs\<id>\resolve.json`. |
@@ -72,11 +73,13 @@ proxied call), and the first Blackbaud ID sign-in, which opens one browser windo
    back to baseline, no new console errors.
 5. **Compare** — field set, order, required markers, control types, validation, service calls and their ids, the
    open-form response, the save request and response, per-field payloads; MATCH / DIFF / INFO per aspect.
-6. **Verdict** — rules 1–8: PASS outcomes and no FAIL rows for this story; the story's ids observed in both UIs and
+6. **Verdict** — rules 1–9: PASS outcomes and no FAIL rows for this story; the story's ids observed in both UIs and
    equal to the spec; keyboard-only save real in SKY UX; no vacuous PASS; every DIFF blocks unless the policy allows
-   it; local host and dev mode; both screenshots present. A field set with the same count but different names is
-   parked as REVIEW rather than failed.
-7. **Post** — by default, whatever the verdict (2026-12-08; `-DryRun` previews, `-NoPost` skips, ENV_MISMATCH never posts): one comment with the scenario table per UI, the two form
+   it; local host and dev mode; both screenshots present; manual screenshot review recorded. Any graphical
+   difference blocks readiness, while minor non-graphical differences remain informational. A field set with
+   the same count but different names is parked as REVIEW rather than failed.
+7. **Post** — after manual screenshot review, whatever the final verdict (`-DryRun` previews, `-NoPost` skips,
+   ENV_MISMATCH never posts): one comment with the scenario table per UI, the two form
    screenshots, the service-call table with matching ids, and a footer token that prevents a second post.
 
 Exit codes: 0 VERIFIED · 5 REVIEW · 1 FAILED / NOT_VERIFIED · 2 environment · 3 needs input · 4 unsupported ·
@@ -89,6 +92,10 @@ Do not block: field order, required markers, control types (SKY date pickers are
 repetition of service calls, where and how validation runs. Do block: a different set of fields, different
 payloads, different ids other than the parked `contextrecordid`. Accepted relabellings are listed with who accepted
 them and when; `-Accept` adds to that list.
+
+Every verdict also requires a manual review of the current classic and SKY UX screenshots. Record visual
+observations in `runs\<id>\findings.json`; any graphical difference, including cosmetic ones, blocks readiness.
+Minor non-graphical differences remain informational.
 
 ## 5. Measured on the local CRM (email runs 2026-10-30 and 11-02, the others 2026-11-03)
 
