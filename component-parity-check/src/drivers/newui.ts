@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { errors, expect, type Locator, type Page } from '@playwright/test';
 
 import { isGridSection, type FeatureConfig, type FillValue, type RecordRef, type RowMatch, type SectionConfig, type TabConfig } from '../config/types';
 import { newUiFunctionalAreaUrl, newUiRecordUrl } from '../env';
@@ -14,6 +14,7 @@ import {
   OVERFLOW_CAPTION,
   rx,
   UTILITY_CAPTION,
+  waitForQuietPage,
   type ConfirmInfo,
   type ControlInfo,
   type FieldPair,
@@ -452,15 +453,16 @@ export class NewUiDriver implements UiDriver {
     return this.page.url().match(/\/pages\/([0-9a-f-]{36})/i)?.[1]?.toLowerCase();
   }
 
-  /** Best-effort: the landed page is rendered when no SKY wait spinner / wait mask is visible any more. */
-  async waitForPageSettled(timeoutMs = 20_000): Promise<void> {
-    await this.page.waitForLoadState('networkidle', { timeout: Math.min(timeoutMs, 10_000) }).catch(() => undefined);
-    const spinner = this.page.locator('sky-wait, .sky-wait, .sky-wait-mask').filter({ visible: true }).first();
+  async waitForPageSettled(timeoutMs = 45_000): Promise<void> {
     const deadline = Date.now() + timeoutMs;
-    while (Date.now() < deadline && (await spinner.isVisible().catch(() => false))) {
-      await this.page.waitForTimeout(250);
+    try {
+      await this.page.waitForLoadState('networkidle', { timeout: Math.min(timeoutMs, 10_000) });
+    } catch (error) {
+      // Background polling can prevent networkidle; loading indicators must still clear.
+      if (!(error instanceof errors.TimeoutError)) throw error;
     }
-    await this.page.waitForTimeout(500); // one paint after the last spinner clears
+    const spinner = this.page.locator('sky-wait, .sky-wait, .sky-wait-mask').filter({ visible: true }).first();
+    await waitForQuietPage(this.page, () => spinner.isVisible(), Math.max(0, deadline - Date.now()));
   }
 
   async renderedSections(): Promise<RenderedSection[]> {

@@ -93,6 +93,65 @@ test('ambiguous summary actions fail rather than returning the first matching ca
   }
 });
 
+for (const [ui, Driver, maskClass] of [
+  ['classic', ClassicDriver, 'ext-el-mask'],
+  ['SKY UX', NewUiDriver, 'sky-wait-mask'],
+] as const) {
+  test(`${ui} refuses a navigation target whose loading mask never clears`, async () => {
+    const page = await browser.newPage();
+    try {
+      await page.setContent(`<div class="${maskClass}">Still working</div>`);
+      await assert.rejects(new Driver(page).waitForPageSettled(300), /did not finish loading/);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${ui} rechecks loading indicators during the final paint interval`, async () => {
+    const page = await browser.newPage();
+    try {
+      await page.setContent(`
+        <div id="mask" class="${maskClass}" style="display:none">Still working</div>
+        <main id="target"></main>
+        <script>
+          setTimeout(() => { document.querySelector('#mask').style.display = 'block'; }, 200);
+          setTimeout(() => {
+            document.querySelector('#mask').style.display = 'none';
+            document.querySelector('#target').textContent = 'Loaded target';
+          }, 1100);
+        </script>
+      `);
+      await new Driver(page).waitForPageSettled(3000);
+      assert.equal(await page.locator('#mask').isVisible(), false);
+      assert.equal(await page.locator('#target').textContent(), 'Loaded target');
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+test('classic waits for visible loading text even when a cached hidden copy comes first', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(`
+      <div style="display:none">Loading...</div>
+      <div id="loading">Loading...</div>
+      <main id="target"></main>
+      <script>
+        setTimeout(() => {
+          document.querySelector('#loading').style.display = 'none';
+          document.querySelector('#target').textContent = 'Loaded target';
+        }, 1100);
+      </script>
+    `);
+    await new ClassicDriver(page).waitForPageSettled(3000);
+    assert.equal(await page.locator('#loading').isVisible(), false);
+    assert.equal(await page.locator('#target').textContent(), 'Loaded target');
+  } finally {
+    await page.close();
+  }
+});
+
 test('reused actions retain the selected owner for context and legacy checks', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'summary-placement-'));
   const file = path.join(dir, 'Example.Page.xml');
