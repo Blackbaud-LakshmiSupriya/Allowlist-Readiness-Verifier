@@ -403,8 +403,44 @@ export class ClassicDriver implements UiDriver {
     return items.map(normLabel).filter(Boolean);
   }
 
-  anyAction(caption: Caption): Locator {
-    return this.page.locator(':is(a, button, .x-btn-text):not(.x-window *)').filter({ hasText: exact(caption) }).filter({ visible: true }).first();
+  summaryRoot(scopeId?: string): Locator {
+    return scopeId
+      ? this.page.locator(`[id$="_section_${cssEscape(scopeId)}" i]`)
+      : this.page.locator('.bbui-pages-pagesection-explorerbar, .bbui-pages-pagesection-summary');
+  }
+
+  async summaryAction(caption: Caption, placement: { scopeId?: string; linkField?: string }): Promise<Locator> {
+    const root = this.summaryRoot(placement.scopeId);
+    if (placement.linkField) {
+      const fieldSelector = `[id$="_${cssEscape(placement.linkField)}_value" i]`;
+      const field = root.locator(fieldSelector).filter({ visible: true });
+      await expect(field, `summary field ${placement.linkField}`).toHaveCount(1);
+      if (await field.evaluate((el) => el.matches('a[href="#"], button, [role="button"]'))) return field;
+      await expect(field).toBeVisible();
+      if (!(await field.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight;
+      }))) await field.scrollIntoViewIfNeeded();
+      // ExtJS replaces the hovered field with a floating clone. Locator.hover retries against that
+      // clone forever; move the pointer once onto an actual text rect, then wait for the real action.
+      const point = await field.evaluate((el) => {
+        for (const rect of Array.from(el.getClientRects())) {
+          const x = rect.x + rect.width / 2;
+          const y = rect.y + rect.height / 2;
+          if (rect.width && rect.height && el.contains(document.elementFromPoint(x, y))) return { x, y };
+        }
+        throw new Error('Summary field is obscured; cannot reveal its hover action');
+      });
+      await this.page.mouse.move(point.x, point.y);
+      const hover = this.page.locator('.bbui-forms-fieldmapping-actionhover').filter({ has: this.page.locator(fieldSelector), visible: true });
+      const control = hover.locator('.bbui-forms-fieldmapping-actionhoverlinks a').filter({ hasText: exact(caption) });
+      await expect(control, `hover action on ${placement.linkField}`).toHaveCount(1);
+      await expect(control).toBeVisible();
+      return control;
+    }
+    const control = root.locator('a, button, .x-btn-text').filter({ hasText: exact(caption), visible: true });
+    await expect(control, 'unique summary action').toHaveCount(1);
+    return control;
   }
 
   isEnabled(control: Locator): Promise<boolean> {

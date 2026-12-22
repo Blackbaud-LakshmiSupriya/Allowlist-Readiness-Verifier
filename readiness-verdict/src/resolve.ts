@@ -254,8 +254,8 @@ function recordOperationPrompt(index: McpIndex, specRoot: string, recordOpId: st
 }
 
 /** Classify from the page spec XML (checkout present): the <Action>'s execution child decides. */
-function classifyFromDisk(index: McpIndex, story: ParsedStory, guid: string, pageFile: string, specRoot: string, warnings: string[]): Classification {
-  const ctx = parseActionContext(pageFile, guid);
+function classifyFromDisk(index: McpIndex, story: ParsedStory, guid: string, pageFile: string, specRoot: string, warnings: string[], scopeId?: string): Classification {
+  const ctx = parseActionContext(pageFile, guid, scopeId);
   if (!ctx) {
     // A page-level action (an item of a PageActionGroup: the page's own task buttons) has no section and so no
     // lifecycle; it is verified read-only by component-parity-check's page-action placement.
@@ -338,7 +338,7 @@ function classifyFromIndex(index: McpIndex, story: ParsedStory, guid: string, no
 }
 
 function classifyAction(index: McpIndex, story: ParsedStory, guid: string, node: SpecNodeRow, pageFile: string | undefined, specRoot: string | undefined, warnings: string[]): Classification {
-  return pageFile && specRoot ? classifyFromDisk(index, story, guid, pageFile, specRoot, warnings) : classifyFromIndex(index, story, guid, node, warnings);
+  return pageFile && specRoot ? classifyFromDisk(index, story, guid, pageFile, specRoot, warnings, node.sectionId ?? undefined) : classifyFromIndex(index, story, guid, node, warnings);
 }
 
 // ── records.json / local-crm.json ───────────────────────────────────────────
@@ -579,7 +579,25 @@ async function main(): Promise<number> {
           }
         }
       } else {
-        const node = choosePlacement(matching, story, warnings, placementHints);
+        const conditions = legacyConditions(warnings);
+        const legacyOnly = new Map<SpecNodeRow, boolean>();
+        for (const candidate of matching) {
+          const root = rootFor(candidate.repoId);
+          const file = root ? path.join(root, candidate.specFile) : undefined;
+          if (file && fs.existsSync(file)) {
+            const check = legacyVisibility(file, story.guid, conditions, candidate.sectionId ?? undefined);
+            if (check) legacyOnly.set(candidate, check.hits.length > 0);
+          }
+        }
+        // A GUID reused by the old summary and current explorer section represents one webshell action.
+        // Keep the live placement on THAT page; do not change the legacy expression evaluator.
+        const currentPlacements = matching.filter((candidate) =>
+          !legacyOnly.get(candidate) || !matching.some((other) =>
+            candidate.repoId === other.repoId && same(candidate.pageId, other.pageId) && candidate.specFile === other.specFile && legacyOnly.get(other) === false,
+          ),
+        );
+        if (currentPlacements.length < matching.length) warnings.push('reused component: selected the non-legacy placement on the same page instead of its legacy-only twin');
+        const node = choosePlacement(currentPlacements, story, warnings, placementHints);
         const pageId = lc(node.pageId)!;
         const pageSpec = index.specByFile(node.specFile, node.repoId) ?? index.specById(pageId);
         result.index = { dir: index.dir, lastIndexed: node.lastIndexed, repoId: node.repoId };
@@ -690,8 +708,7 @@ async function main(): Promise<number> {
         // ancestor's) can never be true in SKY UX — the expression is evaluated, not just matched (2026-12-13) —
         // has nothing to compare there: it is deferred, not verified.
         if (diskFile && story.guid) {
-          const conditions = legacyConditions(warnings);
-          const legacy = legacyVisibility(diskFile, story.guid, conditions);
+          const legacy = legacyVisibility(diskFile, story.guid, conditions, node.sectionId ?? undefined);
           if (legacy?.notes.length) warnings.push(...legacy.notes);
           if (legacy?.hits.length) {
             const hit = legacy.hits[0];

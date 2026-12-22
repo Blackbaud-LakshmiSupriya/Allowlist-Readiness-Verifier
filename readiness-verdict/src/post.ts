@@ -345,6 +345,24 @@ async function main(): Promise<void> {
     else problem(`${UI_LABEL[ui]} ${shotName} screenshot not found (verdict.screenshots["${ui}"] or --screens <dir>/${name})`);
   }
 
+  const offerShots: Partial<Record<UiKind, string>> = {};
+  for (const ui of UI_ORDER) {
+    const recorded = entries.flatMap((entry) => entry.byUi[ui]?.payload.results ?? []).find((check) => {
+      const data = check.data as { what?: string } | undefined;
+      return data?.what === 'action-offer';
+    });
+    if (!recorded) continue;
+    const data = recorded.data as { file?: string };
+    const name = `${story}-${ui}-action-offer.png`;
+    const candidates = [
+      ...(screensDir ? [path.join(screensDir, name)] : []),
+      ...(data.file ? [path.resolve(data.file), path.resolve(path.dirname(resultsPath), data.file)] : []),
+    ];
+    const found = candidates.find((file) => fs.existsSync(file));
+    if (found) offerShots[ui] = found;
+    else problem(`${UI_LABEL[ui]} recorded action-offer screenshot not found`);
+  }
+
   // Optional navigation evidence (tool gap #1, 2026-12-14): a ShowPage action also saves the page it landed
   // on as <story>-<ui>-action-target.png — shown in the comment when present, never required.
   const targetShots: Partial<Record<UiKind, string>> = {};
@@ -466,7 +484,7 @@ ${docRows}
   // component's rule needs; the note carries the reason and the manual creation steps (forge Phase 5).
   const dataNotePath = path.join(path.dirname(path.resolve(verdictPath)), 'data-note.html');
   const dataNote = fs.existsSync(dataNotePath) ? fs.readFileSync(dataNotePath, 'utf8').trim() : '';
-  const render = (images: Partial<Record<UiKind, string>>, a11yHref?: string, targets: Partial<Record<UiKind, string>> = {}): string =>
+  const render = (images: Partial<Record<UiKind, string>>, a11yHref?: string, targets: Partial<Record<UiKind, string>> = {}, offers: Partial<Record<UiKind, string>> = {}): string =>
     (verdict.verdict === 'VERIFIED'
       ? ''
       : verdict.verdict === 'REVIEW'
@@ -478,6 +496,11 @@ ${docRows}
     // be created: why it is not creatable and the manual steps a person would follow (forge Phase 5).
     (dataNote ? `<p style="background:#e7f1ff;padding:8px"><b>🧰 Test data — why it could not be created locally, and the manual steps</b> (from the test-data-forge run):</p>${dataNote}` : '') +
     renderComment(manifest, images.classic ?? '', images['new-ui'] ?? '') +
+    (offers.classic || offers['new-ui']
+      ? `<h4>Action before invocation (hover / menu revealed when needed)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +
+        `<td>${offers.classic ? `<img src="${offers.classic}" alt="classic action before invocation" width="480" />` : 'Not captured'}</td>` +
+        `<td>${offers['new-ui'] ? `<img src="${offers['new-ui']}" alt="skyux action before invocation" width="480" />` : 'Not captured'}</td></tr></table>`
+      : '') +
     // For a ShowPage action the behaviour IS the navigation: show the landed page per UI (tool gap #1).
     (targets.classic || targets['new-ui']
       ? `<h4>Where the action landed (navigation target)</h4><table><tr><th>Classic webshell</th><th>SKY UX</th></tr><tr>` +
@@ -498,7 +521,8 @@ ${docRows}
     const targetPlaceholders = Object.fromEntries(UI_ORDER.filter((ui) => targetShots[ui]).map((ui) => [ui, `(dry-run:${path.basename(targetShots[ui]!)})`])) as Partial<
       Record<UiKind, string>
     >;
-    console.log(render(placeholders, undefined, targetPlaceholders));
+    const offerPlaceholders = Object.fromEntries(UI_ORDER.filter((ui) => offerShots[ui]).map((ui) => [ui, `(dry-run:${path.basename(offerShots[ui]!)})`])) as Partial<Record<UiKind, string>>;
+    console.log(render(placeholders, undefined, targetPlaceholders, offerPlaceholders));
     // Keep a viewable copy next to the verdict: the same HTML, with the screenshots linked from disk so a
     // browser shows exactly what the ADO comment will look like (the real post uploads them as attachments).
     const local = Object.fromEntries(UI_ORDER.filter((ui) => screenshots[ui]).map((ui) => [ui, `file:///${path.resolve(screenshots[ui]!).replace(/\\/g, '/')}`])) as Partial<
@@ -507,10 +531,11 @@ ${docRows}
     const targetLocal = Object.fromEntries(UI_ORDER.filter((ui) => targetShots[ui]).map((ui) => [ui, `file:///${path.resolve(targetShots[ui]!).replace(/\\/g, '/')}`])) as Partial<
       Record<UiKind, string>
     >;
+    const offerLocal = Object.fromEntries(UI_ORDER.filter((ui) => offerShots[ui]).map((ui) => [ui, `file:///${path.resolve(offerShots[ui]!).replace(/\\/g, '/')}`])) as Partial<Record<UiKind, string>>;
     const previewFile = path.join(path.dirname(path.resolve(verdictPath)), 'comment.html');
     const banner = preview ? `<p style="background:#fff3cd;padding:8px"><b>PREVIEW</b> — verdict ${verdict.verdict}; this would NOT be posted.</p>` : '';
     const a11yLocal = a11yDoc ? `file:///${path.resolve(a11yDoc).replace(/\\/g, '/')}` : undefined;
-    fs.writeFileSync(previewFile, `<!doctype html><meta charset="utf-8"><title>Story ${story} — ADO comment preview</title>${banner}${render(local, a11yLocal, targetLocal)}`);
+    fs.writeFileSync(previewFile, `<!doctype html><meta charset="utf-8"><title>Story ${story} — ADO comment preview</title>${banner}${render(local, a11yLocal, targetLocal, offerLocal)}`);
     console.error(`post: preview written to ${previewFile}`);
     return;
   }
@@ -522,13 +547,16 @@ ${docRows}
   for (const ui of UI_ORDER) images[ui] = await uploadAttachment(screenshots[ui]!);
   const targetImages: Partial<Record<UiKind, string>> = {};
   for (const ui of UI_ORDER) if (targetShots[ui]) targetImages[ui] = await uploadAttachment(targetShots[ui]!);
+  const offerImages: Partial<Record<UiKind, string>> = {};
+  for (const ui of UI_ORDER) if (offerShots[ui]) offerImages[ui] = await uploadAttachment(offerShots[ui]!);
   const a11yUrl = a11yDoc ? await uploadAttachment(a11yDoc) : undefined;
-  const commentUrl = await postComment(story, render(images, a11yUrl, targetImages));
+  const commentUrl = await postComment(story, render(images, a11yUrl, targetImages, offerImages));
   const posted = {
     storyId: story,
     postedAt: new Date().toISOString(),
     commentUrl,
     attachments: images,
+    ...(Object.keys(offerImages).length ? { actionOfferAttachments: offerImages } : {}),
     ...(a11yUrl ? { a11yAttachment: a11yUrl } : {}),
     runToken,
     resultsSha256: verdict.resultsSha256 ?? sha256,

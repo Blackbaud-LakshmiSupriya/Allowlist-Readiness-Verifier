@@ -105,15 +105,17 @@ up read-only too. Generate a config from the page spec:
 
 ```powershell
 npx tsx src/tools/generate-action-config.ts --guid <action guid> --story <ADO story> --record <record> [--page <page guid>] `
-  [--negative <record where its Visible= is false>]
+  [--negative <record where its Visible= is false>] [--scope <owning section guid>]
 ```
 
 `--page` is needed when the GUID is declared on several pages (the generator lists them); the allowlist
 agent passes the page id from the run's `nav-plan.json`. Placement (section toolbar / toolbar dropdown /
 row / page action group / page summary) and the execution type with its ids are read from the spec.
 Functional area tasks are not in page specs — write those configs by hand (`placement.kind:
-'functional-area-task'`, `functionalArea`). Page summary actions: SKY UX renders the summary section with
-its actions hidden, so expect "not shown" there.
+'functional-area-task'`, `functionalArea`). `--scope` preserves the selected placement when an action ID is
+reused in the same page's old summary and current explorer section. Summary / explorer actions use their
+`LinkFieldID`, not the first matching action caption. Visible field links are used directly; classic's
+hover-only controls are revealed before locating and capturing them. Ambiguous controls fail explicitly.
 
 `tests/action-parity.spec.ts`, per UI:
 
@@ -131,3 +133,14 @@ its actions hidden, so expect "not shown" there.
 Cross-UI comparison: actions alongside + order · enabled state · what invoking does · form title · form
 fields (set, order, required, types, tabs) · default values · confirmation text, buttons, default button
 · service calls with their ids · classic custom JS vs SKY UX form module. Each test attaches `action-<ui>.png`.
+The evidence files keep `<story>-<ui>-action-offer.png` (the outlined control before invocation) separately
+from `<story>-<ui>-action.png` (the open form / prompt, or offered action for navigation).
+Summary action-offer snips are cropped to the profile / header and include the revealed action, even when
+classic renders its hover panel outside the profile's bounds.
+Readiness comments include both; an opened form never overwrites the only copy of the action snip.
+
+Focused regression tests (installed Chrome, no CRM or sign-in required):
+
+```powershell
+node --import tsx --test tests\summary-action.unit.ts tests\action-comment.unit.ts
+```

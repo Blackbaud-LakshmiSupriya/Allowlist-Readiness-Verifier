@@ -362,10 +362,10 @@ export function countElementsById(pageFile: string, elementId: string): number {
  * Returns the hits (empty = not legacy), every Visible= scope seen, and the notes; undefined when the element
  * is not in the file.
  */
-export function legacyVisibility(pageFile: string, elementId: string, conditions: string[]): { hits: LegacyHit[]; scopes: { scope: string; expression: string }[]; notes: string[] } | undefined {
+export function legacyVisibility(pageFile: string, elementId: string, conditions: string[], scopeId?: string): { hits: LegacyHit[]; scopes: { scope: string; expression: string }[]; notes: string[] } | undefined {
   const doc = new DOMParser({ onError: () => undefined }).parseFromString(fs.readFileSync(pageFile, 'utf8'), 'text/xml');
   const all = Array.from(doc.getElementsByTagName('*')) as El[];
-  const el = all.find((e) => (e.getAttribute('ID') ?? '').toLowerCase() === elementId.toLowerCase());
+  const el = all.find((e) => (e.getAttribute('ID') ?? '').toLowerCase() === elementId.toLowerCase() && inPageScope(e, scopeId));
   if (!el) return undefined;
   const scopes: { scope: string; expression: string }[] = [];
   for (let n = el as El | null; n && n.nodeType === 1; n = n.parentNode as El | null) {
@@ -533,13 +533,21 @@ export interface ActionContext {
 
 type El = ReturnType<DOMParser['parseFromString']>['documentElement'] & object;
 
-export function parseActionContext(pageFile: string, actionId: string): ActionContext | undefined {
+export function inPageScope(element: El, scopeId?: string): boolean {
+  if (!scopeId) return true;
+  for (let p: El | null = element; p && p.nodeType === 1; p = p.parentNode as El | null) {
+    if ((p.getAttribute('ID') ?? '').toLowerCase() === scopeId.toLowerCase()) return true;
+  }
+  return false;
+}
+
+export function parseActionContext(pageFile: string, actionId: string, scopeId?: string): ActionContext | undefined {
   const xml = fs.readFileSync(pageFile, 'utf8');
   const doc = new DOMParser({ onError: () => undefined }).parseFromString(xml, 'text/xml');
   const root = doc.documentElement;
   if (!root) return undefined;
   const all = Array.from(doc.getElementsByTagName('*')) as El[];
-  const action = all.find((el) => el.localName === 'Action' && (el.getAttribute('ID') ?? '').toLowerCase() === actionId.toLowerCase());
+  const action = all.find((el) => el.localName === 'Action' && (el.getAttribute('ID') ?? '').toLowerCase() === actionId.toLowerCase() && inPageScope(el, scopeId));
   if (!action) return undefined;
 
   let group: El | undefined;
@@ -547,7 +555,7 @@ export function parseActionContext(pageFile: string, actionId: string): ActionCo
   let tab: El | undefined;
   for (let p = action.parentNode as El | null; p && p.nodeType === 1; p = p.parentNode as El | null) {
     if (p.localName === 'Action' && !group) group = p;
-    else if ((p.localName === 'Section' || p.localName === 'SummarySection') && !section) section = p;
+    else if ((p.localName === 'Section' || p.localName === 'SummarySection' || p.localName === 'ExplorerBarSection') && !section) section = p;
     else if (p.localName === 'Tab' && !tab) tab = p;
   }
   if (!section) return undefined;

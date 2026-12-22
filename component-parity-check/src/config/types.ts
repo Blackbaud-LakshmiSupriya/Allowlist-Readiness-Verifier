@@ -64,8 +64,7 @@ export interface TabTestConfig {
  *   section-group        item of a section toolbar dropdown (Add ▾ → Address, More ▾ → …) — `groupCaption`
  *   row                  per-row action (SKY row context menu; classic row expander toolbar)
  *   page-action          page action group (SKY page-header dropdown `groupCaption`; classic task panel)
- *   summary-section      the page summary section's actions (SKY renders the summary with hideActions —
- *                        page-header.component.html — so these are expected to be missing in SKY UX)
+ *   summary-section      linked actions in the summary / explorer profile (classic may reveal them on hover)
  *   functional-area-task task on a functional area page
  */
 /** 'row-link': an action with LinkFieldID — rendered as the link in that column of the row, not as a row-menu item. */
@@ -101,6 +100,8 @@ export interface ActionTestConfig {
   section?: { id: string; caption: string; captionMatch?: 'exact' | 'prefix'; visible?: string; kind: SectionKind };
   placement: {
     kind: ActionPlacementKind;
+    /** Owning section, preserving the resolver's placement for reused action IDs. */
+    scopeId?: string;
     /** Dropdown caption: the section toolbar group (Add, More) or the page action group. */
     groupCaption?: string;
     /** Row to act on (row / row-link placement); default the first data row. */
@@ -111,6 +112,8 @@ export interface ActionTestConfig {
      * form field whose rendered label is the link; the link text is the action caption.
      */
     linkField?: string;
+    /** Spec caption of the summary's linked field; also locates dynamically rendered description-list fields. */
+    fieldCaption?: string;
     /** A row for which the action's Visible= condition is false — the action must be absent from its menu. */
     negativeRowMatch?: RowMatch;
   };

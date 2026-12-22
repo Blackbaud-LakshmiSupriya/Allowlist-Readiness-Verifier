@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { inPageScope, readFormDetails, SpecIndex } from '../../../form-lifecycle-check/src/tools/spec-index';
 import type { ActionExecution, ActionPlacementKind, ActionTestConfig, SectionKind } from '../config/types';
 
 import { KIND_OF, ancestor, arg, byId, camel, childEl, esc, existingConfig, generatedDir, fail, findInPageSpecs, firstChildEl, guidArg, kebab, resolveCaption, type El } from './spec-files';
@@ -61,7 +62,16 @@ function actsOnRow(exec: El | undefined): boolean {
 }
 
 function describe(doc: Document, file: string, guid: string): Found | undefined {
-  const action = byId(doc, 'Action', guid);
+  const scopeId = guidArg(process.argv.slice(2), 'scope');
+  const matches = (Array.from(doc.getElementsByTagName('*')) as unknown as El[]).filter(
+    (el) => el.localName === 'Action' && lower(el.getAttribute('ID')) === guid && inPageScope(el, scopeId),
+  );
+  if (matches.length > 1) {
+    const pageId = guidArg(process.argv.slice(2), 'page');
+    if (pageId && lower(doc.documentElement.getAttribute('ID')) !== pageId) return undefined;
+    fail(`action ${guid} has several placements in ${file} — pass --scope <section guid>`);
+  }
+  const action = matches[0];
   if (!action) return undefined;
   const root = doc.documentElement as unknown as El;
 
@@ -74,7 +84,9 @@ function describe(doc: Document, file: string, guid: string): Found | undefined 
   const groupAction = ancestor(action, 'Action'); // item of an action group (Add ▾ → Address)
   const pageGroup = ancestor(action, 'PageActionGroup');
   const section = ancestor(action, 'Section');
-  const onSummary = !section && !!ancestor(action, 'SummarySection');
+  const summary = ancestor(action, 'SummarySection') ?? ancestor(action, 'ExplorerBarSection');
+  const owner = section ?? summary;
+  const onSummary = !section && !!summary;
   const tab = ancestor(action, 'Tab');
   const parentTab = tab ? ancestor(tab, 'Tab') : undefined;
 
@@ -138,13 +150,30 @@ function describe(doc: Document, file: string, guid: string): Found | undefined 
   const targetSection = targetSectionId
     ? { id: targetSectionId.toLowerCase(), caption: targetSectionCaption?.caption ?? '', ...(targetSectionCaption?.dynamic ? { captionMatch: 'prefix' as const } : {}) }
     : undefined;
+  const linkField = action.getAttribute('LinkFieldID') ?? undefined;
+  let fieldCaption: string | undefined;
+  if (onSummary && linkField) {
+    let catalog = path.dirname(file);
+    while (!/\.Catalog$/i.test(catalog) && path.dirname(catalog) !== catalog) catalog = path.dirname(catalog);
+    const formId = lower(childEl(summary!, 'DataForm')?.getAttribute('ID'));
+    if (formId && /\.Catalog$/i.test(catalog)) {
+      const head = SpecIndex.build(path.dirname(catalog)).byFormId.get(formId);
+      if (head) fieldCaption = readFormDetails(head).fieldInfo.find((field) => field.fieldId.toLowerCase() === linkField.toLowerCase())?.caption;
+    }
+  }
   return {
     file,
     page: { id: lower(root.getAttribute('ID'))!, name: root.getAttribute('Name') ?? path.basename(file, '.Page.xml') },
     parentTab: tabRef(parentTab),
     tab: tabRef(tab),
     section: sectionInfo,
-    placement: { kind, groupCaption, ...(kind === 'row-link' || kind === 'form-link' ? { linkField: action.getAttribute('LinkFieldID') ?? undefined } : {}) },
+    placement: {
+      kind,
+      groupCaption,
+      ...(owner ? { scopeId: lower(owner.getAttribute('ID')) } : {}),
+      ...(kind === 'row-link' || kind === 'form-link' || onSummary ? { linkField } : {}),
+      ...(fieldCaption ? { fieldCaption } : {}),
+    },
     action: {
       id: guid,
       caption: captionText.caption,
@@ -243,6 +272,7 @@ function main(): void {
     `  placement: {`,
     `    kind: '${f.placement.kind}',`,
     ...opt('groupCaption', f.placement.groupCaption),
+    ...opt('scopeId', f.placement.scopeId),
     ...(f.placement.kind === 'row' || f.placement.kind === 'row-link'
       ? [
           rowValue
@@ -251,6 +281,7 @@ function main(): void {
         ]
       : []),
     ...opt('linkField', f.placement.linkField),
+    ...opt('fieldCaption', f.placement.fieldCaption),
     ...(rowConditional ? [`    // negativeRowMatch: { cellText: '…' }, // a row where it is false — the action must be absent`] : []),
     `  },`,
     `  action: {`,
@@ -289,7 +320,7 @@ function main(): void {
   if (rowValue) console.log(`! row-dependent Visible= — rowMatch set to the row it names ("${rowValue}"); the action is reported hidden when no such row exists for the record`);
   if (a.visible && !rowConditional && !negative) console.log('! the action has a Visible= condition — pass --negative <record> (condition false) to test that it hides');
   if (['ExecuteCustomSectionMethod', 'InvokeSectionModelAction'].includes(a.execution)) console.log('! custom section code — the test checks it is shown and enabled but does not invoke it');
-  if (f.placement.kind === 'summary-section') console.log('! page summary action — SKY UX renders the summary section with its actions hidden, so expect "not shown" in SKY UX');
+  if (f.placement.kind === 'summary-section') console.log('! summary / explorer action — located by its linked field; classic reveals hover controls only when needed');
   console.log(`KEY=${key}`);
 }
 

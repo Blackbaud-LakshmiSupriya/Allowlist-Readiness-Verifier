@@ -405,6 +405,14 @@ if ($kind -in @('add', 'edit', 'delete')) {
   # component-parity-check writes generated configs to a git-ignored generated\ subfolder (Supriya, 2026-11-04) and loads them itself.
   $parityDirs = @((Join-Path $parity "src\config\$($kind)s"), (Join-Path $parity "src\config\$($kind)s\generated"), $featuresDir)
   $configFile = Find-ConfigFile $parityDirs $storyPattern
+  if ($kind -eq 'action' -and $configFile -and $configFile.FullName -like '*\generated\*' -and -not $resolved.tab -and $resolved.section.id) {
+    $scopePattern = "scopeId:\s*'" + [regex]::Escape([string]$resolved.section.id) + "'"
+    if (-not (Select-String -Path $configFile.FullName -Pattern $scopePattern -Quiet)) {
+      Step "Generated action config does not preserve the resolved summary placement - regenerating it"
+      Remove-Item $configFile.FullName -Force
+      $configFile = $null
+    }
+  }
   if ($configFile -and $resolved.record.id) {
     # A generated config is disposable: when the story's record changed since it was written (a "story:<id>" entry
     # in records.json, or a new auto-pick), regenerate it rather than run against the old record. A hand-written
@@ -433,6 +441,7 @@ if ($kind -in @('add', 'edit', 'delete')) {
     if ($resolved.record.label -and $resolved.record.id) { $genArgs += @('--record-label', [string]$resolved.record.label) }
     # The same GUID can live on several pages; resolve.json names the one the story is about.
     if ($resolved.page.id) { $genArgs += @('--page', [string]$resolved.page.id) }
+    if ($kind -eq 'action' -and $resolved.section.id) { $genArgs += @('--scope', [string]$resolved.section.id) }
     Push-Location $parity
     try { Invoke-Native (Join-Path $parity 'node_modules\.bin\tsx.cmd') $genArgs | Out-Host; $genExit = $LASTEXITCODE } finally { Pop-Location }
     if ($genExit -eq 2) { Fail "SKY UX does not render this $kind type (only DataList, ListBuilder, DataForm, UIWidget) — nothing to verify" 4 }

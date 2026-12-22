@@ -167,8 +167,10 @@ export interface UiDriver {
   pageAction(groupCaption: string | undefined, caption: Caption): Promise<Locator>;
   /** Captions of the actions in a page action group, in order (opens and closes its menu). */
   pageActionCaptions(groupCaption: string | undefined): Promise<string[]>;
-  /** Any visible button / link / menu item with this caption outside dialogs (summary section actions). */
-  anyAction(caption: Caption): Locator;
+  /** Locate the specific summary field action, revealing hover-only controls without choosing a caption twin. */
+  summaryAction(caption: Caption, placement: { scopeId?: string; linkField?: string; fieldCaption?: string }): Promise<Locator>;
+  /** Summary / explorer profile to keep in an action-offer snip, rather than the unrelated page content. */
+  summaryRoot(scopeId?: string): Locator;
   /** False when the control is rendered disabled / greyed out. */
   isEnabled(control: Locator): Promise<boolean>;
   /** The icon rendered on/next to the control (classic: the ExtJS image file name; SKY UX: the icon name), null when none (tool gap #2). */

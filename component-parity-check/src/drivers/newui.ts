@@ -393,12 +393,28 @@ export class NewUiDriver implements UiDriver {
     return items;
   }
 
-  anyAction(caption: Caption): Locator {
-    return this.page
-      .locator(':is(a, button, [role="menuitem"]):not([role="dialog"] *)')
-      .filter({ hasText: exact(caption) })
-      .filter({ visible: true })
-      .first();
+  summaryRoot(): Locator {
+    return this.page.locator('sky-page-header');
+  }
+
+  async summaryAction(caption: Caption, placement: { linkField?: string; fieldCaption?: string }): Promise<Locator> {
+    const root = this.summaryRoot().locator('sky-page-header-details');
+    if (placement.linkField) {
+      let field = root.locator(`uim-field-value[fieldname="${cssEscape(placement.linkField)}" i]`).filter({ visible: true });
+      if (!(await field.count()) && placement.fieldCaption) {
+        const label = new RegExp(`^\\s*${rx(placement.fieldCaption.replace(/:$/, ''))}:?\\s*$`, 'i');
+        field = root.locator('.sky-description-list-content').filter({ has: this.page.locator('dt').filter({ hasText: label }) }).locator('uim-field-value').filter({ visible: true });
+      }
+      await expect(field, `summary field ${placement.linkField}`).toHaveCount(1);
+      await field.hover();
+      const related = field.locator('uim-related-action button');
+      const control = await related.count() ? related : field.getByRole('button').or(field.getByRole('link'));
+      await expect(control, `unique action on ${placement.linkField}`).toHaveCount(1);
+      return control;
+    }
+    const control = root.getByRole('button', { name: caption, exact: true }).or(root.getByRole('link', { name: caption, exact: true })).filter({ visible: true });
+    await expect(control, 'unique summary action').toHaveCount(1);
+    return control;
   }
 
   isEnabled(control: Locator): Promise<boolean> {

@@ -250,13 +250,11 @@ class ActionParityRun {
       );
       await this.#closeMenus();
     } else {
-      // Photograph the action at OFFER time, hovered/focused and outlined, whatever the outcome kind
-      // (gap/4017398): a navigation / CLR outcome leaves the action nowhere in view — and often a page
-      // mid-load — so an at-outcome shot can never show it. Prompted operations and forms OVERWRITE this
-      // snip below with the open prompt / dialog, which is the stronger evidence.
-      await control!.hover().catch(() => undefined);
-      await control!.focus().catch(() => undefined);
-      await this.#captureEvidenceShot(undefined, control!);
+      await control.hover();
+      await control.focus();
+      const offerRoot = cfg.placement.kind === 'summary-section' ? this.driver.summaryRoot(cfg.placement.scopeId) : undefined;
+      await this.#captureEvidenceShot(offerRoot, control, 'action-offer');
+      await this.#captureEvidenceShot(undefined, control);
       const outcome = await this.#invoke(() => control!.click());
       await this.#checkOutcome(outcome, expected);
       await this.#dismiss(outcome);
@@ -341,7 +339,7 @@ class ActionParityRun {
       case 'page-action':
         return driver.pageAction(groupCaption, caption);
       case 'summary-section':
-        return driver.anyAction(caption);
+        return driver.summaryAction(caption, cfg.placement);
       case 'functional-area-task':
         return driver.functionalAreaTask(caption);
     }
@@ -576,7 +574,7 @@ class ActionParityRun {
    * `highlight` gets a visible outline for the shot (removed afterwards) so the snip shows WHICH
    * control the story exercises (gap/4017398).
    */
-  async #captureEvidenceShot(target?: Locator, highlight?: Locator): Promise<void> {
+  async #captureEvidenceShot(target?: Locator, highlight?: Locator, what = 'action'): Promise<void> {
     await this.driver.dismissConsentOverlay();
     const outlined = highlight
       ? await highlight
@@ -586,6 +584,7 @@ class ActionParityRun {
             // Outline AND an inset ring: grid cells clip overflow, which swallows an outline drawn
             // outside the box — the inset box-shadow stays visible inside any clipping container.
             el.setAttribute('data-cpc-outline', el.style.outline);
+            el.setAttribute('data-cpc-offset', el.style.outlineOffset);
             el.setAttribute('data-cpc-shadow', el.style.boxShadow);
             el.style.outline = '4px solid #cb4700';
             el.style.outlineOffset = '2px';
@@ -594,23 +593,41 @@ class ActionParityRun {
           .then(() => true)
           .catch(() => false)
       : false;
-    const cropped = target && (await target.count().catch(() => 0)) ? await target.last().screenshot().catch(() => undefined) : undefined;
-    const shot = cropped ?? (await this.page.screenshot().catch(() => undefined));
-    if (outlined) {
-      await highlight!
-        .evaluate((el) => {
-          el.style.outline = el.getAttribute('data-cpc-outline') ?? '';
-          el.style.boxShadow = el.getAttribute('data-cpc-shadow') ?? '';
-          el.removeAttribute('data-cpc-outline');
-          el.removeAttribute('data-cpc-shadow');
-        })
-        .catch(() => undefined);
+    let shot: Buffer | undefined;
+    try {
+      if (what === 'action-offer' && target && highlight) {
+        const bounds = await target.boundingBox();
+        const actionBounds = await highlight.boundingBox();
+        const viewport = this.page.viewportSize();
+        if (!bounds || !actionBounds || !viewport) throw new Error('Summary action screenshot bounds are unavailable');
+        const x = Math.max(0, Math.min(bounds.x, actionBounds.x) - 8);
+        const y = Math.max(0, Math.min(bounds.y, actionBounds.y) - 8);
+        const right = Math.min(viewport.width, Math.max(bounds.x + bounds.width, actionBounds.x + actionBounds.width) + 8);
+        const bottom = Math.min(viewport.height, Math.max(bounds.y + bounds.height, actionBounds.y + actionBounds.height) + 8);
+        shot = await this.page.screenshot({ clip: { x, y, width: right - x, height: bottom - y } });
+      } else {
+        const cropped = target && (await target.count().catch(() => 0)) ? await target.last().screenshot().catch(() => undefined) : undefined;
+        shot = cropped ?? (await this.page.screenshot().catch(() => undefined));
+      }
+    } finally {
+      if (outlined) {
+        await highlight!
+          .evaluate((el) => {
+            el.style.outline = el.getAttribute('data-cpc-outline') ?? '';
+            el.style.outlineOffset = el.getAttribute('data-cpc-offset') ?? '';
+            el.style.boxShadow = el.getAttribute('data-cpc-shadow') ?? '';
+            el.removeAttribute('data-cpc-outline');
+            el.removeAttribute('data-cpc-offset');
+            el.removeAttribute('data-cpc-shadow');
+          })
+          .catch(() => undefined);
+      }
     }
-    const file = saveEvidenceScreenshot(this.cfg.action.storyId, this.driver.kind, 'action', shot);
+    const file = saveEvidenceScreenshot(this.cfg.action.storyId, this.driver.kind, what, shot);
     if (file) {
-      this.cl.info('Screenshot: action', file, { what: 'action', file });
-      this.evidenceShotSaved = true;
-    }
+      this.cl.info(`Screenshot: ${what}`, file, { what, file });
+      if (what === 'action') this.evidenceShotSaved = true;
+    } else throw new Error(`Could not save ${what} screenshot for ${this.driver.kind}`);
   }
 
   /** Form outcome: title, ordered fields, default values, form session id, custom JS vs SKY UX module. */
