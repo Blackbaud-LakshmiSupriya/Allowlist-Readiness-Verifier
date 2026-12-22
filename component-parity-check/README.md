@@ -138,6 +138,9 @@ from `<story>-<ui>-action.png` (the open form / prompt, or offered action for na
 Summary action-offer snips are cropped to the profile / header and include the revealed action, even when
 classic renders its hover panel outside the profile's bounds.
 Readiness comments include both; an opened form never overwrites the only copy of the action snip.
+Navigation actions also save `<story>-<ui>-action-target.png` after loading indicators remain clear
+for 500 ms (up to 45 seconds). A page that stays busy, an unreadable page, or a failed screenshot
+fails the evidence check instead of silently publishing an unfinished target page.
 
 Focused regression tests (installed Chrome, no CRM or sign-in required):
 

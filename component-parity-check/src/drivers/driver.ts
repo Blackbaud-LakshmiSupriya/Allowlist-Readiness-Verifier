@@ -175,7 +175,7 @@ export interface UiDriver {
   isEnabled(control: Locator): Promise<boolean>;
   /** The icon rendered on/next to the control (classic: the ExtJS image file name; SKY UX: the icon name), null when none (tool gap #2). */
   actionIcon(control: Locator): Promise<string | null>;
-  /** Best-effort wait until the current page has finished rendering (load masks / wait spinners gone) — used before evidence snips of a landed page. */
+  /** Wait for loading indicators to stay clear before landing evidence; throws if the page does not settle. */
   waitForPageSettled(timeoutMs?: number): Promise<void>;
   /** Page id in the current URL, if any (detects ShowPage / BrowseQueryResults navigation). */
   currentPageId(): string | undefined;
@@ -239,6 +239,21 @@ export interface UiDriver {
   confirmDecline(): Promise<void>;
 
   focusedElement(): Promise<FocusInfo>;
+}
+
+export async function waitForQuietPage(page: Page, isBusy: () => Promise<boolean>, timeoutMs: number): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let quietSince: number | undefined;
+  while (Date.now() < deadline) {
+    if (await isBusy()) quietSince = undefined;
+    else {
+      quietSince ??= Date.now();
+      // Navigation can raise another mask while the first unmasked frame is being painted.
+      if (Date.now() - quietSince >= 500) return;
+    }
+    await page.waitForTimeout(Math.min(100, Math.max(0, deadline - Date.now())));
+  }
+  throw new Error(`Page did not finish loading within ${timeoutMs} ms`);
 }
 
 /** Escape a string for use inside a RegExp. */
