@@ -6,13 +6,13 @@ import { DOMParser } from '@xmldom/xmldom';
 import { compareUis as compareVerdictUis } from '../../form-lifecycle-check/src/report/compare';
 import type { ChecklistPayload } from '../src/checklist';
 import type { TabConfig, UiKind } from '../src/config/types';
-import { assertRedirectLanding, declaredPageRedirect } from '../src/evidence/navigation';
+import { assertRedirectLanding, declaredPageRedirect, declaredRedirectTarget } from '../src/evidence/navigation';
 import type { CallSummary } from '../src/evidence/network';
 import { compareUis } from '../src/report/compare';
 import type { El } from '../src/tools/spec-files';
 
 function page(tabs: string): El {
-  const doc = new DOMParser().parseFromString(`<PageDefinitionSpec><Tabs>${tabs}</Tabs></PageDefinitionSpec>`, 'text/xml');
+  const doc = new DOMParser().parseFromString(`<PageDefinitionSpec ID="destination"><Tabs>${tabs}</Tabs></PageDefinitionSpec>`, 'text/xml');
   assert.ok(doc.documentElement);
   return doc.documentElement;
 }
@@ -51,6 +51,37 @@ const driver = {
   urlHasTab: (tab: TabConfig) => tab.id === 'mapped-tab',
   isTabSelected: async (tab: TabConfig) => tab.id === 'mapped-tab' && tab.caption === 'Mapped tab',
 };
+
+test('redirect targets follow only sole children with unconditional or inherited visibility', () => {
+  const root = page(`
+    <Tab ID="parent" Caption="Parent" Visible="=Fields!ISORG"><Tabs>
+      <Tab ID="child" Caption="Child" Visible="=Fields!ISORG"/>
+    </Tabs></Tab>
+  `);
+  assert.deepEqual(declaredRedirectTarget(root, 'fixture.xml', 'parent'), {
+    pageId: 'destination',
+    tab: { id: 'parent', caption: 'Parent' },
+    defaultTabs: [{ id: 'child', caption: 'Child' }],
+  });
+  assert.deepEqual(declaredRedirectTarget(root, 'fixture.xml', 'child'), {
+    pageId: 'destination',
+    tab: { id: 'child', caption: 'Child' },
+  });
+  assert.deepEqual(declaredRedirectTarget(page(`
+    <Tab ID="parent" Caption="Parent"><Tabs>
+      <Tab ID="legacy" Caption="Legacy" Visible="=Not Globals.isWebshell"/>
+      <Tab ID="child" Caption="Child"/>
+    </Tabs></Tab>
+  `), 'fixture.xml', 'parent').defaultTabs, [{ id: 'child', caption: 'Child' }]);
+  for (const children of [
+    '<Tab ID="child" Caption="Child"/><Tab ID="other" Caption="Other"/>',
+    '<Tab ID="child" Caption="Child" Visible="=Fields!OTHER"/>',
+    '<Tab ID="child" Caption="Child" Visible="false"/>',
+  ]) {
+    const target = declaredRedirectTarget(page(`<Tab ID="parent" Caption="Parent"><Tabs>${children}</Tabs></Tab>`), 'fixture.xml', 'parent');
+    assert.equal(target.defaultTabs, undefined);
+  }
+});
 
 test('redirect validation requires the exact declared destination and selected tab', async () => {
   assert.match(await assertRedirectLanding(driver, target), /catalog PageRedirect/);

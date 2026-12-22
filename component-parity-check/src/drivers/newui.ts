@@ -135,7 +135,7 @@ export class NewUiDriver implements UiDriver {
   }
 
   async isTabSelected(cfg: TabConfig): Promise<boolean> {
-    return (await this.tab(cfg).getAttribute('aria-selected')) === 'true';
+    return await this.tab(cfg).and(this.page.getByRole('tab', { selected: true })).count() === 1;
   }
 
   async selectedTabCaption(): Promise<string | null> {

@@ -384,27 +384,30 @@ export class ClassicDriver implements UiDriver {
   }
 
   /** A visible task link / button outside the page's sections and dialogs (explorer bar, task panels). */
-  #taskLink(caption: Caption): Locator {
-    return this.page
+  #taskLink(caption: Caption, root: Page | Locator = this.page): Locator {
+    return root
       .locator(':is(a, button, .x-btn-text):not(.bbui-pages-section-container *):not(.x-window *)')
       .filter({ hasText: exact(caption) })
       .filter({ visible: true })
       .first();
   }
 
-  async pageAction(_groupCaption: string | undefined, caption: Caption): Promise<Locator> {
+  async pageAction(groupCaption: string | undefined, caption: Caption): Promise<Locator> {
     // Classic lists page action groups as always-open task panels — nothing to expand.
-    return this.#taskLink(caption);
+    return this.#taskLink(caption, groupCaption ? this.#pageActionGroup(groupCaption).locator('.x-panel-body') : this.page);
   }
 
-  async pageActionCaptions(groupCaption: string | undefined): Promise<string[]> {
-    if (!groupCaption) return [];
-    const panel = this.page
+  #pageActionGroup(groupCaption: string): Locator {
+    return this.page
       .locator('.x-panel')
       .filter({ has: this.page.locator('.x-panel-header-text, .x-panel-header', { hasText: exact(groupCaption) }) })
       .filter({ visible: true })
       .last();
-    const items = await panel.locator('.x-panel-body').locator('a, button').filter({ visible: true }).allInnerTexts();
+  }
+
+  async pageActionCaptions(groupCaption: string | undefined): Promise<string[]> {
+    if (!groupCaption) return [];
+    const items = await this.#pageActionGroup(groupCaption).locator('.x-panel-body').locator('a, button').filter({ visible: true }).allInnerTexts();
     return items.map(normLabel).filter(Boolean);
   }
 
