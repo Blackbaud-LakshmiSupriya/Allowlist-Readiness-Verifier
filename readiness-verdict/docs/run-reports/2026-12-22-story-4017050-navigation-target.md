@@ -75,3 +75,19 @@ A fresh read-only run for story 4017091 passed both UI tests with no failed chec
 screenshots were inspected: the offered action is identified and both destination screenshots show
 the loaded Revenue Summary tab, without loading masks or widget progress bars. Manual graphical
 findings remain separate from this tool fix and are recorded through the supported findings file.
+
+## Follow-up: action scope and nested tab identity
+
+- Classic page actions now reuse the declared explorer-group scope used for the alongside-action list.
+  Prefix matching cannot select a global navigation link or another group's action. A missing group
+  does not fall back globally; functional-area tasks retain their existing lookup.
+- SKY UX verifies exactly one selected matching tab, ignoring a same-caption expanded group.
+- A catalog redirect can route to its sole default child. Only unconditional visibility or an identical
+  simple page-field condition inherited from the parent proves that path. The exact routed child still
+  has to be selected; an ancestor is not accepted instead of an unrendered leaf.
+- The owner chose to leave the remaining record-dependent default and unproved hidden-child cases
+  tool-blocked, without changing policy or treating them as product failures.
+
+The action-scope, same-caption and default-child regressions reproduce the prior failures. All **27**
+focused tests and the component runner's `npx tsc --noEmit` passed. Fresh local runs of the affected
+available stories follow publication; their graphical verdicts remain separate from these tool fixes.

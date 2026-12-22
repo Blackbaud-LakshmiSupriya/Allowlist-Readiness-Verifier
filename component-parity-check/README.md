@@ -145,6 +145,12 @@ Classic also waits for widget-only progress masks and transparent loading overla
 Destination checks use the settled page. Either UI may land on the exact `PageRedirect` declared by
 the target catalog tab, but its destination tab must also be selected. Unknown default-tab visibility,
 unresolved destinations and ID-mapped redirects cannot silently authorize a different landing.
+Classic page actions are scoped to their declared explorer group, so a prefix cannot select the global
+navigation instead. SKY UX selected-tab checks distinguish an expanded group from its same-caption leaf.
+A redirect may canonicalize its route to a sole catalog child only when that child's visibility is
+unconditional or inherits the parent's identical simple page-field condition. Statically hidden and
+non-webshell siblings are excluded; other conditional siblings prevent that proof. The routed tab must
+still be visibly selected: an expanded or selected ancestor cannot substitute for a missing leaf.
 
 Focused regression tests (installed Chrome, no CRM or sign-in required):
 

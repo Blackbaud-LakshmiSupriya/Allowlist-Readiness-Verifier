@@ -7,14 +7,90 @@ import { after, before, test } from 'node:test';
 import { chromium, type Browser } from '@playwright/test';
 
 import { legacyVisibility, parseActionContext } from '../../form-lifecycle-check/src/tools/spec-index';
+import type { TabConfig } from '../src/config/types';
 import { ClassicDriver } from '../src/drivers/classic';
 import { NewUiDriver } from '../src/drivers/newui';
+import { assertRedirectLanding } from '../src/evidence/navigation';
 
 let browser: Browser;
 before(async () => {
   browser = await chromium.launch({ channel: 'chrome', args: ['--do-not-de-elevate'] });
 });
 after(async () => browser?.close());
+
+test('classic scopes prefix page actions to their declared explorer group', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(`
+      <nav><a href="#functional-area" id="global-menu">Volunteers</a></nav>
+      <div class="x-panel">
+        <div class="x-panel-header"><span class="x-panel-header-text">More information</span></div>
+        <div class="x-panel-body"><a href="#other-group" id="other-action">Volunteer details</a></div>
+      </div>
+      <div class="x-panel">
+        <div class="x-panel-header"><span class="x-panel-header-text">View as</span></div>
+        <div class="x-panel-body"><a href="#record" id="record-action">Volunteer</a></div>
+      </div>
+    `);
+    const driver = new ClassicDriver(page);
+    assert.equal(await (await driver.pageAction('View as', /^Volunteer/i)).getAttribute('id'), 'record-action');
+    assert.equal(await (await driver.pageAction('More information', /^Volunteer/i)).getAttribute('id'), 'other-action');
+    assert.equal(await (await driver.pageAction('Reports', /^Volunteer/i)).count(), 0);
+    assert.equal(await driver.functionalAreaTask('Volunteers').getAttribute('id'), 'global-menu');
+  } finally {
+    await page.close();
+  }
+});
+
+test('SKY UX verifies a selected nested tab when its group has the same caption', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(`
+      <button role="tab" aria-expanded="true">Communications</button>
+      <button id="nested-tab" role="tab" aria-selected="true">Communications</button>
+    `);
+    const driver = new NewUiDriver(page);
+    const tab = { id: 'destination-tab', caption: 'Communications' };
+    assert.equal(await driver.isTabSelected(tab), true);
+    await page.locator('#nested-tab').evaluate((tab) => tab.setAttribute('aria-selected', 'false'));
+    assert.equal(await driver.isTabSelected(tab), false);
+    await page.locator('[role="tab"]').evaluateAll((tabs) => tabs.forEach((tab) => tab.setAttribute('aria-selected', 'true')));
+    assert.equal(await driver.isTabSelected(tab), false);
+  } finally {
+    await page.close();
+  }
+});
+
+test('redirect validation requires the selected leaf for a catalog-proven default-child route', async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(500);
+  try {
+    await page.setContent(`
+      <button role="tab" aria-expanded="true">Parent</button>
+      <button id="child" role="tab" aria-selected="true">Child</button>
+    `);
+    const ui = new NewUiDriver(page);
+    const driver = {
+      currentPageId: () => 'destination',
+      urlHasTab: (tab: TabConfig) => tab.id === 'child',
+      isTabSelected: ui.isTabSelected.bind(ui),
+    };
+    const target = {
+      pageId: 'destination',
+      tab: { id: 'parent', caption: 'Parent' },
+      defaultTabs: [{ id: 'child', caption: 'Child' }],
+    };
+    assert.match(await assertRedirectLanding(driver, target), /catalog PageRedirect/);
+    await assert.rejects(assertRedirectLanding({ ...driver, urlHasTab: () => false }, target), /is not selected/);
+    await page.locator('[role="tab"]').evaluateAll((tabs) => {
+      tabs[0].setAttribute('aria-selected', 'true');
+      tabs[1].setAttribute('aria-selected', 'false');
+    });
+    await assert.rejects(assertRedirectLanding(driver, target), /is not selected/);
+  } finally {
+    await page.close();
+  }
+});
 
 test('classic reveals the configured field hover action instead of another Edit', async () => {
   const page = await browser.newPage();
