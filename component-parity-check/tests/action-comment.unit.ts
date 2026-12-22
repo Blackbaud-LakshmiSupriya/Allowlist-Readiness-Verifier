@@ -63,9 +63,19 @@ test('comment puts action snips under Classic vs SKY UX, forms under After click
     assert.equal(html.split(finding.classic).length - 1, 1);
     assert.equal(html.split(finding.skyux).length - 1, 1);
     assert.equal(html.split('<h4>Parity findings').length - 1, 1);
-    assert.match(html, /1 graphical parity blocker\(s\)/);
+    assert.doesNotMatch(html, /graphical parity blocker\(s\)|detailed once in Parity findings/);
     assert.ok(html.includes(unmatchedBlocker));
     assert.ok(html.includes('A server request failed'));
+
+    fs.writeFileSync(verdictPath, JSON.stringify({
+      storyId: 42, kind: 'action', verdict: 'FAILED', screenshots, blockers: [graphicalBlocker],
+    }));
+    const graphicalOnly = render();
+    assert.equal(graphicalOnly.status, 0, String(graphicalOnly.stderr));
+    html = fs.readFileSync(path.join(dir, 'comment.html'), 'utf8');
+    assert.match(html, /Verdict: FAILED/);
+    assert.doesNotMatch(html, /Blockers:|<ul><\/ul>|graphical parity blocker\(s\)/);
+    assert.equal(html.split(finding.classic).length - 1, 1);
 
     fs.unlinkSync(offers.classic);
     const missing = render();

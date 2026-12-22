@@ -31,8 +31,8 @@ CLI) or a person runs the script and relays its files.
 Evidence comments put the action snips under **Classic vs SKY UX**, after the summary. Navigation, test
 results and one parity-findings table follow; the open-form / outcome snips are at the end under
 **After click**. Without recorded action snips, the component snips remain at the end. Graphical blockers
-detailed in the findings table are counted in the verdict banner rather than repeated there; other
-blockers remain quoted in full.
+detailed in the findings table are not repeated or counted in the verdict banner; other blockers remain
+quoted in full.
 
 ## 2. Setup on a new machine
 
