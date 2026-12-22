@@ -141,9 +141,13 @@ Readiness comments include both; an opened form never overwrites the only copy o
 Navigation actions also save `<story>-<ui>-action-target.png` after loading indicators remain clear
 for 500 ms (up to 45 seconds). A page that stays busy, an unreadable page, or a failed screenshot
 fails the evidence check instead of silently publishing an unfinished target page.
+Classic also waits for widget-only progress masks and transparent loading overlays.
+Destination checks use the settled page. Either UI may land on the exact `PageRedirect` declared by
+the target catalog tab, but its destination tab must also be selected. Unknown default-tab visibility,
+unresolved destinations and ID-mapped redirects cannot silently authorize a different landing.
 
 Focused regression tests (installed Chrome, no CRM or sign-in required):
 
 ```powershell
-node --import tsx --test tests\summary-action.unit.ts tests\action-comment.unit.ts
+node --import tsx --test tests\summary-action.unit.ts tests\navigation.unit.ts tests\action-comment.unit.ts
 ```

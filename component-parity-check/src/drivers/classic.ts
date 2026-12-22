@@ -142,7 +142,11 @@ export class ClassicDriver implements UiDriver {
   }
 
   async isTabSelected(cfg: TabConfig): Promise<boolean> {
-    return this.tab(cfg).evaluate((li) => li.classList.contains('x-tab-strip-active'));
+    const tab = this.tab(cfg);
+    if (cfg.caption === undefined || await tab.count()) return tab.evaluate((li) => li.classList.contains('x-tab-strip-active'));
+    // A PageRedirect can select a nested tab instead of one in the first strip.
+    const caption = cfg.caption instanceof RegExp ? cfg.caption : exact(cfg.caption);
+    return await this.page.locator('ul.x-tab-strip li.x-tab-strip-active .x-tab-strip-text').filter({ visible: true }).filter({ hasText: caption }).count() === 1;
   }
 
   async selectedTabCaption(): Promise<string | null> {
@@ -478,7 +482,7 @@ export class ClassicDriver implements UiDriver {
   }
 
   async waitForPageSettled(timeoutMs = 45_000): Promise<void> {
-    const mask = this.page.locator('.ext-el-mask, .x-mask-loading, .x-masked').filter({ visible: true }).first();
+    const mask = this.page.locator('.ext-el-mask, .x-mask-loading, .x-masked, .blockUI.blockOverlay, .bbui-mask-msg').filter({ visible: true }).first();
     const loadingText = this.page.getByText(/^\s*Loading(\.\.\.|…)?\s*$/).filter({ visible: true }).first();
     await waitForQuietPage(
       this.page,

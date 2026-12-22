@@ -7,6 +7,7 @@ import { rx, type Caption, type UiDriver } from '../src/drivers/driver';
 import { customJsEvidence, describeCalls, networkEvidence } from '../src/evidence/checks';
 import { ConsoleRecorder } from '../src/evidence/console';
 import { NetworkRecorder, NOISE_ACTIONS } from '../src/evidence/network';
+import { assertRedirectLanding, readPageRedirect } from '../src/evidence/navigation';
 import { ACTION_EVIDENCE as EV } from '../src/evidence/section-data';
 import { environmentOr, openSubTab, recordEnvironment, saveEvidenceScreenshot } from '../src/evidence/environment';
 import { expect, test } from '../src/fixtures';
@@ -461,8 +462,11 @@ class ActionParityRun {
       if (!expected.includes(outcome.kind)) throw new Error(`it ${OUTCOME_TEXT[outcome.kind]}`);
       return OUTCOME_TEXT[outcome.kind];
     });
-    const calls = net.between(outcome.mark);
-    cl.info(`${EV.invokePhase}: service calls`, describeCalls(calls) || 'none', { phase: EV.invokePhase, calls: calls.map(NetworkRecorder.summarize) });
+    const recordInvokeCalls = (): void => {
+      const calls = net.between(outcome.mark);
+      cl.info(`${EV.invokePhase}: service calls`, describeCalls(calls) || 'none', { phase: EV.invokePhase, calls: calls.map(NetworkRecorder.summarize) });
+    };
+    if (outcome.kind !== 'navigate') recordInvokeCalls();
 
     switch (outcome.kind) {
       case 'form':
@@ -499,6 +503,21 @@ class ActionParityRun {
         break;
       }
       case 'navigate': {
+        const captured = await cl.check('D2 Navigation target finishes loading before evidence capture', async () => {
+          await this.driver.waitForPageSettled();
+          outcome.pageId = this.driver.currentPageId();
+          outcome.url = this.driver.page.url();
+          const targetPng = await this.driver.page.screenshot({ fullPage: true });
+          const targetShot = saveEvidenceScreenshot(cfg.action.storyId, this.driver.kind, 'action-target', targetPng);
+          if (!targetShot) throw new Error('Could not save navigation target screenshot');
+          cl.info('Screenshot: action target', targetShot, { what: 'action-target', file: targetShot });
+          return 'Loaded navigation target captured';
+        });
+        recordInvokeCalls();
+        if (!captured) {
+          cl.blocked('D2 Lands on the target page', 'navigation target evidence did not finish loading or could not be saved');
+          break;
+        }
         cl.info(
           EV.outcome,
           outcome.section
@@ -516,33 +535,26 @@ class ActionParityRun {
             return want.caption;
           });
         }
+        let redirected = false;
         if (cfg.action.targetPageId) {
           await cl.check('D2 Lands on the target page', async () => {
-            if (outcome.pageId !== cfg.action.targetPageId!.toLowerCase()) throw new Error(`landed on ${outcome.pageId ?? outcome.url}, expected ${cfg.action.targetPageId}`);
+            if (outcome.pageId !== cfg.action.targetPageId!.toLowerCase()) {
+              const target = readPageRedirect(cfg.action.targetPageId!, cfg.action.targetTab?.id);
+              if (!target) throw new Error(`landed on ${outcome.pageId ?? outcome.url}, expected ${cfg.action.targetPageId}`);
+              const detail = await assertRedirectLanding(this.driver, target);
+              redirected = true;
+              return detail;
+            }
             return outcome.pageId!;
           });
         }
-        if (cfg.action.targetTab?.caption) {
+        if (!redirected && cfg.action.targetTab?.caption) {
           const want = cfg.action.targetTab;
           await cl.check(`D2 Lands on the "${want.caption}" tab`, async () => {
             const selected = outcome.tab ?? (await this.driver.selectedTabCaption().catch(() => null)) ?? '';
             const ok = want.captionMatch === 'prefix' ? selected.startsWith(want.caption) : selected === want.caption;
             if (!ok) throw new Error(`selected tab is "${selected}", expected "${want.caption}"`);
             return selected;
-          });
-        }
-        {
-          // Evidence of the navigation itself: for a ShowPage action the behaviour IS the landing — save the
-          // landed page as <story>-<ui>-action-target.png next to the pre-invoke action shot, so a reviewer
-          // sees WHERE each UI landed (tool gap #1, story 4017096, 2026-12-14). Taken for pass and fail alike,
-          // A timeout must fail the capture check, never publish a loading screen as landing evidence.
-          await cl.check('D2 Navigation target finishes loading before evidence capture', async () => {
-            await this.driver.waitForPageSettled();
-            const targetPng = await this.driver.page.screenshot({ fullPage: true });
-            const targetShot = saveEvidenceScreenshot(cfg.action.storyId, this.driver.kind, 'action-target', targetPng);
-            if (!targetShot) throw new Error('Could not save navigation target screenshot');
-            cl.info('Screenshot: action target', targetShot, { what: 'action-target', file: targetShot });
-            return 'Loaded navigation target captured';
           });
         }
         break;

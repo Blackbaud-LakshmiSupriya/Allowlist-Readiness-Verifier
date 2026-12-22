@@ -40,6 +40,9 @@ corporate network blocks the Chromium CDN download).
 | `results/ado/<storyId>.html` | Ready-to-paste ADO comment body (same format as manual test-case comments) |
 | `playwright-report/` | Standard HTML report; each test attaches `checklist.md` + `network-calls.txt` |
 
+Cross-UI navigation requests are paired by page and tab before comparing their remaining IDs.
+Redirect hops are not compared against unrelated hops; real page, tab and context differences still fail.
+
 ## What gets checked
 
 > **Mode:** main runs the data-writing **lifecycle** only (below). The cancel-only *safe* specs

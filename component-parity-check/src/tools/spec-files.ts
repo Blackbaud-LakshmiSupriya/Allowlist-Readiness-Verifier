@@ -50,7 +50,8 @@ export function findInPageSpecs<T>(
   pageId: string | undefined = guidArg(process.argv.slice(2), 'page'),
 ): { found?: T; files: number } {
   const matches: { found: T; file: string; pageId: string; pageName: string }[] = [];
-  const { files } = scanPageSpecs(guid, (doc, file) => {
+  const { files } = scanPageSpecs(guid, (parsed, file) => {
+    const doc = parsed as unknown as Document;
     const found = pick(doc, file);
     if (found !== undefined) {
       const root = doc.documentElement;
@@ -67,11 +68,23 @@ export function findInPageSpecs<T>(
   return { found: chosen[0]?.found, files };
 }
 
-function scanPageSpecs(guid: string, visit: (doc: Document, file: string) => void): { files: number } {
+export function readPageDefinition(guid: string): { root: El; file: string } {
+  const matches: { root: El; file: string }[] = [];
+  scanPageSpecs(guid.toLowerCase(), (doc, file) => {
+    const root = doc.documentElement;
+    if (root?.localName === 'PageDefinitionSpec' && root.getAttribute('ID')?.toLowerCase() === guid.toLowerCase()) {
+      matches.push({ root, file });
+    }
+  });
+  if (matches.length !== 1) throw new Error(`Expected one PageDefinitionSpec for ${guid}, found ${matches.length}`);
+  return matches[0];
+}
+
+function scanPageSpecs(guid: string, visit: (doc: ReturnType<DOMParser['parseFromString']>, file: string) => void): { files: number } {
   // CRM_SPEC_ROOT may hold several checkouts separated by ';' (e.g. Infinity;Products, 2026-12-14): every
   // existing root is walked — the same element GUID never lives in two repos, so hits stay unambiguous.
   const roots = [...new Map(SPEC_ROOTS.filter((r) => fs.existsSync(r)).map((r) => [path.resolve(r).toLowerCase(), path.resolve(r)])).values()];
-  if (!roots.length) fail(`no spec checkout found — set CRM_SPEC_ROOT (a ';'-separated list is supported; tried ${SPEC_ROOTS.join(', ')})`);
+  if (!roots.length) throw new Error(`no spec checkout found — set CRM_SPEC_ROOT (a ';'-separated list is supported; tried ${SPEC_ROOTS.join(', ')})`);
   const hits: string[] = [];
   const walk = (dir: string): void => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -86,7 +99,7 @@ function scanPageSpecs(guid: string, visit: (doc: Document, file: string) => voi
   for (const root of roots) walk(root);
   for (const file of hits) {
     const doc = new DOMParser({ onError: () => undefined }).parseFromString(fs.readFileSync(file, 'utf8'), 'text/xml');
-    visit(doc as unknown as Document, file);
+    visit(doc, file);
   }
   return { files: hits.length };
 }
