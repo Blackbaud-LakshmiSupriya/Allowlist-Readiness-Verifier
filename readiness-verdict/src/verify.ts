@@ -65,6 +65,10 @@ interface ResolveJson {
 }
 interface Policy {
   allow: string[];
+  /** Manual screenshot comparison must be recorded before a story can be VERIFIED. */
+  requireManualParityReview: boolean;
+  /** A manually recorded graphical difference blocks readiness, even when cosmetic. */
+  blockGraphicalFindings: boolean;
   /** Ids that may differ between the UIs (e.g. `contextrecordid`) — see onlyAllowedIdsDiffer(). */
   allowIdKeys: string[];
   /**
@@ -81,6 +85,12 @@ interface IdCheck {
   classic: string | null;
   'new-ui': string | null;
   match: boolean;
+}
+interface ManualParityFinding {
+  area: string;
+  classic: string;
+  skyux: string;
+  graphical?: boolean;
 }
 interface PerUi {
   outcome: string;
@@ -221,7 +231,15 @@ function loadPolicy(file: string, f: Findings): Policy {
   const raw = readJson<Partial<Policy>>(file);
   if (!raw) {
     f.warn(`policy: ${file} not found — using defaults (allow: none, every DIFF blocks)`);
-    return { allow: [], allowIdKeys: [], allowFieldLabelChanges: [], acceptedHiddenActions: [], blockingDiffAspects: 'all' };
+    return {
+      allow: [],
+      requireManualParityReview: true,
+      blockGraphicalFindings: true,
+      allowIdKeys: [],
+      allowFieldLabelChanges: [],
+      acceptedHiddenActions: [],
+      blockingDiffAspects: 'all',
+    };
   }
   const rawHidden = (raw as { acceptedHiddenActions?: unknown }).acceptedHiddenActions;
   const acceptedHiddenActions = (Array.isArray(rawHidden) ? rawHidden : [])
@@ -233,10 +251,60 @@ function loadPolicy(file: string, f: Findings): Policy {
   const allowFieldLabelChanges = (Array.isArray(raw.allowFieldLabelChanges) ? raw.allowFieldLabelChanges : []).filter(
     (x): x is Policy['allowFieldLabelChanges'][number] => !!x && Array.isArray(x.classic) && Array.isArray(x.newUi),
   );
+  const requireManualParityReview = raw.requireManualParityReview !== false;
+  const blockGraphicalFindings = raw.blockGraphicalFindings !== false;
   if (allow.length) f.warn(`policy: DIFF aspects allowed by ${path.basename(file)}: ${allow.join(', ')}`);
+  if (requireManualParityReview) f.warn(`policy: a manual screenshot parity review is required`);
   if (allowIdKeys.length) f.warn(`policy: ids allowed to differ between the UIs by ${path.basename(file)}: ${allowIdKeys.join(', ')}`);
   if (allowFieldLabelChanges.length) f.warn(`policy: ${allowFieldLabelChanges.length} accepted field relabelling(s) in ${path.basename(file)}`);
-  return { allow, allowIdKeys, allowFieldLabelChanges, acceptedHiddenActions, blockingDiffAspects: blocking };
+  return { allow, requireManualParityReview, blockGraphicalFindings, allowIdKeys, allowFieldLabelChanges, acceptedHiddenActions, blockingDiffAspects: blocking };
+}
+
+function evaluateManualParityReview(runDir: string, policy: Policy, f: Findings): void {
+  const file = path.join(runDir, 'findings.json');
+  if (!fs.existsSync(file)) {
+    if (policy.requireManualParityReview) {
+      f.block('NOT_VERIFIED', `manual screenshot parity review missing: create ${file} with an array of observed findings (use [] when none) before judging readiness`);
+    }
+    return;
+  }
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    f.block('NOT_VERIFIED', `manual screenshot parity review is unreadable: ${file} — ${(error as Error).message.split('\n')[0]}`);
+    return;
+  }
+  if (!Array.isArray(raw)) {
+    f.block('NOT_VERIFIED', `manual screenshot parity review must be a JSON array: ${file}`);
+    return;
+  }
+
+  const findings = raw.filter(
+    (value): value is ManualParityFinding =>
+      !!value &&
+      typeof value === 'object' &&
+      typeof (value as ManualParityFinding).area === 'string' &&
+      typeof (value as ManualParityFinding).classic === 'string' &&
+      typeof (value as ManualParityFinding).skyux === 'string',
+  );
+  if (findings.length !== raw.length) {
+    f.block('NOT_VERIFIED', `manual screenshot parity review has ${raw.length - findings.length} invalid finding(s): each entry needs area, classic, and skyux text`);
+  }
+
+  const graphical = findings.filter((finding) => finding.graphical === true);
+  if (policy.blockGraphicalFindings) {
+    for (const finding of graphical) {
+      f.block(
+        'FAILED',
+        `graphical parity difference — ${finding.area}: classic: ${trim(finding.classic, 160)} · SKY UX: ${trim(finding.skyux, 160)} (visual parity policy)`,
+      );
+    }
+  }
+  if (findings.length === raw.length && graphical.length === 0) {
+    f.warn('manual screenshot parity review recorded — no graphical differences found');
+  }
 }
 
 /** Exact aspect name (case-insensitive) or a trailing `*` prefix wildcard. */
@@ -711,6 +779,7 @@ function main(): number {
 
   const f = new Findings();
   const policy = loadPolicy(path.join(__dirname, '..', 'verify-policy.json'), f);
+  evaluateManualParityReview(runDir, policy, f);
 
   let data: ResultsFile | undefined;
   let sha: string | null = null;

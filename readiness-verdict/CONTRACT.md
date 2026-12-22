@@ -118,6 +118,9 @@ Rules (verify-policy.json holds the knobs; defaults below):
    "field update payloads" rows must exist and MATCH for add/edit kinds, else NOT_VERIFIED.
 7. `environment.classicBaseUrl` host must be localhost (or 127.0.0.1) and `skyDevMode` true, else ENV_MISMATCH.
 8. Both form-open screenshots must exist, else NOT_VERIFIED.
+9. A fresh manual screenshot comparison must be recorded in `runs\<id>\findings.json` (a JSON array; `[]`
+   means reviewed with no findings), else NOT_VERIFIED. Any entry with `graphical: true` is a FAILED blocker,
+   including cosmetic graphical differences. Minor non-graphical findings remain informational.
 The verdict markdown (verdict.json `markdown`) is at most 60 lines: verdict, per-UI summary, blockers, warnings, diffs, ids table.
 
 ## The ADO comment (built by src/post.ts)
@@ -134,10 +137,10 @@ Plain HTML, nothing else:
 5. Footer: one line — `This comment was generated and posted by the allowlist-readiness verification agent.`
    (2026-11-16: replaces the `readiness-verdict run <runToken> · …` footer and the template's
    "Run by form-lifecycle-check…" trailer; the run identity now lives only in `runs\<id>\posted.json`).
-6. Parity findings: automated cross-UI DIFFs from the verdict, preceded by the manual snip-comparison
-   findings in `runs\<id>\findings.json` when that file exists (2026-11-16: an array of
-   `{ area, classic, skyux, severity? }` recorded by the person; entries missing any of the three text
-   fields are ignored).
+6. Parity findings: automated cross-UI DIFFs from the verdict, preceded by the required manual
+   screenshot-comparison findings in `runs\<id>\findings.json` (an array of
+   `{ area, classic, skyux, severity?, graphical? }` recorded after inspecting both screenshots).
+   Mark every graphical difference `graphical: true`; it blocks readiness under the 2026-12-22 policy.
 Posting: refuse only ENV_MISMATCH and when `--story` differs from `verdict.storyId`; post on EVERY run
 (2026-12-08, person's instruction): comments already on the story are never read, compared against or
 deleted — the job is to check and add a comment; `runs\<id>\posted.json` records the latest post only and
@@ -303,20 +306,17 @@ CRM_* / AUTH_HEADED_TIMEOUT_MS / PW_CHANNEL environment restored on every exit p
   It logs to `runs\<story>\resolve.log` (never overwriting run.log) and its table says RESOLVED (with the
   data-check line in the Note), DEFERRED, NEEDS-INPUT, UNSUPPORTED, ENV or RESOLVE-FAILED.
 
-### Posting is the default (2026-12-08)
+### Manual screenshot review gates posting (2026-12-22)
 
-- `Verify-Readiness.ps1 -Story <id>` now POSTS the ADO comment at the end of every run, whatever the
-  verdict, under the person's standing gos of 2026-11-17/18/19 (VERIFIED as evidence, FAILED /
-  NOT_VERIFIED with the blockers banner, REVIEW with the review banner; ENV_MISMATCH never posts —
-  the existing gate in the post step is unchanged). post.ts's double-post guard is unchanged.
-- `-DryRun` renders runs\<id>\comment.html only; new `-NoPost` skips the post step entirely;
-  `-Post` is kept for compatibility and for posting later after -DryRun / -NoPost. -NoPost cannot be
-  combined with -Post or -DryRun. The preflight PAT write probe now runs whenever posting will happen
-  (every run except -DryRun / -NoPost / -ResolveOnly).
-- `Verify-Feature.ps1` passes nothing per story by default (each story posts in its own run); its new
-  `-NoPost` restores the old behavior (per-story -DryRun, comment.html rendered, nothing uploaded).
-- The close-out of 2026-12-02 is unchanged in substance: story comments are now posted by the runs
-  themselves; Deferred tags and the feature status comment still follow after the run.
+- Every fresh run clears prior `findings.json` before the UI run. Missing or invalid manual review makes the
+  verdict NOT_VERIFIED and blocks posting; inspect both screenshots, record findings (`[]` when none), run
+  `src\verify.ts` again, then post the final verdict through `src\post.ts`.
+- Any finding marked `graphical: true` fails readiness. Minor non-graphical findings remain informational.
+  The standing go for final evidence comments is unchanged; it does not authorize posting a preliminary
+  verdict or bypassing the review gate.
+- `-DryRun` renders a preview; `-NoPost` skips posting; `-Post` cannot bypass missing or invalid review.
+  `Verify-Feature.ps1` follows the same per-story gate. Deferred tags and the feature status comment remain
+  separate close-out steps.
 
 ### The legacy gate evaluates the Visible= expression (2026-12-13)
 

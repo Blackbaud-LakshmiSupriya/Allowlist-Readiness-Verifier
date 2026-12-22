@@ -9,9 +9,8 @@
   -IncludeClosed). Each story runs in the same order it has in ADO; a failure never stops the loop. Sections
   run before actions so a hidden section is known before its actions are tried.
 
-    .\Verify-Feature.ps1 -Feature 3610843              # every open testing story of the feature — each story's comment is
-                                                        # POSTED by its own run (default since 2026-12-08; only ENV_MISMATCH never posts)
-    .\Verify-Feature.ps1 -Feature 3610843 -NoPost       # old behavior: render runs\<story>\comment.html per story, post later
+    .\Verify-Feature.ps1 -Feature 3610843              # every open testing story — preliminary runs; review each screenshot pair before final comments
+    .\Verify-Feature.ps1 -Feature 3610843 -NoPost       # render runs\<story>\comment.html previews; do not post
     .\Verify-Feature.ps1 -Feature 3610843 -ResolveOnly  # FIRST: the pre-run pass — legacy gate + component GUID + record per
                                                         # story, no browsers (seconds per story); DEFERRED rows are tagged and the
                                                         # rest forge-checked BEFORE the full run (SKILL.md §3)
@@ -23,11 +22,9 @@
   results, verdict, comment preview, and this script's run.log). NOTHING is stored per feature
   (person's decision, 2026-11-18): the summary table is printed at the end, and the feature status
   comment is derived live from runs\<story>\verdict.json by src\post-feature-status.ts. Each story's ADO
-  comment is POSTED as part of its own run (posting is Verify-Readiness.ps1's default since 2026-12-08,
-  standing gos 2026-11-17/18/19; every run adds its comment — existing comments are never considered or
-  deleted, person's instruction 2026-12-08). With -NoPost the old behavior is back:
-  -DryRun is passed per story, runs\<story>\comment.html is rendered and nothing is uploaded — posting
-  then stays per story, Verify-Readiness.ps1 -Story <id> -Post.
+  comment is posted only after manual screenshot review and final verification. Fresh runs clear prior
+  findings, so the first feature pass does not post preliminary verdicts. With -NoPost, -DryRun is passed
+  per story and runs\<story>\comment.html is rendered without uploading.
 
   Verdict words: VERIFIED = ready to be allowlisted · REVIEW = both UIs agree but a person must decide
   (hidden for every local record → run test-data-forge, or accept) · FAILED / NOT_VERIFIED = not ready ·
@@ -108,8 +105,8 @@ foreach ($r in $rows) {
   Step "Story $id ($($r.Kind)) — $($r.Title)"
   $t = Get-Date
   $args = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $verify, '-Story', "$id")
-  # Default: nothing extra — Verify-Readiness posts the comment itself (2026-12-08). -NoPost keeps the old
-  # per-story -DryRun (comment.html rendered, nothing uploaded); -ResolveOnly is the pre-run pass.
+  # A fresh run cannot post before manual screenshot review; -NoPost also requests a per-story preview.
+  # -ResolveOnly is the pre-run pass.
   if ($ResolveOnly) { $args += '-ResolveOnly' } elseif ($NoPost) { $args += '-DryRun' }
   if ($Headed) { $args += '-Headed' }
   if ($SkipAuth) { $args += '-SkipAuth' }

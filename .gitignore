@@ -16,6 +16,7 @@ readiness-evidence-poster/plans/
 readiness-verdict/records.json
 readiness-verdict/local-crm.json
 readiness-verdict/runs/
+readiness-verdict/docs/run-reports/2026-12-22-story-4017676-graphical-parity.md
 
 # agent scratch (e.g. a watcher's pid note)
 *.pid

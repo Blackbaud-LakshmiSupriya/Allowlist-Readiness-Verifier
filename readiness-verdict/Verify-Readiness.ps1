@@ -6,14 +6,13 @@
   readiness-verdict orchestrator (CONTRACT.md). Nothing here is typed by hand: every id, caption, URL and
   result that reaches ADO is produced by a script (src/resolve.ts → a runner → src/verify.ts → src/post.ts).
 
-    .\Verify-Readiness.ps1 -Story 4017421            # resolve → run → verify → POST the ADO comment, whatever the verdict
-                                                     # (default since 2026-12-08; standing gos 2026-11-17/18/19 — only ENV_MISMATCH never posts)
+    .\Verify-Readiness.ps1 -Story 4017421            # resolve → run → preliminary verdict; no post until screenshots are reviewed
     .\Verify-Readiness.ps1 -Story 4017421 -ResolveOnly # stop after resolve: the legacy gate, the component GUID and the record — the
                                                        # pre-run data check (SKILL.md §2); seconds, no browser, ng serve / BFF not needed
     .\Verify-Readiness.ps1 -Story 4017421 -DryRun    # … render runs\4017421\comment.html only (uploads nothing)
-    .\Verify-Readiness.ps1 -Story 4017421 -NoPost    # … skip the comment entirely (post later with -Post)
+    .\Verify-Readiness.ps1 -Story 4017421 -NoPost    # … skip posting even after manual review
     .\Verify-Readiness.ps1 -Story 4017421 -Accept    # NO new run: record the person's confirmation of a REVIEW verdict, verify again (then posts as usual)
-    .\Verify-Readiness.ps1 -Story 4017421 -Post      # kept for compatibility — posting is the default now
+    .\Verify-Readiness.ps1 -Story 4017421 -Post      # request posting; blocked until manual screenshot review is recorded
 
   Steps
     1. Preflight: local-crm.json present, classic host is localhost, ng serve is serving the SKY bundle
@@ -26,10 +25,11 @@
        lifecycle that carries the story; the feature config is generated from the sibling stories when missing.
        any other action / section / tab: component-parity-check (read-only). Both UIs; every output lands in runs\<id>\ (results\, test-results\, playwright-report\).
        Every kind signs in through form-lifecycle-check (Run-FormLifecycle -AuthOnly); component-parity-check reuses the session.
-    4. src\verify.ts  →  runs\<id>\verdict.json (its markdown field is printed). REVIEW also writes comment.html (preview).
-    5. src\post.ts posts the comment by DEFAULT, whatever the verdict (standing gos 2026-11-17/18/19: VERIFIED
-       as evidence, FAILED / NOT_VERIFIED with the blockers banner, REVIEW with the review banner; ENV_MISMATCH
-       never posts). -DryRun renders comment.html only; -NoPost skips this step; -Post is accepted for compatibility.
+    4. src\verify.ts  →  runs\<id>\verdict.json (its markdown field is printed). A fresh manual screenshot review
+       in runs\<id>\findings.json is required; any graphical difference blocks readiness.
+    5. A verdict with missing or invalid manual screenshot review is never posted. Review both screenshots, write
+       runs\<id>\findings.json (use [] if there are no findings), re-run src\verify.ts, then post the final verdict
+       through src\post.ts. -DryRun renders comment.html only; -NoPost skips posting; -Post cannot bypass the review.
 
   Exit codes: 0 verified · 5 review needed (then -Accept) · 1 failed / not verified / posting failed ·
               2 environment · 3 needs input (record, TODOs) · 4 unsupported story.
@@ -150,9 +150,9 @@ foreach ($s in @('resolve', 'verify', 'post')) {
   if (-not (Test-Path (Join-Path $PSScriptRoot "src\$s.ts"))) { Fail "src\$s.ts is missing — readiness-verdict is incomplete" 2 }
 }
 if (-not (Test-Path $tsx) -or -not (Test-Path (Join-Path $runner 'node_modules\.bin\playwright.cmd'))) { Fail "form-lifecycle-check is not installed ($runner\node_modules) — run npm ci there" 2 }
-if (-not $env:ADO_PAT) { Fail 'ADO_PAT is not set — create a PAT (Work Items: Read; Read & Write for -Post) and $env:ADO_PAT = "<pat>"' 2 }
-if (-not ($DryRun -or $NoPost -or $ResolveOnly)) {
-  # Posting is the default: prove the write scope on THIS story before the 3-minute run, without writing — a
+if (-not $env:ADO_PAT) { Fail 'ADO_PAT is not set — create a PAT (Work Items: Read; Read & Write to post final evidence) and $env:ADO_PAT = "<pat>"' 2 }
+if ($Accept -and -not ($DryRun -or $NoPost)) {
+  # -Accept may post a final verdict from an existing, manually reviewed run; prove its write scope without writing — a
   # JSON Patch "test" operation only compares the revision and changes nothing, but a Read-only PAT gets 403.
   $adoOrgP = if ($env:ADO_ORG) { $env:ADO_ORG } else { 'blackbaud' }
   $authP = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(':' + $env:ADO_PAT))
@@ -166,8 +166,8 @@ if (-not ($DryRun -or $NoPost -or $ResolveOnly)) {
     } catch { if ($_.Exception.Response) { try { $writeStatus = [int]$_.Exception.Response.StatusCode } catch { } }; $writeError = $_.Exception.Message }
   } catch { $writeError = $_.Exception.Message }
   if ($writeStatus -eq 200) { Write-Host "  ADO_PAT can write to story $Story (no-op revision test; nothing changed)" }
-  elseif ($writeStatus -in @(401, 403)) { Fail "posting (the default) needs a PAT with Work Items: Read & Write — this one is Read-only (HTTP $writeStatus on a no-op write test). Create one at https://dev.azure.com/$adoOrgP/_usersSettings/tokens, set ADO_PAT, re-run — or run with -DryRun / -NoPost to verify without posting." 2 }
-  else { Warn "could not probe the write scope on story $Story ($writeError) — posting will tell" }
+  elseif ($writeStatus -in @(401, 403)) { Fail "posting the final verdict needs a PAT with Work Items: Read & Write — this one is Read-only (HTTP $writeStatus on a no-op write test). Create one at https://dev.azure.com/$adoOrgP/_usersSettings/tokens, set ADO_PAT, re-run — or use -DryRun / -NoPost to verify without posting." 2 }
+  else { Warn "could not probe the write scope on story $Story ($writeError) — a final post may fail" }
 }
 
 $indexDirs = @()
@@ -323,16 +323,22 @@ if ($ResolveOnly) {
     $storyEntry = $recs.PSObject.Properties["story:$Story"]
   } catch { }
   if ($storyEntry -and $storyEntry.Value.id -and ([string]$storyEntry.Value.id) -ne '00000000-0000-0000-0000-000000000000') {
-    Write-Host "  records.json already has a story:$Story entry — the data check is done; run the story next: .\Verify-Readiness.ps1 -Story $Story (it posts the comment itself)"
+    Write-Host "  records.json already has a story:$Story entry — the data check is done; run the story, review both screenshots, then post its final verdict"
   } else {
     Write-Host "  data check still to do: run the test-data-forge skill for component GUID $($resolved.guid) (existence check; it creates the data when missing — local-only, audited),"
-    Write-Host "  add a story:$Story entry to records.json for the record it finds or creates, then run the story: .\Verify-Readiness.ps1 -Story $Story (it posts the comment itself)"
+    Write-Host "  add a story:$Story entry to records.json for the record it finds or creates, then run the story, review both screenshots, and post its final verdict"
   }
   Release-RunLock
   exit 0
 }
 
 # 3. Run ─────────────────────────────────────────────────────────────────
+# Findings describe only the immediately preceding screenshots; never let a prior run's review affect this run.
+$findingsFile = Join-Path $runDir 'findings.json'
+if (Test-Path $findingsFile) {
+  Remove-Item $findingsFile -Force
+  Write-Host '  cleared the previous run''s manual parity findings; review the fresh screenshots before the final verdict'
+}
 $storyPattern = "storyId:\s*$Story\b"
 $featuresDir = Join-Path $runner 'src\config\features'
 $runParams = @{ Ui = 'both'; OutSuffix = $outSuffix; OutDir = $runDir }
@@ -509,12 +515,14 @@ if ($outcome -eq 'REVIEW') {
   Invoke-Native $tsx @($postScript, '--story', "$Story", '--verdict', $verdictFile, '--results', $resultsFile, '--dry-run', '--force-preview') | Out-Null
   if (Test-Path (Join-Path $runDir 'comment.html')) { Write-Host "Preview : $(Join-Path $runDir 'comment.html')  (PREVIEW banner — would not be posted)" }
 }
-# Posting is the default (2026-12-08): the person's standing gos (2026-11-17/18/19) cover every verdict —
-# VERIFIED as evidence, FAILED / NOT_VERIFIED with the blockers banner, REVIEW with the review banner; only
-# ENV_MISMATCH never posts. Every run ADDS its comment (person's instruction 2026-12-08): existing comments
-# are never considered or deleted; runs\<id>\posted.json records the latest post only.
+# A preliminary verdict cannot be posted until the screenshot review is valid. Every final post ADDS a comment;
+# existing comments are never considered or deleted; runs\<id>\posted.json records the latest post only.
+$manualReviewBlockers = @($verdict.blockers | Where-Object { [string]$_ -like 'manual screenshot parity review *' })
+$manualReviewReady = $manualReviewBlockers.Count -eq 0
 if ($NoPost) {
-  Write-Host "  -NoPost: the comment was not posted — post it later with .\Verify-Readiness.ps1 -Story $Story -Post"
+  Write-Host '  -NoPost: the comment was not posted'
+} elseif (-not $manualReviewReady -and -not $DryRun) {
+  Warn "not posting preliminary verdict: inspect both screenshots, write runs\$Story\findings.json (use [] if there are no findings), re-run src\verify.ts, then post the final verdict with src\post.ts"
 } else {
   if ($outcome -notin @('VERIFIED', 'FAILED', 'NOT_VERIFIED', 'REVIEW')) {
     Warn "not posting: the verdict is $outcome (only ENV_MISMATCH never posts — its results prove nothing about the story)"
