@@ -34,6 +34,12 @@ results and one parity-findings table follow; the open-form / outcome snips are 
 detailed in the findings table are not repeated or counted in the verdict banner; other blockers remain
 quoted in full.
 
+When test-data-forge confirms that a required local record is missing and cannot safely create it, record
+the check in `runs\<id>\data-blocked.json` as described in `SKILL.md`. Then
+`tsx src\post.ts --story <id> --data-blocked` posts a separate **not tested** status explaining the
+blocker. Use `--dry-run` to preview. This is not a verdict, and reviewed screenshot evidence is still
+required for ordinary readiness comments.
+
 ## 2. Setup on a new machine
 
 Prerequisites outside this repo: a local classic CRM site in IIS with its database, the SKY UX host SPA

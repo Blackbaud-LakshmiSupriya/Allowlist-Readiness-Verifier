@@ -2,6 +2,7 @@
  * readiness-verdict — post the verified ADO comment for one story.
  *
  *   tsx src/post.ts --story <id> [--verdict <verdict.json>] [--results <results.json>] [--screens <dir>] [--dry-run] [--force-preview]
+ *   tsx src/post.ts --story <id> --data-blocked [--dry-run]
  *
  * --verdict defaults to runs/<id>/verdict.json (what verify.ts writes) and --results to that verdict's
  * resultsFile, so Verify-Readiness.ps1 / CONTRACT.md can call `post.ts --story <id> [--dry-run]`.
@@ -16,6 +17,8 @@
  * (VERIFIED posts as evidence; FAILED / NOT_VERIFIED post with a blockers banner; REVIEW posts with a
  * review banner — person's go of 2026-11-18/19; only ENV_MISMATCH never posts), lacks manual screenshot review, or an
  * input the comment depends on (screenshots, run token, results hash) is missing or inconsistent.
+ * --data-blocked posts a separate, explicitly not-tested status from a recorded data-forge check. It
+ * does not create a verdict or relax the screenshot-review gate for evidence comments.
  * Every final run posts (2026-12-08, person's instruction): existing comments on the story are never read,
  * compared against or deleted — this file only checks and ADDS a comment. runs\<id>\posted.json records
  * the latest post (run identity, attachments); it never gates (2026-11-16: the footer-token comment
@@ -31,6 +34,7 @@ import type { UiKind } from '../../form-lifecycle-check/src/config/types';
 import { compareUis } from '../../form-lifecycle-check/src/report/compare';
 import type { StoryResults } from '../../form-lifecycle-check/src/report/results-reporter';
 import { ADO_ORG, ADO_PROJECT } from '../../form-lifecycle-check/src/tools/ado';
+import { renderDataBlockedComment, type DataBlockedReport } from './blocked-comment';
 
 const ROOT = path.join(__dirname, '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -76,6 +80,7 @@ interface ResultsFile {
 
 /** runs/<id>/resolve.json — captions, ids, record and URLs the comment is written from. */
 interface ResolveInfo {
+  storyId?: number;
   title?: string;
   kind?: string;
   kindReason?: string;
@@ -291,6 +296,32 @@ async function main(): Promise<void> {
     refuse('usage: --story <id> [--verdict <verdict.json>] [--results <results.json>] [--screens <dir>] [--dry-run] [--force-preview]');
   }
   if (FORCE_PREVIEW && !DRY_RUN) refuse('--force-preview only works together with --dry-run');
+
+  if (process.argv.includes('--data-blocked')) {
+    if (arg('verdict') || arg('results') || screensDir || FORCE_PREVIEW) {
+      refuse('--data-blocked cannot be combined with verdict, results, screens or force-preview options');
+    }
+    const runDir = path.join(ROOT, 'runs', String(story));
+    const resolvePath = path.join(runDir, 'resolve.json');
+    const resolved = readJson<ResolveInfo>(resolvePath, 'resolve.json');
+    const report = readJson<DataBlockedReport>(path.join(runDir, 'data-blocked.json'), 'data-blocked.json');
+    const comment = renderDataBlockedComment(story, resolved, report);
+    if (Date.parse(report.checkedAt) < fs.statSync(resolvePath).mtimeMs - 1000) {
+      refuse('data-blocked check predates resolve.json; repeat the data check before posting');
+    }
+    if (DRY_RUN) {
+      fs.writeFileSync(path.join(runDir, 'data-blocked-comment.html'),
+        `<!doctype html><meta charset="utf-8"><title>Story ${story} — blocked status preview</title>${comment}`);
+      console.log(comment);
+      console.error(`post: data-blocked preview written to ${path.join(runDir, 'data-blocked-comment.html')}`);
+      return;
+    }
+    const commentUrl = await postComment(story, comment);
+    fs.writeFileSync(path.join(runDir, 'data-blocked-posted.json'),
+      JSON.stringify({ storyId: story, checkedAt: report.checkedAt, postedAt: new Date().toISOString(), commentUrl }, null, 2));
+    console.log(`posted: ${commentUrl}`);
+    return;
+  }
 
   const verdictPath = arg('verdict') ?? path.join(ROOT, 'runs', String(story), 'verdict.json');
   const verdict = readJson<Verdict>(verdictPath, 'verdict.json');

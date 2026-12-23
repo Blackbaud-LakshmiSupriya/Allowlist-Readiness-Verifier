@@ -74,7 +74,9 @@ cd readiness-verdict
    GUID and whether the data check is still to do.
 2. If it says "data check still to do": run the **test-data-forge** skill for that GUID now (existence check;
    it creates the data when missing — local-only, through the product's own procedures, audited; no go
-   needed), then add a `story:<id>` entry to `records.json` for the record it found or created.
+   needed), then add a `story:<id>` entry to `records.json` for the record it found or created. If forge
+   confirms the required data is absent and cannot safely create it, post the separate data-blocked status
+   described below; do not start a browser run with a record that does not satisfy the rule.
 3. Run both UIs without posting the preliminary verdict:
    `.\Verify-Readiness.ps1 -Story <id> -NoPost`. A fresh run clears any old `findings.json`; until the new
    screenshots are reviewed, `verify.ts` returns NOT_VERIFIED rather than allowing a pass.
@@ -89,6 +91,24 @@ cd readiness-verdict
    & ..\component-parity-check\node_modules\.bin\tsx.cmd src\post.ts --story <id> --verdict runs\<id>\verdict.json --results runs\<id>\results\results.json
    ```
    The post step adds a comment for the final verdict; never edit or delete an earlier ADO comment.
+
+**Missing local data before a run.** After test-data-forge has checked the resolved GUID, if its existence
+check found no matching record and its safety or installed-product gates prevent creation, write
+`runs\<id>\data-blocked.json` from that check as an object with `storyId`, `guid`, `checkedAt` (ISO timestamp),
+`reason` (the observed data and creation blocker), and optionally `manualSteps` (an array of source-verified
+UI creation steps). Do not infer that a product is required for every UI merely because it appears in an
+installed-product list. Do not put credentials, record details, SQL or internal agent instructions in the
+reason. Preview and post the **not tested** status using the same evidence-poster entry point:
+
+```powershell
+& ..\component-parity-check\node_modules\.bin\tsx.cmd src\post.ts --story <id> --data-blocked --dry-run
+& ..\component-parity-check\node_modules\.bin\tsx.cmd src\post.ts --story <id> --data-blocked
+```
+
+This posts a separate status, not a verdict or screenshot evidence; it must not claim either UI was run.
+It is for a confirmed data blocker only, not for environment failures, unsupported components, or an
+unreviewed completed run. Existing comments are never edited or deleted. If the check later finds data,
+run both UIs and post the final reviewed evidence normally.
 
 `-Headed` shows the browsers, `-SkipAuth` trusts the saved sign-in. 1.5 to 3 minutes for a tab / section / action
 story, 2.5 to 5 for an add / edit / delete story.
@@ -122,7 +142,9 @@ browsers): its table says per story RESOLVED (with "data check still to do" or "
 in the Note), DEFERRED, NEEDS-INPUT or UNSUPPORTED, and logs to `runs\<story>\resolve.log`. Then, before the
 full run: tag every DEFERRED row right away (standing go 2026-12-02), and run **test-data-forge** for every
 RESOLVED row whose data check is still to do (one forge run usually covers all the stories of one section),
-adding the `story:<id>` entries to `records.json`. Only then start the full feature run.
+adding the `story:<id>` entries to `records.json` for records found or created. For every confirmed
+pre-run data blocker, post the separate `--data-blocked` not-tested status from section 2. Run only the
+stories with eligible records; do not treat a blocked status as a verdict.
 
 Story-wise data only (person's decision, 2026-11-18): each story keeps everything under `runs\<story>\`
 (verdict, results, snips, run.log); NOTHING is stored per feature. The summary table is printed at the end
@@ -179,11 +201,12 @@ Do not post the preliminary NOT_VERIFIED verdict for a missing manual review.
 
 ## 4. Exit codes — what to tell the person
 
-Before reporting, finish the ADO writes (standing gos 2026-11-17/18/19 and 2026-12-02): manually review both
-screenshots, write `findings.json`, re-verify and post the final story comment through `src/post.ts`; then add
-the Deferred tag/comment for exit 6 when applicable. A feature run ends when every story has its final comment,
-every DEFERRED story is tagged, and the feature status comment is posted. ENV_MISMATCH and exits 2 / 3 / 4
-post nothing (there is no verdict to record).
+Before reporting, finish the ADO writes (standing gos 2026-11-17/18/19 and 2026-12-02): for a UI run, manually
+review both screenshots, write `findings.json`, re-verify and post the final story comment through `src/post.ts`;
+for a confirmed pre-run data blocker, post the separate not-tested status from section 2. Add the Deferred
+tag/comment for exit 6 when applicable. A feature run ends when every story has its applicable comment, every
+DEFERRED story is tagged, and the feature status comment is posted. ENV_MISMATCH and exits 2 / 4 post nothing.
+For exit 3, post only when the separate confirmed pre-run data-blocker conditions apply.
 
 | Code | Verdict | What you say and do |
 |---|---|---|
@@ -197,6 +220,8 @@ post nothing (there is no verdict to record).
 
 ## 5. The files a person reads
 
+- `runs\<id>\data-blocked.json` / `data-blocked-comment.html` — the recorded forge blocker and its not-tested
+  status preview; `data-blocked-posted.json` records its latest post separately from tested evidence.
 - `runs\<id>\comment.html` — the evidence comment exactly as it would be posted (snips, how to get there, test
   results, parity findings). This is the deliverable; the same template the evidence poster uses.
 - `runs\<id>\verdict.json` — the verdict: its `markdown` field is the human-readable text (per-UI summary, blockers, review items, cross-UI differences, ids); a separate verdict.md / summary.md is no longer stored (consolidation, 2026-11-18).
@@ -205,9 +230,9 @@ post nothing (there is no verdict to record).
 
 ## 6. Rules
 
-- Never hand-type ids, captions, SQL, URLs or results into ADO, configs, records or chat; relay what the files say. The standing go covers the final post through `src/post.ts`, never writing a comment through another channel (ADO REST, an MCP tool, `gh`, a browser). Only post after manual screenshot review and final verification; if that post failed or was skipped, say so and retry through `src/post.ts` without bypassing the review gate. Never substitute your own summary (it happened on story 4017407, 2026-12-07: two agent-written one-liners instead of the evidence comment).
+- Never hand-type ids, captions, SQL, URLs or results into ADO, configs, records or chat; relay what the files say. The standing go covers the final post through `src/post.ts`, never writing a comment through another channel (ADO REST, an MCP tool, `gh`, a browser). Post readiness evidence only after manual screenshot review and final verification; the separate data-blocked status above explicitly says that no test was run and is not a verdict. If a final evidence post failed or was skipped, say so and retry through `src/post.ts` without bypassing the review gate. Never substitute your own summary (it happened on story 4017407, 2026-12-07: two agent-written one-liners instead of the evidence comment).
 - Never edit `results-*`, `verdict.*`, `resolve.json` or `comment.html`; a wrong value means re-running, not patching.
-- Posting happens only through `src/post.ts`. A fresh run clears prior findings and cannot post until manual screenshot review is recorded; re-run `src/verify.ts`, then post the final verdict. Never post the preliminary NOT_VERIFIED result from a missing review. The standing go covers the final VERIFIED / FAILED / NOT_VERIFIED / REVIEW comment, but not writing through another channel. Existing comments are never considered or deleted, and `runs\<id>\posted.json` records the latest post only. `-DryRun` previews, `-NoPost` skips posting, and `-Post` cannot bypass the review gate. The REVIEW decision flow (test-data-forge / `-Accept`) still runs.
+- Posting happens only through `src/post.ts`. A fresh UI run clears prior findings and cannot post evidence until manual screenshot review is recorded; re-run `src/verify.ts`, then post the final verdict. Never post the preliminary NOT_VERIFIED result from a missing review. A confirmed pre-run data blocker may instead post the separate `--data-blocked` not-tested status above. Existing comments are never considered or deleted, and `runs\<id>\posted.json` records the latest evidence post only. `-DryRun` previews, `-NoPost` skips posting, and `-Post` cannot bypass the review gate. The REVIEW decision flow (test-data-forge / `-Accept`) still runs.
 - A LEGACY-ONLY story (exit 6) is tagged `Deferred` with the standard comment without asking (standing go 2026-12-02), through the evidence poster's `-LegacyCheck` then `-Defer` — always after the run has recorded the result (`resolve.json` / `manifest.legacy`), never before. The defer comment is the story's comment; nothing else is posted for it.
 - Close-out is part of the run (2026-12-02): a story run is finished when its comment is posted (and its tag added, if deferred); a feature run is finished when every story's comment is posted, every DEFERRED story is tagged, and the feature status comment is posted — do all of it before reporting back.
 - A `runs\<id>\data-note.html` (rendered into the comment when test-data-forge could NOT create what a rule
