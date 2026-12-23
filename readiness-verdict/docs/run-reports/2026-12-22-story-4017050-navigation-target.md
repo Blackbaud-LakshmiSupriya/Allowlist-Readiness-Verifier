@@ -89,5 +89,21 @@ findings remain separate from this tool fix and are recorded through the support
   tool-blocked, without changing policy or treating them as product failures.
 
 The action-scope, same-caption and default-child regressions reproduce the prior failures. All **27**
-focused tests and the component runner's `npx tsc --noEmit` passed. Fresh local runs of the affected
-available stories follow publication; their graphical verdicts remain separate from these tool fixes.
+focused tests and the component runner's `npx tsc --noEmit` passed.
+
+Fresh read-only retries for 4017076, 4017084, 4017092 and 4017096 passed both UI tests
+(eight passing UI tests in total). The Volunteer action is offered in the declared View as group,
+Communications verifies the selected nested leaf despite its same-caption parent, and Corporate Info
+accepts only the catalog-proven canonical child route with that routed tab selected.
+
+Each retry produced six PNGs containing four unique images. All sixteen unique fresh images were
+manually reviewed: the action-offer captures identify the intended action and the target captures show
+the loaded destination. Graphical findings were recorded through the supported findings file, followed
+by final verification, preview rendering and pipeline posting. All four final readiness verdicts remain
+**FAILED** under the unchanged visual policy; passing the navigation tests does not establish visual parity.
+
+The available feature subset now has twenty final reviewed comments. For every one, the posted results
+hash matches the current results file, the final preview has at most one Parity findings section, and
+Classic vs SKY UX precedes any After click evidence. The removed graphical-blocker-count banner is absent.
+The two owner-held tool cases and thirteen missing-data scenarios remain blocked; they were not passed
+or given substitute product-failure comments.
